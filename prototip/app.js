@@ -29,24 +29,40 @@ const ARA = (() => {
 
 function targetaActe(a) {
   const dt = data(a.d);
-  return `<li data-dia="${dt.getDate()}"><a class="acte" href="agenda.html">
+  return `<li data-dia="${dt.getDate()}"><a class="acte" href="acte.html?id=${encodeURIComponent(a.id)}">
     <span class="full-calendari"><span>${MESOS_CURTS[dt.getMonth()]}</span><b>${dt.getDate()}</b><span>${DIES_CURTS[dt.getDay()]}</span></span>
     <span class="acte-text"><span class="acte-cat">${icona(a.c)}${esc(a.c)}</span>${araMateix(a, ARA) ? '<span class="ara">Ara mateix</span>' : ''}<strong>${esc(a.t)}</strong>
     <span class="acte-lloc"><svg aria-hidden="true"><use href="#i-lloc"/></svg>${esc(a.h)} · ${esc(a.l)}</span></span>
   </a></li>`;
 }
 
-// ---------- Portada: actes propers + filtre per dia ----------
-const actesPortada = document.getElementById('actes-portada');
-if (actesPortada && window.ACTES) {
-  actesPortada.innerHTML = ACTES.filter(a => a.d >= AVUI).map(targetaActe).join('');
-  const dies = document.querySelectorAll('.dies button');
-  dies.forEach(b => b.addEventListener('click', () => {
-    dies.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    actesPortada.querySelectorAll('li').forEach(li => {
-      li.hidden = b.dataset.dia !== 'tots' && li.dataset.dia !== b.dataset.dia;
-    });
-  }));
+// ---------- Portada: agenda (avui · cap de setmana · més endavant · en curs) ----------
+if (document.getElementById('ap-avui') && window.ACTES) {
+  const DIES_LL = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
+  const MESOS_LL = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
+  const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const mes = (s, n) => { const d = data(s); d.setDate(d.getDate() + n); return isoD(d); };
+  const url = a => `acte.html?id=${encodeURIComponent(a.id)}`;
+  const simples = ACTES.filter(a => !a.df);
+  const dw = (data(AVUI).getDay() + 6) % 7, divendres = mes(AVUI, 4 - dw), diumenge = mes(AVUI, 6 - dw);
+  let primer = AVUI, delDia = simples.filter(a => a.d === AVUI);
+  if (!delDia.length) { primer = simples.find(a => a.d > AVUI)?.d; delDia = simples.filter(a => a.d === primer); }
+  const dd = data(primer);
+  document.getElementById('ap-avui-titol').innerHTML = `${primer === AVUI ? 'Avui' : 'Proper dia'} · <span>${DIES_LL[dd.getDay()]} ${dd.getDate()} de ${MESOS_LL[dd.getMonth()]}</span>`;
+  document.getElementById('ap-avui').innerHTML = delDia.map(a => `<a class="ap-fila" href="${url(a)}">
+      <span class="ap-hora">${a.totDia ? 'Tot el dia' : a.h}${a.f ? `<small>fins a les ${a.f}</small>` : ''}</span>
+      <span class="ap-icona">${icona(a.c)}</span>
+      <span class="ap-text">${araMateix(a, ARA) ? '<span class="ara">Ara mateix</span>' : ''}<b>${esc(a.t)}</b><small>${esc(a.l)}${/^gratu/i.test(a.preu) ? ' · Gratuït' : ''}${a.insc ? ' · Cal inscripció' : ''}</small></span>
+    </a>`).join('');
+  const cap = simples.filter(a => a.d > primer && a.d >= divendres && a.d <= diumenge);
+  const dies = [...new Set(cap.map(a => a.d))];
+  document.getElementById('ap-cap').innerHTML = dies.map(d => `<div class="ap-dia"><p>${DIES_LL[data(d).getDay()]} ${data(d).getDate()}</p>${cap.filter(a => a.d === d).map(a =>
+    `<a class="ap-mini" href="${url(a)}"><span>${a.h}</span>${icona(a.c)}<b>${esc(a.t)}</b></a>`).join('')}</div>`).join('') || '<p class="ap-buit">Res previst aquest cap de setmana.</p>';
+  const despres = simples.filter(a => a.d > diumenge).filter((a, i, arr) => arr.findIndex(x => x.t === a.t) === i).slice(0, 4);
+  document.getElementById('ap-despres').innerHTML = despres.map(a => `<a class="ap-mini" href="${url(a)}"><span>${data(a.d).getDate()} ${MESOS_CURTS[data(a.d).getMonth()]}</span>${icona(a.c)}<b>${esc(a.t)}</b></a>`).join('');
+  const enCurs = ACTES.filter(a => a.df && a.d <= AVUI && AVUI <= a.df);
+  document.getElementById('ap-encurs').innerHTML = enCurs.length ? `<span class="ap-etiqueta">En curs</span>` + enCurs.map(a =>
+    `<a href="${url(a)}">${icona(a.c)}<b>${esc(a.t.split(':')[0])}</b><small>fins al ${data(a.df).getDate()} ${MESOS_CURTS[data(a.df).getMonth()]}</small></a>`).join('') : '';
 }
 
 // ---------- Teletip: es duplica el contingut perquè el bucle sigui continu ----------
@@ -160,7 +176,7 @@ if (llista && calendari && window.ACTES) {
 
 // ---------- Cinta: avís «Ara mateix» als actes que estan passant ----------
 document.querySelectorAll('.cinta-pista a[data-acte]').forEach(a => {
-  const acte = window.ACTES && ACTES[+a.dataset.acte];
+  const acte = window.ACTES && ACTES.find(x => x.id === a.dataset.acte);
   if (acte && araMateix(acte, ARA)) a.insertAdjacentHTML('afterbegin', '<span class="ara">Ara mateix</span>');
 });
 

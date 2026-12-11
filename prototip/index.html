@@ -23,8 +23,8 @@
     <strong class="cinta-etiqueta">Avui al barri</strong>
     <div class="cinta-finestra">
       <div class="cinta-pista">
-        <a href="agenda.html" data-acte="5"><b>16:30</b> Visites al refugi antiaeri · Torre de la Sagrera</a>
-        <a href="agenda.html" data-acte="6"><b>17:30</b> Arribada dels tions i bingo musical · Torre de la Sagrera</a>
+        <a href="agenda.html" data-acte="visites-refugi-antiaeri-12-11"><b>16:30</b> Visites al refugi antiaeri · Torre de la Sagrera</a>
+        <a href="agenda.html" data-acte="tarda-de-tradicions-arribada-dels-tions-i-bingo-musical-12-11"><b>17:30</b> Arribada dels tions i bingo musical · Torre de la Sagrera</a>
         <a href="agenda.html"><b>Dissabte</b> L'artesania arriba al Mercat de Felip II</a>
         <a href="agenda.html"><b>Diumenge</b> La Mostra Mabuse fa 25 anys amb vermut i música</a>
       </div>
@@ -79,29 +79,30 @@
 <div class="caixa"><div class="sep-panot" role="presentation"></div></div>
 
 <!-- AGENDA -->
-<section class="agenda" id="agenda" aria-labelledby="t-agenda">
+<section class="agenda agenda-portada" id="agenda" aria-labelledby="t-agenda">
   <div class="caixa">
     <div class="capcal-seccio">
       <h2 class="titol-seccio" id="t-agenda">L'agenda del barri</h2>
       <a class="enllac-fletxa" href="agenda.html">Tota l'agenda</a>
     </div>
-
-    <div class="xips dies" role="tablist" aria-label="Filtra per dia">
-      <button role="tab" aria-selected="true" data-dia="tots">Tots</button>
-      <button role="tab" aria-selected="false" data-dia="11">Dv 11</button>
-      <button role="tab" aria-selected="false" data-dia="12">Ds 12</button>
-      <button role="tab" aria-selected="false" data-dia="13">Dg 13</button>
-      <button role="tab" aria-selected="false" data-dia="16">Dc 16</button>
-      <button role="tab" aria-selected="false" data-dia="17">Dj 17</button>
-      <button role="tab" aria-selected="false" data-dia="19">Ds 19</button>
-      <button role="tab" aria-selected="false" data-dia="22">Dt 22</button>
+    <div class="ap-graella">
+      <div class="ap-avui">
+        <p class="ap-etiqueta" id="ap-avui-titol">Avui</p>
+        <div id="ap-avui"></div>
+      </div>
+      <div class="ap-properament">
+        <p class="ap-etiqueta">Aquest cap de setmana</p>
+        <div id="ap-cap"></div>
+        <p class="ap-etiqueta">I més endavant</p>
+        <div id="ap-despres"></div>
+      </div>
     </div>
-
-    <ul class="actes" id="actes-portada"></ul>
-
-    <div class="agenda-peu">
-      <p>Organitzes alguna cosa al barri? <a href="#fes-la-teva">Envia'ns l'activitat</a> i la publicarem.</p>
-      <a class="boto boto-contorn" href="#"><svg aria-hidden="true"><use href="#i-cal"/></svg> Afegeix l'agenda al teu calendari</a>
+    <div class="ap-encurs" id="ap-encurs"></div>
+    <div class="ap-peu">
+      <nav class="ap-rapids" aria-label="Accessos ràpids a l'agenda">
+        <a href="agenda.html?r=avui">Avui</a><a href="agenda.html?r=dema">Demà</a><a href="agenda.html?r=cap">Cap de setmana</a><a href="agenda.html?v=mes">Calendari</a><a href="agenda.html?v=mapa&amp;r=setmana">Mapa</a>
+      </nav>
+      <a class="enllac-groc" href="proposa-acte.html">Organitzes alguna cosa? Proposa-la →</a>
     </div>
   </div>
 </section>

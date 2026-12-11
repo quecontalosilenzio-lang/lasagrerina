@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda del barri · La Sagrerina</title>
-<meta name="description" content="Totes les activitats de la Sagrera: concerts, tallers, criança, mercats, festes i xerrades.">
+<title>Agenda del barri · LaSagrerina.com</title>
+<meta name="description" content="Què fem al barri? Totes les activitats de la Sagrera: concerts, teatre, criança, mercats, exposicions i xerrades.">
 <meta name="theme-color" content="#403418">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,37 +14,91 @@
 <body data-pagina="agenda" class="sec-agenda">
 <script src="comuns.js"></script>
 
-<main id="contingut" class="caixa agenda-pagina">
-  <div class="agenda-cap">
+<main id="contingut" class="agenda2" >
+<div id="agenda-v2">
+  <header class="caixa ag-cap">
     <div>
-      <p class="avantitol">Agenda d'activitats</p>
+      <p class="avantitol">Agenda del barri</p>
       <h1>Què fem <span>al barri?</span></h1>
-      <p>Concerts, tallers, criança, mercats, festes i xerrades a la Sagrera. Organitzes alguna cosa? <a href="index.html#fes-la-teva"><b>Envia'ns-la</b></a>.</p>
     </div>
-    <div class="vistes" role="group" aria-label="Vista">
-      <button type="button" data-vista="llista" aria-pressed="true">Llista</button>
-      <button type="button" data-vista="calendari" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cal"/></svg> Calendari</button>
+    <div class="ag-cap-accions">
+      <form id="ag-cerca" class="ag-cerca" role="search">
+        <label for="ag-q" class="visualment-amagat">Cerca a l'agenda</label>
+        <svg aria-hidden="true"><use href="#i-cerca"/></svg>
+        <input id="ag-q" type="search" placeholder="Cerca a l'agenda: concert, Torre, infants…">
+      </form>
+      <a class="boto boto-contorn" href="proposa-acte.html">+ Proposa una activitat</a>
     </div>
+  </header>
+
+  <section id="ag-destacats" class="ag-destacats" aria-labelledby="t-dest">
+    <div class="caixa">
+      <div class="ag-franja-cap"><h2 id="t-dest">Destacats</h2>
+        <span><button type="button" class="fletxa-c" data-carrusel="-1" aria-label="Anteriors">←</button><button type="button" class="fletxa-c" data-carrusel="1" aria-label="Següents">→</button></span></div>
+      <div class="carrusel"></div>
+    </div>
+  </section>
+
+  <div class="caixa">
+    <section id="ag-encurs" class="ag-encurs" aria-labelledby="t-encurs">
+      <h2 id="t-encurs">En curs <small>exposicions i activitats de diversos dies</small></h2>
+      <div class="encurs-llista"></div>
+    </section>
+
+    <div class="ag-controls">
+      <div class="xips" id="ag-rangs" role="group" aria-label="Quan">
+        <button type="button" data-r="avui">Avui</button><button type="button" data-r="dema">Demà</button><button type="button" data-r="cap">Aquest cap de setmana</button><button type="button" data-r="setmana">Aquesta setmana</button><button type="button" data-r="mes">Tot el mes</button>
+      </div>
+      <div class="ag-controls-dreta">
+        <button type="button" id="ag-obre-filtres" class="boto boto-contorn" aria-expanded="false" aria-controls="ag-filtres">Filtres <span id="ag-nfiltres" class="n-filtres" hidden></span></button>
+        <div class="vistes" id="ag-vistes" role="group" aria-label="Vista">
+          <button type="button" data-v="llista">Llista</button><button type="button" data-v="setmana">Setmana</button><button type="button" data-v="mes"><svg aria-hidden="true"><use href="#i-cal"/></svg> Mes</button><button type="button" data-v="mapa"><svg aria-hidden="true"><use href="#i-lloc"/></svg> Mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ag-filtres" class="ag-filtres">
+      <fieldset><legend>Què</legend><div class="xips xips-cat" id="ag-cats"></div></fieldset>
+      <fieldset><legend>Franja</legend><div class="xips"><button type="button" data-franja="mati" aria-pressed="false">Matí</button><button type="button" data-franja="tarda" aria-pressed="false">Tarda</button><button type="button" data-franja="vespre" aria-pressed="false">Vespre</button></div></fieldset>
+      <fieldset class="ag-commutadors"><legend>Més</legend>
+        <label class="commutador"><input type="checkbox" id="ag-gratis"><span></span>Només gratuïtes</label>
+        <label class="commutador"><input type="checkbox" id="ag-fam"><span></span>Per a famílies i infants</label>
+        <label class="commutador"><input type="checkbox" id="ag-insc"><span></span>Sense inscripció</label>
+        <label class="ag-select">Lloc <select id="ag-lloc"></select></label>
+      </fieldset>
+      <p class="ag-filtres-peu"><button type="button" class="enllac-boto" data-neteja>Treu tots els filtres</button> <span class="petit">Els filtres queden a l'adreça: pots compartir la teva selecció.</span></p>
+    </div>
+
+    <div class="ag-titol"><h2 id="ag-titol">Tot el mes</h2><span id="ag-recompte" class="petit"></span></div>
+    <div id="ag-contingut" aria-live="polite"></div>
+
+    <section class="ag-subscriu" aria-labelledby="t-sub">
+      <div>
+        <h2 id="t-sub">Porta't l'agenda al mòbil</h2>
+        <p>Afegeix les activitats al teu calendari (Google, Apple, Outlook). A la web definitiva serà una subscripció que s'actualitza sola.</p>
+      </div>
+      <div class="ag-sub-botons">
+        <button type="button" class="boto" data-baixa-tot><svg aria-hidden="true"><use href="#i-cal"/></svg> Tota l'agenda</button>
+        <button type="button" class="boto boto-contorn" data-baixa-filtre>Només la meva selecció</button>
+        <span class="ag-sub-cat"><label class="visualment-amagat" for="ag-sub-cat">Categoria</label><select id="ag-sub-cat"></select><button type="button" class="boto boto-contorn" data-baixa-cat>Només aquesta</button></span>
+      </div>
+    </section>
+
+    <details class="ag-passats">
+      <summary>Ja ha passat <span id="ag-passats-n"></span></summary>
+      <ul class="mini-actes" id="ag-passats-llista"></ul>
+    </details>
+
+    <aside class="ag-entitats">
+      <div class="illus" aria-hidden="true"><svg><use href="#torre-linia"/></svg></div>
+      <div><h2>Ets una entitat o un equipament del barri?</h2><p>Envia'ns les teves activitats amb el formulari: arriben a la redacció com a esborrany i les publiquem en un clic.</p></div>
+      <a class="boto" href="proposa-acte.html">Proposa una activitat</a>
+    </aside>
   </div>
-
-  <div class="xips" id="agenda-xips" role="group" aria-label="Filtra per categoria"></div>
-
-  <div class="mes-nav">
-    <button type="button" disabled>← <span class="mes-txt">novembre</span></button>
-    <h2>desembre 2026</h2>
-    <button type="button" disabled><span class="mes-txt">gener</span> →</button>
-  </div>
-
-  <div id="agenda-llista"></div>
-  <div id="agenda-calendari" hidden></div>
-
-  <div class="agenda-peu" style="color:var(--text-2)">
-    <p>Vols l'agenda al mòbil? Subscriu-t'hi i les activitats noves hi apareixeran soles.</p>
-    <a class="boto" href="#"><svg aria-hidden="true"><use href="#i-cal"/></svg> Afegeix al teu calendari</a>
-  </div>
+</div>
 </main>
-
 <script src="agenda-dades.js"></script>
 <script src="app.js"></script>
+<script src="agenda.js"></script>
 </body>
 </html>

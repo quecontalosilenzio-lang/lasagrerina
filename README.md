@@ -12,7 +12,9 @@ Abre `prototip/index.html` en el navegador (no hace falta servidor) o la versió
 |---|---|
 | Portada | `index.html` |
 | Noticia (con versión para imprimir) | `noticia.html` |
-| Agenda (lista y calendario) | `agenda.html` · `agenda.html#calendari` |
+| Agenda: lista, semana, mes y mapa | `agenda.html` · `?v=setmana` · `?v=mes` · `?v=mapa` |
+| Ficha de un acto | `acte.html?id=concert-flamenc-12-12` |
+| Formulario para entidades | `proposa-acte.html` |
 | Sección (Actualitat, L'article, Comerç) | `seccio.html` · `?s=opinio` · `?s=comerc` |
 | Sagrerencs (mosaico de retratos) | `sagrerencs.html` |
 | Historia (línea del tiempo) | `historia.html` |
@@ -42,6 +44,17 @@ Parámetros útiles: `?sense-carrega` (sin pantalla de carga), `?temporada=nadal
 - **Intro** de unos 2 segundos con el logotipo sobre el panot (solo la primera visita), **transiciones suaves** entre páginas y apariciones al hacer scroll.
 - **Barra inferior en el móvil** (Inici, Agenda, Cerca, Suport) y menú hamburguesa a pantalla completa.
 - **Espacios de anuncio** «El teu anunci aquí»: discretos, con la etiqueta «Publicitat», sin ventanas emergentes ni animaciones y nunca dentro del texto de un artículo.
+
+## Agenda
+
+- **Atajos**: Avui · Demà · Aquest cap de setmana · Aquesta setmana · Tot el mes. **Destacats** con los carteles y **En curs** para exposiciones de varios días.
+- **Cuatro vistas**: lista por días (hora con barra de duración, icono, etiquetas Gratuït / Famílies / Cal inscripció / repetición), **semana** (mañana, tarde, noche), **mes** (iconos por día, barras de actos largos y panel lateral del día) y **mapa** ilustrado con los locales.
+- **Filtros combinables** (categoría, franja, gratuito, familias, sin inscripción, lugar) y **buscador**; todo queda en la URL y se puede compartir.
+- **Ficha de cada acto** con cartel, datos prácticos, añadir al calendario (Google o .ics), compartir por WhatsApp, cómo llegar, mapa, «El mateix dia», «Altres actes de l'entitat» y marcado schema.org/Event para Google.
+- **Calendarios descargables** (.ics con zona Europe/Madrid): toda la agenda, una categoría o la selección filtrada.
+- **Formulario para entidades** por pasos con vista previa en directo.
+- **Portada**: bloque «Avui / Aquest cap de setmana / I més endavant / En curs».
+- Datos reales de lasagrerina.com (finales de noviembre 2026 – enero 2027). Las horas con desfase de 12 h de la web actual se corrigen con la hora que dice la propia descripción del acto.
 
 ## Pautas para quien publica
 

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposa una activitat · LaSagrerina.com</title>
+<meta name="description" content="Envia la teva activitat a l&#x27;agenda de La Sagrerina.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="agenda" class="sec-agenda">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="caixa proposa">
+  <header class="proposa-cap">
+    <p class="avantitol">Per a entitats, equipaments i veïns</p>
+    <h1>Proposa una activitat</h1>
+    <p class="intro-gran">Omple la fitxa i la redacció la revisarà. Si tot és correcte, la publicarem a l'agenda en un o dos dies.</p>
+  </header>
+  <ol class="passos-form" aria-label="Passos">
+    <li aria-current="step">Què</li><li>Quan</li><li>On</li><li>Detalls</li><li>Qui</li>
+  </ol>
+  <div class="proposa-cos">
+    <form id="form-acte" class="formulari form-acte" novalidate>
+      <fieldset data-pas="0"><legend>Què</legend>
+        <label>Títol de l'activitat <input name="t" required maxlength="90" placeholder="Ex.: Concert de Nadal de la coral"></label>
+        <label>Categoria <select name="c" required>
+          <option>Concerts</option><option>Teatre</option><option>Exposicions</option><option>Xerrades</option><option>Infantil</option><option>Criança</option>
+          <option>Mercat</option><option>Tradicions</option><option>Patrimoni</option><option>Solidaritat</option><option>Salut</option><option>Jocs</option></select></label>
+        <label>Explica-ho breument <textarea name="desc" rows="4" maxlength="700" placeholder="Què s'hi farà, per a qui és, qui hi participa…"></textarea></label>
+        <label>Cartell o foto <input type="file" name="img" accept="image/*"><small>Millor sense text a sobre, o el cartell sencer. Mínim 1200 px.</small></label>
+      </fieldset>
+      <fieldset data-pas="1" hidden><legend>Quan</legend>
+        <div class="dues"><label>Dia d'inici <input type="date" name="d" required value="2026-12-20"></label><label>Hora d'inici <input type="time" name="h" value="18:00"></label></div>
+        <div class="dues"><label>Dia de final <small>(si dura diversos dies)</small><input type="date" name="df"></label><label>Hora de final <input type="time" name="f" value="19:30"></label></div>
+        <label>Es repeteix? <select name="rec"><option value="">No, és un sol dia</option><option>Cada setmana</option><option>Cada quinze dies</option><option>Un cop al mes</option></select></label>
+      </fieldset>
+      <fieldset data-pas="2" hidden><legend>On</legend>
+        <label>Lloc <select name="lloc"></select></label>
+        <label>Si és un altre lloc, l'adreça <input name="adreca" placeholder="Carrer, número"></label>
+      </fieldset>
+      <fieldset data-pas="3" hidden><legend>Detalls</legend>
+        <div class="dues"><label>Preu <select name="preu"><option>Gratuït</option><option>De pagament</option></select></label><label>Import <input name="import" placeholder="Ex.: 5 €"></label></div>
+        <label>Per a qui és? <select name="public"><option>Tothom</option><option>Famílies</option><option>Gent gran</option><option>Joves</option></select></label>
+        <label class="commutador"><input type="checkbox" name="insc"><span></span>Cal inscripció prèvia</label>
+        <label>Enllaç d'inscripció o més informació <input type="url" name="web" placeholder="https://"></label>
+        <label class="commutador"><input type="checkbox" name="acc"><span></span>Espai accessible amb cadira de rodes</label>
+      </fieldset>
+      <fieldset data-pas="4" hidden><legend>Qui</legend>
+        <label>Entitat o organització <input name="org" required placeholder="Ex.: AVV de la Sagrera"></label>
+        <label>Correu de contacte <input type="email" name="mail" required placeholder="nom@entitat.cat"><small>No es publicarà. Només per si hem de preguntar alguna cosa.</small></label>
+        <label class="commutador"><input type="checkbox" name="rgpd" required><span></span>Accepto que La Sagrerina guardi aquestes dades per publicar l'activitat.</label>
+      </fieldset>
+      <div class="form-nav">
+        <button type="button" class="boto boto-contorn" data-pas-ant hidden>← Enrere</button>
+        <button type="button" class="boto" data-pas-seg>Següent →</button>
+        <button type="submit" class="boto boto-suport" hidden>Envia a la redacció</button>
+      </div>
+      <div class="gracies-gran" hidden><div class="illus" aria-hidden="true"><svg><use href="#torre-linia"/></svg></div><h2>Rebut! Gràcies.</h2><p>La redacció revisarà l'activitat i la publicarà aviat. Si cal, et direm alguna cosa al correu.</p><p><a class="boto" href="agenda.html">Torna a l'agenda</a></p></div>
+    </form>
+    <aside class="proposa-previa" aria-live="polite">
+      <p class="avantitol">Així es veurà</p>
+      <div id="previa"></div>
+    </aside>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const f = document.getElementById('form-acte');
+  const passos = [...f.querySelectorAll('fieldset')], marques = [...document.querySelectorAll('.passos-form li')];
+  const LL = window.LLOCS || {};
+  f.lloc.innerHTML = Object.entries(LL).map(([k, l]) => `<option value="${k}">${l.nom}</option>`).join('');
+  let pas = 0;
+  const mostra = () => {
+    passos.forEach((p, i) => p.hidden = i !== pas);
+    marques.forEach((m, i) => { m.toggleAttribute('aria-current', i === pas); m.classList.toggle('fet', i < pas); });
+    f.querySelector('[data-pas-ant]').hidden = pas === 0;
+    f.querySelector('[data-pas-seg]').hidden = pas === passos.length - 1;
+    f.querySelector('[type=submit]').hidden = pas !== passos.length - 1;
+  };
+  const valid = () => { const r = [...passos[pas].querySelectorAll('[required]')].find(e => !e.checkValidity()); if (r) { r.reportValidity(); return false; } return true; };
+  f.querySelector('[data-pas-seg]').addEventListener('click', () => { if (valid()) { pas++; mostra(); } });
+  f.querySelector('[data-pas-ant]').addEventListener('click', () => { pas--; mostra(); });
+  f.addEventListener('submit', e => { e.preventDefault(); if (!valid()) return; passos.forEach(p => p.hidden = true); f.querySelector('.form-nav').hidden = true; f.querySelector('.gracies-gran').hidden = false; marques.forEach(m => m.classList.add('fet')); });
+  const MES = ['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
+  const previa = () => {
+    const d = f.d.value ? new Date(f.d.value + 'T12:00') : null, esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const ic = { Concerts:'concerts', 'Criança':'crianca', Mercat:'mercat', Teatre:'teatre', Xerrades:'xerrades', Exposicions:'exposicions', Patrimoni:'patrimoni', Solidaritat:'solidaritat', Jocs:'jocs', Tradicions:'tradicions', Infantil:'infantil', Salut:'salut' }[f.c.value];
+    document.getElementById('previa').innerHTML = `<div class="acte previa-acte">
+      <span class="full-calendari"><span>${d ? MES[d.getMonth()] : '—'}</span><b>${d ? d.getDate() : '?'}</b><span>${d ? ['dg','dl','dt','dc','dj','dv','ds'][d.getDay()] : ''}</span></span>
+      <span class="acte-text"><span class="acte-cat"><svg aria-hidden="true"><use href="#c-${ic}"/></svg>${esc(f.c.value)}</span><strong>${esc(f.t.value) || 'Títol de l\'activitat'}</strong>
+      <span class="acte-lloc">${esc(f.h.value)}${f.f.value ? '–' + esc(f.f.value) : ''} · ${esc((LL[f.lloc.value] || {}).nom || '')}</span>
+      <span class="fila2-ins">${f.preu.value === 'Gratuït' ? '<span class="ins ins-gratis">Gratuït</span>' : f.import.value ? `<span class="ins">${esc(f.import.value)}</span>` : ''}${f.public.value !== 'Tothom' ? `<span class="ins">${esc(f.public.value)}</span>` : ''}${f.insc.checked ? '<span class="ins ins-insc">Cal inscripció</span>' : ''}${f.rec.value ? `<span class="ins ins-rec">${esc(f.rec.value)}</span>` : ''}</span></span></div>`;
+  };
+  f.addEventListener('input', previa); mostra(); previa();
+});
+</script>
+<script src="agenda-dades.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
