@@ -1467,68 +1467,6 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .riu-firma::before { content: "per "; }
 .riu-llista a:hover b { color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Tauler del barri (v2): marc de fusta, suro amb textura i notes de paper */
-.tauler-marc { position: relative; padding: 14px; border-radius: 18px;
-  background: linear-gradient(135deg, #a8783f 0%, #8c5e2c 40%, #9d6c36 60%, #7d5226 100%);
-  box-shadow: inset 0 1px 0 rgba(255,235,200,.45), inset 0 -2px 0 rgba(0,0,0,.25), 0 18px 34px -18px rgba(60,35,5,.55), 0 2px 4px rgba(60,35,5,.2); }
-.tauler-placa { position: absolute; top: -13px; left: 50%; translate: -50% 0; z-index: 3; margin: 0; padding: .32rem 1.1rem; border-radius: 4px; white-space: nowrap;
-  font: 700 .72rem var(--sans); text-transform: uppercase; letter-spacing: .14em; color: #4a3410;
-  background: linear-gradient(180deg, #f3dc9a, #d4b05e 55%, #c49a42); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 6px -2px rgba(0,0,0,.4); }
-.tauler-placa span { font-weight: 500; letter-spacing: .06em; text-transform: none; opacity: .75; }
-.tauler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem 1.4rem; align-items: stretch; padding: 2.4rem 1.6rem 2rem; border-radius: 8px;
-  background-color: #c99f66;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 30% 20%, rgba(255,230,180,.35), transparent 60%);
-  box-shadow: inset 0 3px 10px rgba(50,28,5,.45), inset 0 0 0 1px rgba(60,35,5,.35); }
-:root[data-tema="fosc"] .tauler { background-color: #7a5c34; }
-@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .tauler { background-color: #7a5c34; } }
-
-.nota { --rot: 0deg; position: relative; display: flex; flex-direction: column; gap: .55rem; min-height: 100%; padding: 1.5rem 1.1rem 1rem; color: #2b2518;
-  background: #fffdf7 linear-gradient(175deg, rgba(255,255,255,.7), rgba(0,0,0,0) 30%, rgba(0,0,0,.035));
-  border-radius: 2px 2px 3px 14px / 2px 2px 3px 4px; rotate: var(--rot);
-  box-shadow: 0 1px 1px rgba(40,25,5,.15), 0 2px 3px rgba(40,25,5,.08), 0 14px 22px -14px rgba(40,25,5,.6), 6px 10px 14px -10px rgba(40,25,5,.45);
-  transition: rotate .35s cubic-bezier(.3,1.4,.5,1), transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s; }
-/* (sense pseudo-element de cantonada: l'ombra va per fora amb box-shadow) */
-.nota:nth-child(1) { --rot: -1.6deg; } .nota:nth-child(2) { --rot: 1.2deg; } .nota:nth-child(3) { --rot: -.8deg; } .nota:nth-child(4) { --rot: 1.5deg; } .nota:nth-child(5) { --rot: -1.1deg; }
-.nota-groga { background-color: #fff2a8; } .nota-rosa { background-color: #ffdcd2; } .nota-blava { background-color: #dde9f6; } .nota-blanca { background-color: #fffdf7; }
-.nota-crida { background-color: #fffdf7; background-image: repeating-linear-gradient(0deg, transparent 0 25px, rgba(31,78,140,.12) 25px 26px); }
-.nota-crida::before { content: ""; position: absolute; top: 0; bottom: 0; left: 18px; width: 1.5px; background: rgba(196,83,47,.35); }
-a.nota:hover, a.nota:focus-visible { --rot: 0deg; transform: translateY(-6px) scale(1.025); z-index: 2; box-shadow: 0 2px 2px rgba(40,25,5,.12), 0 26px 34px -18px rgba(40,25,5,.65); }
-a.nota:hover .xinxeta { animation: xinxeta-balla .5s ease; }
-@keyframes xinxeta-balla { 30% { rotate: -14deg; } 60% { rotate: 8deg; } }
-
-.nota-cap { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-bottom: .55rem; border-bottom: 1px dashed rgba(60,40,10,.25); }
-.nota-tipus { display: inline-flex; align-items: center; gap: .35rem; font: 800 .64rem var(--sans); text-transform: uppercase; letter-spacing: .12em; color: #7a5a24; }
-.nota-tipus svg { width: 15px; height: 15px; }
-.nota-data { font: 700 .7rem var(--sans); color: #2b2518; background: rgba(255,255,255,.65); border: 1px solid rgba(60,40,10,.2); border-radius: 999px; padding: .12rem .5rem; white-space: nowrap; }
-.nota-titol { font: 700 1.7rem/1 "Caveat", cursive; color: #22303f; letter-spacing: -.005em; }
-.nota p { margin: 0; font: 400 .88rem/1.45 var(--serif); color: #3b3324; }
-.nota-peu { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .5rem; }
-.nota-peu em { font: italic 600 .74rem var(--sans); color: #7a6745; }
-.nota-mes { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2b2518; color: #fff8e6; font-size: .8rem; transition: transform .25s, background .2s; }
-a.nota:hover .nota-mes { transform: translateX(3px); background: var(--teula); }
-
-/* Subjeccions: xinxeta amb brillantor i ombra, i cinta adhesiva amb estampat */
-.xinxeta { position: absolute; top: -9px; left: 50%; translate: -50% 0; width: 20px; height: 20px; border-radius: 50%; z-index: 2; transform-origin: 50% 100%;
-  background: radial-gradient(circle at 34% 30%, #fff 0 8%, #ff9478 16%, #c4532f 52%, #7a2508 100%);
-  box-shadow: 3px 5px 5px -1px rgba(30,15,0,.45), inset -1px -2px 2px rgba(0,0,0,.25); }
-.xinxeta::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 6px; translate: -50% -2px; background: linear-gradient(#9aa0a6, #5f6368); border-radius: 0 0 1px 1px; z-index: -1; }
-.xinxeta-blava { background: radial-gradient(circle at 34% 30%, #fff 0 8%, #8fb4e8 16%, #1f4e8c 55%, #0e2a52 100%); }
-.xinxeta-verda { background: radial-gradient(circle at 34% 30%, #fff 0 8%, #8fd1ac 16%, #2f6b4f 55%, #143524 100%); }
-.cinta-adhesiva { position: absolute; top: -12px; left: 50%; translate: -50% 0; rotate: -3deg; width: 84px; height: 24px; z-index: 2; opacity: .88;
-  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.75) 0 6px, rgba(196,83,47,.35) 6px 9px);
-  clip-path: polygon(3% 0, 97% 0, 100% 20%, 96% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 4% 20%, 0 0);
-  box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.cinta-groga { background: repeating-linear-gradient(-45deg, rgba(255,247,200,.85) 0 6px, rgba(245,196,0,.45) 6px 9px); rotate: 4deg; }
-
-@media (max-width: 1080px) { .tauler { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) {
-  .tauler-marc { padding: 10px; }
-  .tauler { grid-template-columns: 1fr 1fr; padding: 2rem .9rem 1.2rem; gap: 1.3rem .9rem; }
-  .nota-titol { font-size: 1.45rem; }
-}
-@media (max-width: 440px) { .tauler { grid-template-columns: 1fr; } .nota:nth-child(n) { --rot: 0deg; } }
-
 /* Mur d'entitats */
 .entitats-mur { margin-top: 2.2rem; }
 .entitats-mur h3 { font: 700 1.5rem var(--serif); margin-bottom: 1rem; }
@@ -1640,12 +1578,6 @@ img.carrega.carregada { opacity: 1; }
 .infografia .tram { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1s ease .3s; }
 .infografia.dibuixat .tram { stroke-dashoffset: 0; }
 
-/* Tauler: les notes cauen al seu lloc */
-.tauler .nota { opacity: 0; transform: translateY(-14px) rotate(4deg); }
-.tauler.dibuixat .nota { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.3,1.5,.5,1), rotate .35s, box-shadow .35s; }
-.tauler.dibuixat .nota:nth-child(2) { transition-delay: .08s; } .tauler.dibuixat .nota:nth-child(3) { transition-delay: .16s; }
-.tauler.dibuixat .nota:nth-child(4) { transition-delay: .24s; } .tauler.dibuixat .nota:nth-child(5) { transition-delay: .32s; }
-.tauler.dibuixat a.nota:hover { transition-delay: 0s; transform: translateY(-6px) scale(1.025); }
 
 /* Col·laboradors: entren saltant */
 .escriuen-llista li { opacity: 0; transform: translateY(12px) scale(.9); transition: opacity .45s ease, transform .5s cubic-bezier(.3,1.5,.5,1); }
@@ -1679,7 +1611,7 @@ img.carrega.carregada { opacity: 1; }
 .peu ul a:hover, .riu-llista a:hover b, .desplegable-item:hover { background-size: 100% 1.5px; text-decoration: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .capcal-seccio::before, .infografia .fila-dada, .tauler .nota, .escriuen-llista li, img.carrega { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .capcal-seccio::before, .infografia .fila-dada, .cartell, .escriuen-llista li, img.carrega { transition: none !important; transform: none !important; opacity: 1 !important; }
   .capcal-seccio::before { transform: scaleX(1) !important; }
   .infografia .tram { stroke-dashoffset: 0; }
 }
@@ -1703,4 +1635,95 @@ img.carrega.carregada { opacity: 1; }
 .instal-dialeg .instal-tanca { position: absolute; top: .6rem; right: .7rem; }
 .instal-dialeg .boto { width: 100%; }
 .ico-txt { display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; border: 1px solid var(--linia); border-radius: 5px; font-size: .85em; }
-.nota-crida { padding-left: 1.75rem; }
+
+/* Notícia generada des de l'article real */
+.text-noticia img { width: 100%; height: auto; border-radius: 8px; margin: 1.4em 0 .4em; }
+.text-noticia figure { margin: 1.6em 0; }
+.text-noticia figcaption { font-family: var(--sans); }
+.text-noticia blockquote { margin: 1.6em 0; padding-left: 1.2rem; border-left: 4px solid var(--sec); font-style: italic; color: var(--text-2); }
+.text-noticia h3, .text-noticia h4 { font: 700 1.3rem var(--serif); margin: 1.8em 0 .5em; }
+.text-noticia ul, .text-noticia ol { padding-left: 1.3rem; }
+.text-noticia a { color: var(--enllac); text-decoration: underline; }
+.text-noticia .original { margin-top: 2.4em; padding-top: 1rem; border-top: 1px solid var(--linia); font: .85rem var(--sans); color: var(--gris); }
+.text-noticia .original::first-letter { all: unset; }
+/* Memòria: to sobri per a les despedides */
+.sec-memoria { --sec: #5f5a52; }
+:root[data-tema="fosc"] .sec-memoria { --sec: #b3ab9c; }
+.memoria .noticia-foto img { filter: grayscale(1) contrast(1.05); }
+.memoria .noticia-cap h1 { font-weight: 600; }
+.memoria .text-noticia > p:first-of-type::first-letter { color: var(--tinta); }
+.memoria .etiqueta { background: #5f5a52; }
+.memoria .progres { background: #5f5a52; }
+
+/* Res no pot fer la pàgina més ampla que la pantalla (si passa, el mòbil allunya la vista i la barra inferior es descol·loca) */
+body { overflow-x: clip; }
+.ag-controls > *, .ag-controls-dreta, .ag-controls .xips, .cerca-gran > * { min-width: 0; max-width: 100%; }
+.cerca-gran input { min-width: 0; width: 100%; }
+@media (max-width: 600px) { .cerca-gran .boto { padding-inline: .9rem; } }
+.proposa-cos > *, .form-acte, .form-acte fieldset, .form-acte label { min-width: 0; }
+.form-acte input, .form-acte select, .form-acte textarea { max-width: 100%; min-width: 0; }
+
+/* =========================================================
+   TAULER DEL BARRI v3 · cartells amb tires per arrencar
+   ========================================================= */
+.tauler-v3 { position: relative; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 20px; background: var(--fons-2); border: 1px solid var(--linia); overflow: hidden; isolation: isolate; }
+.tauler-v3::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--marca); opacity: .045; -webkit-mask: var(--panot) 0 0 / 48px; mask: var(--panot) 0 0 / 48px; }
+.tauler-cap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.tauler-cap p { font: 700 .76rem var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--marca); }
+.tauler-cap p span { font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--gris); }
+:root[data-tema="fosc"] .tauler-cap p { color: var(--tinta); }
+.tauler-cap .boto { padding: .5rem 1rem; font-size: .85rem; }
+.tauler-graella { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.2rem; align-items: stretch; }
+
+.cartell { --c: var(--teula); --c-fons: #fbeee8; position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 6px 6px 4px 4px; background: var(--c-fons); color: #2b2518;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(40,25,5,.08), 0 12px 24px -16px rgba(40,25,5,.35);
+  transition: transform .35s cubic-bezier(.3,1.3,.5,1), box-shadow .35s; }
+.cartell-gran { grid-row: span 2; }
+.ct-teula { --c: #bc3c10; --c-fons: #fbefe9; } .ct-groc { --c: #a87f00; --c-fons: #fff8dc; } .ct-blau { --c: #1f4e8c; --c-fons: #edf3fb; }
+.ct-sepia { --c: #8a6a43; --c-fons: #f7f0e4; } .ct-verd { --c: #2f6b4f; --c-fons: #eef6f1; }
+a.cartell:hover, a.cartell:focus-visible { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(40,25,5,.08), 0 22px 34px -18px rgba(40,25,5,.45); }
+
+.ct-banda { display: flex; justify-content: space-between; align-items: center; padding: .6rem .9rem; border-radius: 6px 6px 0 0; background: var(--c); color: #fff; }
+.ct-cat { display: inline-flex; align-items: center; gap: .4rem; font: 800 .66rem var(--sans); text-transform: uppercase; letter-spacing: .14em; }
+.ct-cat svg { width: 16px; height: 16px; }
+.ct-forat { width: 10px; height: 10px; border-radius: 50%; background: var(--fons-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+
+.ct-cos { position: relative; flex: 1; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "titol data" "text text" "org org"; align-content: start; gap: .6rem 1rem; padding: 1rem 1rem .9rem; }
+.ct-data { grid-area: data; align-self: start; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 58px; padding: .4rem .5rem .35rem; border-radius: 8px; background: #fff; border: 1px solid color-mix(in srgb, var(--c) 25%, transparent); }
+.ct-data b { font: 800 1.9rem/1 var(--serif); color: var(--c); letter-spacing: -.04em; font-variation-settings: "opsz" 144; }
+.ct-data span { font: 700 .6rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: #6b5a3a; margin-top: .15rem; white-space: nowrap; }
+.ct-titol { grid-area: titol; align-self: center; font: 700 1.28rem/1.12 var(--serif); letter-spacing: -.015em; color: #1f1a12; text-wrap: balance; font-variation-settings: "opsz" 72; }
+.cartell-gran .ct-titol { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; font-variation-settings: "opsz" 144, "SOFT" 60; }
+.cartell-gran .ct-data { min-width: 78px; } .cartell-gran .ct-data b { font-size: 2.7rem; }
+.cartell-gran .ct-cos { padding: 1.4rem 1.4rem 1.2rem; gap: .9rem 1.2rem; }
+.ct-text { grid-area: text; font: 400 .9rem/1.5 var(--serif); color: #3f3626; }
+.cartell-gran .ct-text { font-size: 1.08rem; }
+.ct-org { grid-area: org; align-self: end; display: flex; align-items: center; gap: .5rem; margin-top: .3rem; padding-top: .7rem; border-top: 1px solid color-mix(in srgb, var(--c) 18%, transparent); font: 600 .78rem var(--sans); color: #5c4d33; }
+.ct-org i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font: 800 .56rem var(--sans); font-style: normal; flex: none; }
+
+/* Tires per arrencar */
+.ct-tires { display: grid; grid-template-columns: repeat(5, 1fr); height: 74px; border-top: 1.5px dashed color-mix(in srgb, var(--c) 45%, transparent); border-radius: 0 0 4px 4px; }
+.ct-tires span { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; rotate: 180deg; padding: .45rem 0; font: 600 .6rem/1 var(--sans); color: #5c4d33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px dashed color-mix(in srgb, var(--c) 35%, transparent); background: var(--c-fons); transition: transform .3s ease; transform-origin: bottom; }
+.ct-tires span:first-child { border-right: 0; }
+.ct-tires span.arrencada { visibility: hidden; }
+.cartell-gran .ct-tires { grid-template-columns: repeat(7, 1fr); height: 86px; }
+a.cartell:hover .ct-tires span:nth-child(4) { transform: rotate(-5deg) translateY(4px); }
+
+/* Aparició */
+.tauler-graella .cartell { opacity: 0; translate: 0 16px; }
+.tauler-v3.dibuixat .cartell { opacity: 1; translate: 0 0; transition: opacity .5s ease, translate .6s cubic-bezier(.3,1.3,.5,1), transform .35s cubic-bezier(.3,1.3,.5,1), box-shadow .35s; }
+.tauler-v3.dibuixat .cartell:nth-child(2) { transition-delay: .07s, .07s, 0s, 0s; } .tauler-v3.dibuixat .cartell:nth-child(3) { transition-delay: .14s, .14s, 0s, 0s; }
+.tauler-v3.dibuixat .cartell:nth-child(4) { transition-delay: .21s, .21s, 0s, 0s; } .tauler-v3.dibuixat .cartell:nth-child(5) { transition-delay: .28s, .28s, 0s, 0s; }
+:root[data-tema="fosc"] .tauler-v3 .cartell { filter: brightness(.93); }
+@media (max-width: 1000px) { .tauler-graella { grid-template-columns: 1fr 1fr; } .cartell-gran { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 600px) { .tauler-graella { grid-template-columns: 1fr; } .ct-tires { height: 62px; } }
+@media (prefers-reduced-motion: reduce) { .tauler-graella .cartell { opacity: 1; translate: none; } }
+.ct-tires { height: 92px; overflow: hidden; }
+.cartell-gran .ct-tires { height: 100px; }
+.ct-tires span { height: 92px; max-height: 100%; min-height: 0; font-size: .62rem; letter-spacing: .03em; }
+@media (max-width: 600px) { .ct-tires { height: 84px; } .ct-tires span { height: 84px; } }
+.ct-tires span { transform-origin: center; }
+a.cartell:hover .ct-tires span:nth-child(4) { transform: rotate(4deg) translateY(3px); }
+.cartell-gran .ct-cos { grid-template-areas: "titol data" "text text" "foto foto" "org org"; }
+.ct-foto { grid-area: foto; display: block; border-radius: 6px; overflow: hidden; background: #fff; padding: 6px; box-shadow: 0 6px 14px -10px rgba(40,25,5,.5); rotate: -1deg; }
+.ct-foto img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 3px; }

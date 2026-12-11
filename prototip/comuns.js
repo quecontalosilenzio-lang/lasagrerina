@@ -181,29 +181,29 @@
   const SECCIONS = [
     ['inici', 'index.html', 'Inici', 'actualitat'],
     ['actualitat', 'seccio.html', 'Actualitat', 'actualitat', [
-      ['La Meridiana estrena nova imatge, però la Sagrera continua reclamant solucions', 'noticia.html', '6 des.'],
-      ['La solidaritat de la Sagrera continua ben viva', 'noticia.html', '10 des.'],
+      ['La Meridiana estrena nova imatge, però la Sagrera continua reclamant solucions', 'noticia.html?id=18432', '6 des.'],
+      ['La solidaritat de la Sagrera continua ben viva', 'noticia.html?id=18449', '10 des.'],
       ['I la Sagrera, com ha votat?', 'index.html#dades', '30 nov.']]],
     ['agenda', 'agenda.html', 'Agenda', 'agenda', [
       ['Arribada dels tions i bingo musical', 'agenda.html', 'Avui 17:30'],
       ["L'artesania arriba al Mercat de Felip II", 'agenda.html', 'Ds 10:30'],
       ['La Mostra Mabuse fa 25 anys', 'agenda.html', 'Dg 12:00']]],
     ['historia', 'historia.html', 'Història', 'historia', [
-      ['40 anys del parc de la Pegaso (i VII)', 'noticia.html', '14 nov.'],
-      ['Els arqueòlegs tornen a la Sagrera', 'noticia.html', '9 oct.'],
-      ["Monturiol va morir a la Sagrera. Per què no hi torna l'Ictíneo II?", 'noticia.html', '6 set.']]],
+      ['40 anys del parc de la Pegaso (i VII)', 'noticia.html?id=18022', '14 nov.'],
+      ['Els arqueòlegs tornen a la Sagrera', 'noticia.html?id=17423', '9 oct.'],
+      ["Monturiol va morir a la Sagrera. Per què no hi torna l'Ictíneo II?", 'noticia.html?id=17099', '6 set.']]],
     ['opinio', 'seccio.html?s=opinio', "L'article", 'opinio', [
-      ['La Trabucada: Pirateria al segle XXI', 'noticia.html', '6 des.'],
-      ['La Trabucada: Els bàrbars de Brussel·les', 'noticia.html', '29 nov.'],
-      ['Obres il·luminades', 'noticia.html', '4 des.']]],
+      ['La Trabucada: Pirateria al segle XXI', 'noticia.html?id=18421', '6 des.'],
+      ['La Trabucada: Els bàrbars de Brussel·les', 'noticia.html?id=18337', '29 nov.'],
+      ['Obres il·luminades', 'noticia.html?id=18416', '4 des.']]],
     ['sagrerencs', 'sagrerencs.html', 'Sagrerencs', 'sagrerencs', [
-      ['Carme Terré: quaranta anys fent comunitat', 'noticia.html', '11 des.'],
-      ['Ens ha deixat Consol Rovira, l\'àvia de la Sagrera', 'noticia.html', '23 set.'],
-      ["Medalla d'Honor per a Antònia Luengo", 'noticia.html', '11 nov. 2025']]],
+      ['Carme Terré: quaranta anys fent comunitat', 'noticia.html?id=18501', '11 des.'],
+      ['Ens ha deixat Consol Rovira, l\'àvia de la Sagrera', 'noticia.html?id=17339', '23 set.'],
+      ["Medalla d'Honor per a Antònia Luengo", 'noticia.html?id=14068', '11 nov. 2025']]],
     ['comerc', 'index.html#comerc', 'Comerç', 'comerc', [
-      ['Bauhaus obre a la Meridiana', 'noticia.html', '10 des.'],
+      ['Bauhaus obre a la Meridiana', 'noticia.html?id=18489', '10 des.'],
       ["L'artesania arriba al Mercat de Felip II", 'agenda.html', 'Ds 12'],
-      ['El Mercat de Felip II fa 60 anys', 'noticia.html', '21 març']]],
+      ['El Mercat de Felip II fa 60 anys', 'noticia.html?id=15461', '21 març']]],
     ['revista', 'revista.html', 'Revista', 'revista'],
   ];
   const menu = SECCIONS.map(([id, href, txt, sec, ultimes]) => `
@@ -369,7 +369,7 @@
       if (el.matches('.xifra b, [data-compta]')) compta(el);
       obsViu.unobserve(el);
     }), { threshold: .35 });
-    document.querySelectorAll('.capcal-seccio, .xifra b, [data-compta], .infografia, .tauler, .escriuen-llista').forEach(el => obsViu.observe(el));
+    document.querySelectorAll('.capcal-seccio, .xifra b, [data-compta], .infografia, .tauler-v3, .escriuen-llista').forEach(el => obsViu.observe(el));
 
     // Toc a la barra inferior: petit rebot
     document.querySelectorAll('.barra-inferior a').forEach(a => a.addEventListener('pointerdown', () => { a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); }));
@@ -392,7 +392,10 @@
     const android = /android/i.test(ua), samsung = /SamsungBrowser/i.test(ua), firefox = /firefox|fxios/i.test(ua);
     if (esApp) document.querySelectorAll('.instal-peu, .menu-instal').forEach(el => el.remove());
 
-    const passos = () => iOS ? ['Toca el botó <b>Compartir</b> <span class="ico-txt">⎋</span> a la barra del navegador.', 'Baixa i tria <b>Afegeix a la pantalla d\'inici</b>.', 'Toca <b>Afegeix</b>. Ja la tens!']
+    const criOS = /CriOS|FxiOS|EdgiOS/i.test(ua);
+    const passos = () => iOS && criOS ? ['Toca el botó <b>Compartir</b> <span class="ico-txt">⎋</span> a la barra d\'adreces, a dalt.', 'Tria <b>Afegeix a la pantalla d\'inici</b>.', 'Toca <b>Afegeix</b>. Ja la tens!']
+      : iOS ? ['A Safari, toca el botó <b>Compartir</b> <span class="ico-txt">⎋</span> de la barra de baix.', 'Baixa i tria <b>Afegeix a la pantalla d\'inici</b>.', 'Toca <b>Afegeix</b>. Ja la tens!']
+      : false ? ['Toca el botó <b>Compartir</b> <span class="ico-txt">⎋</span> a la barra del navegador.', 'Baixa i tria <b>Afegeix a la pantalla d\'inici</b>.', 'Toca <b>Afegeix</b>. Ja la tens!']
       : samsung ? ['Toca el menú <b>☰</b> a baix a la dreta.', 'Tria <b>Afegeix pàgina a</b> → <b>Pantalla d\'inici</b>.', 'Confirma amb <b>Afegeix</b>.']
       : firefox ? ['Toca el menú <b>⋮</b>.', 'Tria <b>Instal·la</b> (o <b>Afegeix a la pantalla d\'inici</b>).', 'Confirma-ho.']
       : android ? ['Toca el menú <b>⋮</b> a dalt a la dreta.', 'Tria <b>Instal·la l\'aplicació</b> (o <b>Afegeix a la pantalla d\'inici</b>).', 'Toca <b>Instal·la</b>. Ja la tens!']
@@ -416,13 +419,13 @@
       if (esApp || localStorage.getItem('sagrerina-instal-tancat') || innerWidth >= 900 || document.querySelector('.instal-targeta')) return;
       document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" aria-label="Instal·la l'app">
         <img src="img/icona-180.png" alt="" width="44" height="44">
-        <p><b>La Sagrerina, a la teva pantalla</b><span>Instal·la-la com una app. Ocupa molt poc.</span></p>
+        <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Afegeix-la a la pantalla d\'inici: s\'obre com una app.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
         <button type="button" class="boto" data-instal>Instal·la</button>
         <button type="button" class="instal-tanca" aria-label="Tanca">×</button></aside>`);
     };
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraTargeta(); });
     // Si el navegador no avisa (iOS, Samsung, Firefox o Chrome que encara no ho ha decidit), la targeta surt igualment a la segona pàgina
-    if (!esApp && sessionStorage.getItem('sagrerina-pagines') >= 1) setTimeout(mostraTargeta, 2500);
+    if (!esApp) setTimeout(mostraTargeta, sessionStorage.getItem('sagrerina-pagines') >= 1 ? 2500 : 6000);
     sessionStorage.setItem('sagrerina-pagines', (+sessionStorage.getItem('sagrerina-pagines') || 0) + 1);
 
     document.addEventListener('click', async e => {
