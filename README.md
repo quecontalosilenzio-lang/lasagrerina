@@ -56,6 +56,15 @@ Parámetros útiles: `?sense-carrega` (sin pantalla de carga), `?temporada=nadal
 - **Portada**: bloque «Avui / Aquest cap de setmana / I més endavant / En curs».
 - Datos reales de lasagrerina.com (finales de noviembre 2026 – enero 2027). Las horas con desfase de 12 h de la web actual se corrigen con la hora que dice la propia descripción del acto.
 
+## App (PWA) para iOS y Android
+
+- **Instalable**: manifiesto con iconos (también *maskable* para Android), accesos directos (Avui, Cap de setmana, Cerca) y pantallas de arranque para iPhone y iPad.
+- **Android/Chrome**: botón «Instal·la-la» en el pie y una tarjeta discreta en el móvil (se puede cerrar y no vuelve a salir).
+- **iOS/iPadOS**: Safari no permite el botón; la tarjeta explica «Compartir → Afegeix a la pantalla d'inici».
+- **Sin conexión**: el *service worker* (`sw.js`) guarda las páginas y las fotos ya vistas; si no hay red y la página no se ha visitado, sale `sense-connexio.html`.
+- Abierta como app, se oculta la franja superior y se respetan la muesca y la barra inferior del móvil.
+- Solo funciona por **https** (GitHub Pages o el VPS); abriendo los archivos en local no se activa.
+
 ## Pautas para quien publica
 
 - **Fotos limpias**: subir la foto sin texto encima. El titular y la sección los pone la web.

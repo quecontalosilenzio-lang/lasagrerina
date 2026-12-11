@@ -1,14 +1,25 @@
 {
+  "id": "./",
   "name": "LaSagrerina.com · Diari independent de La Sagrera",
   "short_name": "La Sagrerina",
+  "description": "El diari del barri, fet pel barri: notícies, agenda, història i entitats de la Sagrera.",
   "lang": "ca",
-  "start_url": "index.html",
+  "dir": "ltr",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f7f2e8",
   "theme_color": "#403418",
+  "categories": ["news", "lifestyle", "social"],
   "icons": [
     { "src": "img/icona-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "img/icona-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "img/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Què fem avui?", "short_name": "Avui", "url": "./agenda.html?r=avui", "icons": [{ "src": "img/icona-192.png", "sizes": "192x192" }] },
+    { "name": "Agenda del cap de setmana", "short_name": "Cap de setmana", "url": "./agenda.html?r=cap", "icons": [{ "src": "img/icona-192.png", "sizes": "192x192" }] },
+    { "name": "Cerca al diari", "short_name": "Cerca", "url": "./cerca.html", "icons": [{ "src": "img/icona-192.png", "sizes": "192x192" }] }
   ]
 }

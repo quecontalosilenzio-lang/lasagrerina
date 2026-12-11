@@ -1537,3 +1537,19 @@ a.nota:hover { rotate: 0deg; transform: translateY(-4px) scale(1.02); z-index: 2
   .escriuen-llista li, .escriuen-llista a { width: 92px; font-size: .82rem; }
 }
 @media (max-width: 420px) { .tauler { grid-template-columns: 1fr; } }
+
+/* ---------- PWA ---------- */
+.instal-peu { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--superficie); border: 1px dashed var(--linia); }
+.instal-peu img, .instal-targeta img { border-radius: 10px; flex: none; }
+.instal-peu p, .instal-targeta p { flex: 1; margin: 0; }
+.instal-peu b, .instal-targeta p > b { display: block; color: var(--tinta); font-family: var(--serif); font-size: 1.05rem; }
+.instal-peu span, .instal-targeta span { font-size: .85rem; color: var(--text-2); }
+.instal-targeta { position: fixed; left: .7rem; right: .7rem; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 70; display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linia); box-shadow: 0 16px 30px -12px rgba(0,0,0,.35); animation: menu-entra .3s ease-out; }
+.instal-targeta .boto { padding: .5rem .9rem; font-size: .85rem; }
+.instal-tanca { border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--gris); padding: .2rem .3rem; }
+/* Quan s'obre com a app: sense la franja superior i amb la capçalera més compacta */
+.mode-app .franja-superior { display: none; }
+.mode-app .capcal-diari { padding-top: calc(.6rem + env(safe-area-inset-top)); }
+.sense-connexio .ma { display: block; margin: 1rem auto 0; text-align: center; font-size: 1.6rem; }
+.desades { list-style: none; padding: 0; margin: 1.4rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.desades a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--superficie); font-weight: 600; }

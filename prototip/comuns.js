@@ -12,7 +12,30 @@
     <link rel="icon" href="img/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="img/icona-32.png">
     <link rel="apple-touch-icon" href="img/icona-180.png">
-    <link rel="manifest" href="manifest.webmanifest">`);
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="La Sagrerina">
+    <meta name="theme-color" content="#1a1611" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="img/arrencada-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">`);
+
+  // ---------- PWA: service worker (només per https o localhost) ----------
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  const esApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (esApp) root.classList.add('mode-app');
 
   // ---------- Tema: clar, fosc o automàtic ----------
   const tema = localStorage.getItem('sagrerina-tema');
@@ -259,6 +282,11 @@
 <footer class="peu">
   <div class="peu-panot" aria-hidden="true"></div>
   <p class="peu-salutacio caixa">Fet per veïns i veïnes de la Sagrera, per al barri. <span>Gràcies per llegir-nos!</span></p>
+  <div class="caixa instal-peu" hidden>
+    <img src="img/icona-180.png" alt="" width="48" height="48">
+    <p><b>Porta't La Sagrerina al mòbil</b><span>Com una app: a la pantalla d'inici, més ràpida i també sense connexió.</span></p>
+    <button type="button" class="boto" data-instal>Instal·la-la</button>
+  </div>
   <div class="caixa peu-dins">
     <div class="peu-marca">
       ${logo('p')}
@@ -315,6 +343,30 @@
       });
     }
     if (!document.querySelector('main > .suport:last-child')) document.querySelector('.peu').classList.add('sense-suport');
+
+    // ---------- PWA: instal·lar ----------
+    let peticio = null;
+    const iOS = (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !esApp;
+    const mostraInstal = () => {
+      document.querySelectorAll('.instal-peu').forEach(el => (el.hidden = false));
+      if (!localStorage.getItem('sagrerina-instal-tancat') && innerWidth < 900 && !document.querySelector('.instal-targeta')) {
+        document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" role="dialog" aria-label="Instal·la l'app">
+          <img src="img/icona-180.png" alt="" width="44" height="44">
+          <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Toca <b>Compartir</b> i després <b>Afegeix a la pantalla d\'inici</b>.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
+          ${iOS ? '' : '<button type="button" class="boto" data-instal>Instal·la</button>'}
+          <button type="button" class="instal-tanca" aria-label="Tanca">×</button></aside>`);
+      }
+    };
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraInstal(); });
+    if (iOS && sessionStorage.getItem('sagrerina-vist')) setTimeout(mostraInstal, 4000);
+    document.addEventListener('click', async e => {
+      if (e.target.closest('[data-instal]') && peticio) {
+        peticio.prompt(); await peticio.userChoice; peticio = null;
+        document.querySelectorAll('.instal-peu, .instal-targeta').forEach(el => el.remove());
+      }
+      if (e.target.closest('.instal-tanca')) { localStorage.setItem('sagrerina-instal-tancat', '1'); e.target.closest('.instal-targeta').remove(); }
+    });
+    addEventListener('appinstalled', () => document.querySelectorAll('.instal-peu, .instal-targeta').forEach(el => el.remove()));
 
     // Festa Major: la cinta groga es converteix en programa de festes
     if (root.dataset.temporada === 'festamajor') {

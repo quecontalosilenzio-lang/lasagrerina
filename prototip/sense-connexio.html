@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sense connexió · LaSagrerina.com</title>
+<meta name="description" content="No hi ha connexió a internet.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="offline">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="caixa pagina-404 sense-connexio">
+  <div class="illus" aria-hidden="true"><svg><use href="#pont"/></svg></div>
+  <h1>Ara mateix no hi ha connexió</h1>
+  <p>Però no pateixis: les pàgines que ja has llegit es poden tornar a obrir sense internet.</p>
+  <p class="ma">Quan tornis a tenir cobertura, ens hi tornem a veure!</p>
+  <ul class="desades" id="desades"></ul>
+  <p class="botons"><button class="boto" type="button" onclick="location.reload()">Torna-ho a provar</button></p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!('caches' in window)) return;
+  const noms = { 'index.html': 'Portada', 'agenda.html': 'Agenda del barri', 'noticia.html': 'Carme Terré: quaranta anys fent comunitat', 'historia.html': "La Sagrera d'abans",
+    'revista.html': 'Tota la Sagrera', 'sagrerencs.html': 'Sagrerencs', 'seccio.html': 'Actualitat', 'qui-som.html': 'Qui som', 'suport.html': 'Dona suport' };
+  const vistes = new Set();
+  for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) {
+    const f = new URL(r.url).pathname.split('/').pop(); if (noms[f]) vistes.add(f);
+  }
+  document.getElementById('desades').innerHTML = [...vistes].map(f => `<li><a href="${f}">${noms[f]}</a></li>`).join('');
+});
+</script>
+</body>
+</html>
