@@ -11,7 +11,7 @@
 <!-- Prototip: a producció les fonts aniran autoallotjades (RGPD) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estil.css">
 </head>
 <body data-pagina="inici">
@@ -107,10 +107,38 @@
   </div>
 </section>
 
+<!-- TAULER DEL BARRI I ENTITATS -->
+<section class="caixa tauler-seccio" aria-labelledby="t-tauler">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-tauler">El tauler del barri</h2>
+    <a class="enllac-fletxa" href="mailto:lasagrerina@gmail.com?subject=Per%20al%20tauler%20del%20barri">Penja-hi el teu avís</a>
+  </div>
+  <div class="tauler">
+    <a class="nota nota-groga" href="agenda.html"><span class="xinxeta"></span><b>Porta joguines!</b><p>Circuit de les Joguines: intercanviem, reparem i donem una nova vida a les joguines.</p><small>Ds 19 · 10–13 h · Jardins d'Elx</small><em>Menjador Ca la Rosa</em></a>
+    <a class="nota nota-blanca" href="agenda.html"><span class="cinta-adhesiva"></span><b>Bingo i karaoke per La Marató</b><p>Una tarda per cantar, jugar i col·laborar. Entrada: 10 €.</p><small>Dg 13 · 17 h · Espai 30</small><em>Entitats de la Sagrera per La Marató</em></a>
+    <div class="nota nota-rosa"><span class="xinxeta"></span><b>Gràcies, Sagrera!</b><p>Aquest novembre hem recollit prop de 1.800 quilos de productes i 90 paquets de bolquers per a DISA i La Sagrera Es Mou pels Infants.</p><em>La Sagrera Es Mou</em></div>
+    <a class="nota nota-blava" href="agenda.html"><span class="cinta-adhesiva"></span><b>Aprèn a salvar una vida</b><p>Sessió pràctica de reanimació i ennuegaments. Cal inscripció.</p><small>Dj 17 · 19 h · Torre de la Sagrera</small><em>CAP de la Sagrera</em></a>
+    <a class="nota nota-blanca nota-crida" href="mailto:lasagrerina@gmail.com?subject=Vull%20col%C2%B7laborar"><span class="xinxeta"></span><b>Busquem mans!</b><p>Vols escriure, fer fotos o explicar què passa al teu carrer? La Sagrerina la fem entre tots.</p><em>La redacció</em></a>
+  </div>
+
+  <div class="entitats-mur">
+    <h3>Les entitats que fan barri <span class="ma">i les que vindran!</span></h3>
+    <ul>
+      <li><a href="cerca.html?q=AVV">AVV de la Sagrera</a></li><li><a href="cerca.html?q=Sagrera%20Es%20Mou">La Sagrera Es Mou</a></li><li><a href="cerca.html?q=Torre">Torre de la Sagrera</a></li>
+      <li><a href="cerca.html?q=Barraca">Centre Cívic La Barraca</a></li><li><a href="cerca.html?q=Bostik">La Nau Bostik</a></li><li><a href="cerca.html?q=Càspita">Associació Càspita</a></li>
+      <li><a href="cerca.html?q=Espai%2030">Espai 30 – Ateneu Sagrerenc</a></li><li><a href="cerca.html?q=SAAC">SAAC</a></li><li><a href="cerca.html?q=Comissió">Comissió de festes</a></li>
+      <li><a href="cerca.html?q=Biblioteca">Biblioteca Maria Clotet</a></li><li><a href="cerca.html?q=ImpulSa">ImpulSa Dones</a></li><li><a href="cerca.html?q=DISA">DISA, Rebost solidari</a></li>
+      <li><a href="cerca.html?q=Mirada">Mirada de Dona</a></li><li><a href="cerca.html?q=Boges">Boges pel Ball</a></li><li><a href="cerca.html?q=PhotoSagrera">PhotoSagrera</a></li>
+      <li><a href="cerca.html?q=Locomotora">La Locomotora Negra</a></li><li><a href="cerca.html?q=Ca%20la%20Rosa">Menjador Ca la Rosa</a></li><li><a href="cerca.html?q=Felip">Mercat de Felip II</a></li>
+      <li><a href="cerca.html?q=CAP">CAP de la Sagrera</a></li><li class="mur-tu"><a href="proposa-acte.html">+ La teva entitat</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ACTUALITAT -->
 <section class="caixa noticies sec-actualitat" aria-labelledby="t-noticies">
   <div class="capcal-seccio">
-    <h2 class="titol-seccio" id="t-noticies">Actualitat</h2>
+    <h2 class="titol-seccio" id="t-noticies">Què passa al barri</h2>
     <a class="enllac-fletxa" href="seccio.html">Totes les notícies</a>
   </div>
   <div class="graella">
@@ -119,28 +147,34 @@
       <span class="etiqueta">Urbanisme</span>
       <h3>La Meridiana estrena nova imatge, però la Sagrera continua reclamant solucions</h3>
       <p>L'alcalde inaugura el tram reurbanitzat entre Felip II i Fabra i Puig. L'AVV aprofita la jornada per visibilitzar el problema dels autobusos interurbans.</p>
-      <p class="meta">6 de desembre</p></a>
+      <p class="meta">6 de desembre · Foto: Xavier Basiana</p></a>
     </article>
     <article class="targeta sec-opinio">
       <a href="noticia.html"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/locomotora4_destacada-1024x724.jpg" alt="Músics de La Locomotora Negra tocant a l'Espai 30">
       <span class="etiqueta">Cultura</span>
       <h3>La Locomotora Negra torna a la Sagrera per celebrar vint anys de jazz</h3>
       <p>L'Espai 30 acull els JazzClass Jamers per commemorar dues dècades de jams al barri.</p>
-      <p class="meta">5 de desembre</p></a>
+      <p class="meta">5 de desembre · Fotos: Xavier Basiana i Pilar Domech</p></a>
     </article>
     <article class="targeta sec-historia">
       <a href="noticia.html"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/2023-11-16-b_destacada-1024x724.jpg" alt="Galeria del refugi antiaeri sota la Torre de la Sagrera">
       <span class="etiqueta">Patrimoni</span>
       <h3>El refugi antiaeri es podrà visitar quatre dies al desembre</h3>
       <p>Visites guiades sota el Casal de barri Torre de la Sagrera, amb places limitades.</p>
-      <p class="meta">4 de desembre</p></a>
+      <p class="meta">4 de desembre · Joan Pallarès-Personat</p></a>
     </article>
   </div>
-  <div class="breus">
-    <article><a href="#dades"><p class="avantitol">Dades</p><h3>I la Sagrera, com ha votat? El PSC guanya però perd cinc punts</h3><p class="meta">30 de novembre</p></a></article>
-    <article><a href="noticia.html"><p class="avantitol">Esport</p><h3>ImpulSa Dones de la Sagrera recapta 625 euros per a La Marató</h3><p class="meta">3 de desembre</p></a></article>
-    <article><a href="noticia.html"><p class="avantitol">Festa</p><h3>Aquesta setmana fem una pausa… però la Meridiana està de festa</h3><p class="meta">2 de desembre</p></a></article>
-    <article><a href="noticia.html"><p class="avantitol">Art</p><h3>Obres il·luminades: la llum que no s'amaga sota la mesura</h3><p class="meta">4 de desembre</p></a></article>
+  <div class="riu">
+    <h3 class="riu-titol">I més notícies <span class="ma">tot el que hem anat publicant</span></h3>
+    <ol class="riu-llista">
+      <li class="sec-opinio"><a href="noticia.html"><span class="riu-data">4 des</span><span class="etiqueta">Opinió</span><b>Obres il·luminades: els llums de Nadal s'encenen en un tram del carrer de Portugal tancat per obres</b><span class="riu-firma">Joan Pallarès</span></a></li>
+      <li class="sec-actualitat"><a href="noticia.html"><span class="riu-data">10 des</span><span class="etiqueta">Solidaritat</span><b>La solidaritat de la Sagrera continua ben viva: 1.800 quilos i 90 paquets de bolquers</b><span class="riu-firma">Eulàlia Ribot</span></a></li>
+      <li class="sec-historia"><a href="noticia.html"><span class="riu-data">9 des</span><span class="etiqueta">Ens ha deixat</span><b>Ha mort Germà Vidal, regidor de Sant Andreu als inicis dels ajuntaments democràtics</b><span class="riu-firma">Joan Pallarès</span></a></li>
+      <li class="sec-actualitat"><a href="#dades"><span class="riu-data">30 nov</span><span class="etiqueta">Dades</span><b>I la Sagrera, com ha votat?</b><span class="riu-firma">Redacció</span></a></li>
+      <li class="sec-actualitat"><a href="noticia.html"><span class="riu-data">3 des</span><span class="etiqueta">Esport</span><b>ImpulSa Dones de la Sagrera recapta 625 euros per a La Marató</b><span class="riu-firma">Redacció</span></a></li>
+      <li class="sec-agenda"><a href="noticia.html"><span class="riu-data">2 des</span><span class="etiqueta groga">Festa</span><b>Aquesta setmana fem una pausa… però la Meridiana està de festa!</b><span class="riu-firma">Redacció</span></a></li>
+    </ol>
+    <a class="enllac-fletxa" href="seccio.html">Totes les notícies (1.121)</a>
   </div>
 </section>
 
@@ -245,7 +279,7 @@
 <!-- OPINIÓ -->
 <section class="caixa sec-opinio" id="opinio" aria-labelledby="t-opinio">
   <div class="capcal-seccio">
-    <h2 class="titol-seccio" id="t-opinio">L'article</h2>
+    <h2 class="titol-seccio" id="t-opinio">Les nostres columnes</h2>
     <a class="enllac-fletxa" href="seccio.html?s=opinio">Totes les columnes</a>
   </div>
   <div class="columnes">
@@ -253,25 +287,25 @@
       <span class="segell">La Trabucada</span>
       <h3>Pirateria al segle XXI</h3>
       <p class="extracte">Un pirata no era més que un bandoler de mar, i tal com el bandoler rarament actuava sol…</p>
-      <div class="firma"><span class="avatar">LT</span><p><b>La Trabucada</b><span>6 de desembre</span></p></div>
+      <div class="firma"><span class="avatar">JP</span><p><b>Joan Pallarès-Personat</b><span>6 de desembre</span></p></div>
     </a></article>
     <article class="columna"><a href="noticia.html">
       <span class="segell">XDINS</span>
       <h3>Quaranta anys fent comunitat</h3>
       <p class="extracte">Hi ha objectes que guarden molt més del que aparenten. A casa encara conservo davantals…</p>
-      <div class="firma"><span class="avatar">CR</span><p><b>Cristina Raso</b><span>11 de desembre</span></p></div>
-    </a></article>
-    <article class="columna"><a href="noticia.html">
-      <span class="segell">El Safareig</span>
-      <h3>El que se sent a la cua del forn</h3>
-      <p class="extracte">Petites històries i converses del dia a dia que fan barri sense fer soroll.</p>
-      <div class="firma"><span class="avatar">ES</span><p><b>El Safareig</b><span>Columna</span></p></div>
+      <div class="firma"><span class="avatar">CR</span><p><b>Cristina Raso Boluda</b><span>11 de desembre</span></p></div>
     </a></article>
     <article class="columna"><a href="noticia.html">
       <span class="segell">Es mou per les lletres</span>
-      <h3>Llibres i autors del barri</h3>
-      <p class="extracte">Presentacions, lectures i recomanacions de la gent que escriu a la Sagrera.</p>
-      <div class="firma"><span class="avatar">LL</span><p><b>Es mou per les lletres</b><span>Columna</span></p></div>
+      <h3>El dia que la Susanna Bareche va endolcir la vida de Josep Vallverdú</h3>
+      <p class="extracte">Aquest dimarts ha mort Josep Vallverdú, degà de la literatura catalana, als 103 anys…</p>
+      <div class="firma"><span class="avatar">JV</span><p><b>Jordi Vilagut Munt</b><span>22 de juliol</span></p></div>
+    </a></article>
+    <article class="columna"><a href="noticia.html">
+      <span class="segell">El carrer dels llibres</span>
+      <h3>Dues escriptores de la Sagrera per Sant Jordi</h3>
+      <p class="extracte">Tenim una oportunitat d'or per omplir les mans amb literatura que neix al nostre barri…</p>
+      <div class="firma"><span class="avatar">RB</span><p><b>Rosa Batalla</b><span>15 d'abril</span></p></div>
     </a></article>
   </div>
 </section>
@@ -306,6 +340,22 @@
       <p class="gracies" hidden>Gràcies! Ho revisarem aviat.</p>
     </form>
   </div>
+</section>
+
+<!-- QUI ESCRIU -->
+<section class="caixa escriuen" aria-labelledby="t-escriuen">
+  <h2 id="t-escriuen">Escriuen a La Sagrerina <span class="ma">veïns i veïnes, com tu</span></h2>
+  <ul class="escriuen-llista">
+    <li><span class="avatar" style="--sec:var(--c-sagrerencs)">CR</span>Cristina Raso<small>coordinació</small></li>
+    <li><span class="avatar" style="--sec:var(--c-opinio)">JP</span>Joan Pallarès-Personat<small>La Trabucada</small></li>
+    <li><span class="avatar" style="--sec:var(--c-historia)">JV</span>Jordi Vilagut<small>lletres</small></li>
+    <li><span class="avatar" style="--sec:var(--c-comerc)">RB</span>Rosa Batalla<small>llibres</small></li>
+    <li><span class="avatar" style="--sec:var(--c-actualitat)">XB</span>Xavier Basiana<small>fotografia</small></li>
+    <li><span class="avatar" style="--sec:var(--teula)">ER</span>Eulàlia Ribot<small>solidaritat</small></li>
+    <li><span class="avatar" style="--sec:var(--c-revista)">QT</span>Quim Terré</li>
+    <li><span class="avatar" style="--sec:var(--c-agenda)">ÀT</span>Àngels Turné</li>
+    <li class="escriuen-tu"><a href="mailto:lasagrerina@gmail.com?subject=Vull%20escriure%20a%20La%20Sagrerina"><span class="avatar">+</span>I tu?<small>escriu-nos</small></a></li>
+  </ul>
 </section>
 
 <!-- SUPORT -->

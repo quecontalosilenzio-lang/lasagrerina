@@ -257,22 +257,8 @@
 
   const peu = `
 <footer class="peu">
-  <div class="horitzo" aria-hidden="true">
-    <svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice">
-      <g>
-        <rect x="0" y="80" width="46" height="30"/><rect x="46" y="70" width="38" height="40"/><rect x="84" y="86" width="22" height="24"/>
-        <path d="M104 110V72l23-14 23 14v38z"/><rect x="150" y="30" width="34" height="80"/><rect x="150" y="22" width="7" height="9"/><rect x="163.5" y="22" width="7" height="9"/><rect x="177" y="22" width="7" height="9"/>
-        <path d="M182 78l21-10 23 10v32h-44z"/><rect x="226" y="88" width="40" height="22"/><rect x="266" y="74" width="30" height="36"/>
-        <path d="M296 110V82l15-12v12l15-12v12l15-12v12l15-12v12l15-12v12l15-12v40z"/><path d="M330 110l4-100h10l4 100z"/><rect x="331" y="16" width="16" height="4"/>
-        <rect x="416" y="66" width="26" height="44"/><rect x="442" y="80" width="38" height="30"/>
-        <rect x="480" y="80" width="170" height="30"/><path d="M486 80l15-24 15 24z"/><circle cx="501" cy="55" r="2.5"/><path d="M518 80l15-24 15 24z"/><circle cx="533" cy="55" r="2.5"/><path d="M550 80l15-24 15 24z"/><circle cx="565" cy="55" r="2.5"/><path d="M582 80l15-24 15 24z"/><circle cx="597" cy="55" r="2.5"/><path d="M614 80l15-24 15 24z"/><circle cx="629" cy="55" r="2.5"/>
-        <rect x="650" y="84" width="26" height="26"/><rect x="676" y="72" width="44" height="38"/>
-        <rect x="722" y="86" width="216" height="6"/><rect x="745" y="92" width="6" height="18"/><rect x="905" y="92" width="6" height="18"/>
-        <path d="M960 110V76l150-12v46z"/><rect x="1110" y="86" width="40" height="24"/><rect x="1150" y="72" width="50" height="38"/>
-      </g>
-      <g class="pont"><path d="M730 86Q830 20 930 86" stroke-width="4"/><path d="M742 86Q830 34 918 86" stroke-width="2.5"/><path d="M760 86V69M790 86V58M820 86V53M850 86V54M880 86V61M910 86V74" stroke-width="1.5"/></g>
-    </svg>
-  </div>
+  <div class="peu-panot" aria-hidden="true"></div>
+  <p class="peu-salutacio caixa">Fet per veïns i veïnes de la Sagrera, per al barri. <span>Gràcies per llegir-nos!</span></p>
   <div class="caixa peu-dins">
     <div class="peu-marca">
       ${logo('p')}

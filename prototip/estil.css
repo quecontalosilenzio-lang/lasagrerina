@@ -1443,3 +1443,97 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .firma .avatar { color: #fff; font-size: .95rem; }
 :root[data-tema="fosc"] .firma .avatar { color: var(--negre); }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .firma .avatar { color: var(--negre); } }
+
+/* =========================================================
+   v6 · CALIU DE BARRI
+   ========================================================= */
+/* Lletra manuscrita, només per a anotacions petites */
+.ma { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; font-size: 1.35em; color: var(--teula); letter-spacing: 0; text-transform: none; margin-left: .4rem; font-style: normal; }
+
+/* Formes una mica més amables */
+:root { --radi: 8px; }
+.targeta img, .obertura-imatge, .obertura-imatge img, .serie a, .fita a { border-radius: 10px; }
+.titol-seccio { font-weight: 700; font-variation-settings: "opsz" 144, "SOFT" 100; }
+
+/* Riu de notícies amb firma */
+.riu { margin-top: 2.2rem; border-top: 1px solid var(--linia); padding-top: 1.2rem; }
+.riu-titol { font: 700 1.35rem var(--serif); margin-bottom: .6rem; }
+.riu-llista { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.4rem; }
+.riu-llista a { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: "data et" "data tit" "data firma"; column-gap: .9rem; row-gap: .25rem; padding: .85rem 0; border-bottom: 1px dashed var(--linia); }
+.riu-data { grid-area: data; font: 700 .82rem var(--sans); color: var(--gris); text-transform: uppercase; padding-top: .15rem; }
+.riu-llista .etiqueta { grid-area: et; justify-self: start; }
+.riu-llista b { grid-area: tit; font: 600 1.08rem/1.25 var(--serif); }
+.riu-firma { grid-area: firma; font-size: .8rem; color: var(--gris); }
+.riu-firma::before { content: "per "; }
+.riu-llista a:hover b { color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tauler del barri: notes de paper clavades */
+.tauler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; padding: 2rem 1.6rem 2.2rem; border-radius: 14px;
+  background: #d8bf94 radial-gradient(rgba(90,60,20,.18) 1px, transparent 1.4px) 0 0 / 9px 9px; box-shadow: inset 0 0 0 8px #b8935c, inset 0 0 30px rgba(60,40,10,.25); }
+:root[data-tema="fosc"] .tauler { background-color: #4a3b26; box-shadow: inset 0 0 0 8px #3a2d1b; }
+.nota { position: relative; display: flex; flex-direction: column; gap: .45rem; padding: 1.3rem 1rem 1rem; color: #2b2518; background: #fffdf6; box-shadow: 0 8px 14px -8px rgba(40,25,5,.45); transition: transform .2s, rotate .2s; }
+.nota:nth-child(1) { rotate: -2deg; } .nota:nth-child(2) { rotate: 1.5deg; margin-top: .8rem; } .nota:nth-child(3) { rotate: -1deg; } .nota:nth-child(4) { rotate: 2deg; margin-top: .5rem; } .nota:nth-child(5) { rotate: -1.5deg; }
+a.nota:hover { rotate: 0deg; transform: translateY(-4px) scale(1.02); z-index: 2; }
+.nota-groga { background: #fff3a6; } .nota-rosa { background: #ffd9cf; } .nota-blava { background: #dbe8f7; }
+.nota b { font: 700 1.55rem/1.05 "Caveat", cursive; color: #2b2518; }
+.nota p { font: 400 .9rem/1.4 var(--serif); }
+.nota small { font: 700 .74rem var(--sans); color: #6b5a3a; }
+.nota em { margin-top: auto; font: italic 500 .78rem var(--sans); color: #6b5a3a; }
+.xinxeta { position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a6a, var(--teula) 60%, #7a2508); box-shadow: 0 3px 4px rgba(0,0,0,.35); }
+.cinta-adhesiva { position: absolute; top: -10px; left: 50%; translate: -50% 0; rotate: -4deg; width: 70px; height: 20px; background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+.nota-crida { outline: 2px dashed var(--teula); outline-offset: -8px; }
+
+/* Mur d'entitats */
+.entitats-mur { margin-top: 2.2rem; }
+.entitats-mur h3 { font: 700 1.5rem var(--serif); margin-bottom: 1rem; }
+.entitats-mur ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.entitats-mur a { display: inline-block; padding: .55rem 1rem; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linia); font-weight: 600; font-size: .92rem; transition: background .15s, border-color .15s, rotate .15s; }
+.entitats-mur li:nth-child(3n) a { background: color-mix(in srgb, var(--groc) 18%, var(--superficie)); }
+.entitats-mur li:nth-child(4n) a { background: color-mix(in srgb, var(--c-comerc) 12%, var(--superficie)); }
+.entitats-mur li:nth-child(5n) a { background: color-mix(in srgb, var(--teula) 10%, var(--superficie)); }
+.entitats-mur a:hover { border-color: var(--tinta); rotate: -2deg; }
+.mur-tu a { border-style: dashed; color: var(--teula); background: transparent !important; }
+
+/* Escriuen a La Sagrerina */
+.escriuen { text-align: center; }
+.escriuen h2 { font: 700 clamp(1.5rem, 3vw, 2rem) var(--serif); }
+.escriuen-llista { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem 1.1rem; }
+.escriuen-llista li, .escriuen-llista a { display: flex; flex-direction: column; align-items: center; gap: .4rem; font-weight: 600; font-size: .92rem; width: 110px; }
+.escriuen-llista .avatar { width: 64px; height: 64px; font-size: 1.35rem; }
+.escriuen-llista small { font: 600 1.15rem/1 "Caveat", cursive; color: var(--gris); }
+.escriuen-tu .avatar { background: transparent; color: var(--teula) !important; border: 2px dashed var(--teula); font-size: 1.8rem; }
+
+/* Suport: càlid i clar (abans, bloc teula) */
+.suport { background: #f6e6c4; color: var(--tinta); }
+:root[data-tema="fosc"] .suport { background: #2e261a; }
+.suport::before { background: var(--teula); opacity: .07; }
+.suport h2 { color: var(--teula); }
+.suport .avantitol { color: var(--marca); }
+.suport-dins > div > p:last-child { color: var(--text-2); }
+.suport-dins > div > p:last-child a { color: var(--teula) !important; }
+.suport-caixa { box-shadow: 0 16px 30px -18px rgba(60,40,10,.45); border: 1px solid #e3cfa6; }
+
+/* Peu clar, sense silueta */
+.peu { background: var(--fons-2); color: var(--text-2); border-top: 1px solid var(--linia); }
+.peu-panot { height: 22px; background: var(--teula); opacity: .55; -webkit-mask: var(--panot) 0 0 / 22px; mask: var(--panot) 0 0 / 22px; }
+.peu-salutacio { padding-top: 1.6rem; font: 600 1.55rem/1.2 "Caveat", cursive; color: var(--marca); text-align: center; }
+.peu-salutacio span { color: var(--teula); }
+.peu .logo { --logo: var(--marca); --logo-lema: var(--teula); }
+:root[data-tema="fosc"] .peu .logo { --logo: #ecdfc2; --logo-lema: #ef7d4c; }
+.peu h2 { color: var(--teula); }
+.peu ul a:hover { color: var(--tinta); }
+.peu .petit, .peu-final { color: var(--gris); }
+.peu-final { border-top-color: var(--linia); }
+.suport + .peu, main:has(> .suport:last-child) + .peu { border-top: 0; }
+
+@media (max-width: 1080px) {
+  .tauler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .tauler { grid-template-columns: 1fr 1fr; padding: 1.4rem 1rem; gap: 1rem; }
+  .nota:nth-child(n) { margin-top: 0; }
+  .riu-llista { grid-template-columns: 1fr; }
+  .escriuen-llista { gap: 1rem; }
+  .escriuen-llista li, .escriuen-llista a { width: 92px; font-size: .82rem; }
+}
+@media (max-width: 420px) { .tauler { grid-template-columns: 1fr; } }
