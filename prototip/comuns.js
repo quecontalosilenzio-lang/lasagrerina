@@ -428,7 +428,8 @@
     };
 
     const mostraTargeta = () => {
-      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || innerWidth >= 900 || document.querySelector('.instal-targeta')) return;
+      // No a les pàgines interactives (taparia els seus botons) ni si ja hi ha un diàleg obert
+      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || innerWidth >= 900 || document.querySelector('.instal-targeta, .plans-pagina, .concurs-pagina, .ruta-pagina, dialog[open]')) return;
       document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" aria-label="Instal·la l'app">
         <img src="img/icona-180.png" alt="" width="44" height="44">
         <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Afegeix-la a la pantalla d\'inici: s\'obre com una app.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
