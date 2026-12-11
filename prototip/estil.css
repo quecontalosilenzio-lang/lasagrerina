@@ -1777,7 +1777,7 @@ a.cartell:hover, a.cartell:focus-visible { box-shadow: none; filter: drop-shadow
   clip-path: polygon(0 0, 100% 0, 100% 55%, 88% 80%, 74% 52%, 60% 95%, 45% 60%, 30% 100%, 16% 64%, 0 88%); }
 a.cartell:hover .ct-tires span:not(.arrencada) { transform: rotate(1.4deg); }
 a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rotate(-1.2deg); }
-.ct-tires span:hover { transform: translateY(-3px) rotate(-3deg) !important; }
+
 
 /* Animació: s'estira, s'estripa per la perforació i cau */
 .ct-tires span.arrencant { z-index: 5; animation: arrenca .75s cubic-bezier(.45,.05,.55,1) forwards; }
@@ -1796,7 +1796,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .ct-tires span { rotate: none; writing-mode: vertical-rl; border-radius: 0 0 4px 4px; transform-origin: 50% 0; padding: .55rem 0 .5rem; }
 .ct-tires span.arrencada::before, .ct-monyo { top: 0; bottom: auto; clip-path: polygon(0 0, 100% 0, 100% 62%, 87% 100%, 73% 58%, 58% 92%, 44% 55%, 30% 96%, 15% 60%, 0 85%); }
 .ct-monyo { z-index: 1; }
-.ct-tires span:hover { transform: rotate(-4deg) !important; }
+
 @keyframes arrenca {
   0%   { transform: rotate(0); }
   20%  { transform: rotate(-7deg) translateY(2px); }
@@ -1893,7 +1893,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .pcarta { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--superficie); border: 1px solid var(--linia);
   box-shadow: 0 20px 40px -24px rgba(40,25,5,.5); touch-action: none; user-select: none; cursor: grab;
   transform: translateY(calc(var(--i) * 12px)) scale(calc(1 - var(--i) * .04)); transition: transform .3s cubic-bezier(.3,1.3,.5,1), opacity .25s; }
-.pcarta[style="--i:0"] { z-index: 3; } .pcarta[style="--i:1"] { z-index: 2; } .pcarta[style="--i:2"] { z-index: 1; opacity: .7; }
+.pcarta[data-i="0"] { z-index: 3; } .pcarta[data-i="1"] { z-index: 2; } .pcarta[data-i="2"] { z-index: 1; opacity: .7; }
 .pcarta.arrossegant { transition: none; cursor: grabbing; }
 .pcarta:focus-visible { outline: 3px solid var(--teula); outline-offset: 3px; }
 .pc-img { position: relative; flex: 1; min-height: 0; background: var(--negre); }
@@ -2012,4 +2012,46 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
   body:has(.plans-pagina) .franja-superior, body:has(.plans-pagina) .capcal-diari { display: none; }
   body:has(.plans-pagina) .barra-marca { max-width: 220px; opacity: 1; margin-right: .6rem; }
   .plans-pila { height: max(340px, calc(100dvh - 330px)); }
+}
+
+/* Tira: només s'inclina amb ratolí de veritat (al mòbil, tocar no és «passar per sobre») */
+@media (hover: hover) { .ct-tires span:not(.arrencant):not(.arrencada):hover { transform: rotate(-4deg); } }
+.ct-tires span.arrencant { animation: arrenca .95s cubic-bezier(.45,.05,.55,1) forwards !important; z-index: 6; }
+@keyframes arrenca {
+  0%   { transform: rotate(0); }
+  18%  { transform: rotate(-8deg) translateY(3px); }
+  32%  { transform: rotate(6deg) translateY(8px); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  40%  { transform: rotate(2deg) translateY(16px); clip-path: polygon(0 13px, 15% 4px, 30% 12px, 44% 3px, 58% 11px, 73% 2px, 87% 12px, 100% 5px, 100% 100%, 0 100%); }
+  70%  { transform: translate(26px, 70px) rotate(22deg); opacity: 1; clip-path: polygon(0 13px, 15% 4px, 30% 12px, 44% 3px, 58% 11px, 73% 2px, 87% 12px, 100% 5px, 100% 100%, 0 100%); }
+  100% { transform: translate(60px, 190px) rotate(40deg); opacity: 0; clip-path: polygon(0 13px, 15% 4px, 30% 12px, 44% 3px, 58% 11px, 73% 2px, 87% 12px, 100% 5px, 100% 100%, 0 100%); }
+}
+/* el cartell fa una petita estrebada quan s'arrenca la tira */
+.cartell.estrebada { animation: estrebada .35s ease; }
+@keyframes estrebada { 30% { transform: translateY(3px) rotate(.4deg); } 60% { transform: translateY(-1px); } }
+.instal-targeta.marxa { opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity .4s, translate .4s; }
+/* Què faig?: les cartes de sota són paper en blanc fins que pugen */
+.pcarta > * { transition: opacity .25s ease; }
+.pcarta:not([data-i="0"]) > * { opacity: 0; }
+.pcarta:not([data-i="0"]) { background: var(--superficie) var(--panot-fons) 0 0 / 44px; }
+.pcarta.surt, .pcarta.surt-si, .pcarta.surt-no, .pcarta.surt-comparteix { transform: none; }
+.hist-interactius { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.8rem; }
+.hi-carta { display: grid; grid-template-columns: 110px 1fr auto; gap: 1.1rem; align-items: center; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linia); transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s, border-color .2s; }
+.hi-carta:hover { transform: translateY(-3px); border-color: var(--sec); box-shadow: 0 16px 28px -18px rgba(40,25,5,.45); }
+.hi-carta .illus { height: 74px; }
+.hi-carta .avantitol { margin-bottom: .3rem; font-size: .7rem; }
+.hi-carta b { display: block; font: 800 1.4rem/1.1 var(--serif); letter-spacing: -.02em; }
+.hi-carta small { display: block; color: var(--text-2); font-size: .9rem; margin-top: .3rem; }
+.hi-fletxa { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sec); color: #fff; font-size: 1.1rem; transition: transform .2s; }
+.hi-carta:hover .hi-fletxa { transform: translateX(4px); }
+.peu-dins { grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; }
+@media (max-width: 1080px) { .peu-dins { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .hist-interactius { grid-template-columns: 1fr; } .hi-carta { grid-template-columns: 70px 1fr auto; } .hi-carta .illus { height: 54px; } }
+
+.llibre, .pagina, .pagina img { touch-action: pan-y; }
+@media (max-width: 820px) {
+  .visor-escena { grid-template-columns: 1fr; padding: .6rem .6rem; }
+  .visor-fletxa { position: absolute; top: 50%; translate: 0 -50%; z-index: 4; width: 40px; height: 40px; background: rgba(26,22,17,.55); border-color: rgba(255,255,255,.25); backdrop-filter: blur(4px); }
+  .visor-fletxa.ant { left: .4rem; } .visor-fletxa.seg { right: .4rem; }
+  .llibre.mobil { height: min(calc(100dvh - 210px), calc((100vw - 24px) / .707)); }
+  .visor-cap { padding: .5rem .8rem; } .visor-cap p { max-width: 55%; line-height: 1.25; }
 }

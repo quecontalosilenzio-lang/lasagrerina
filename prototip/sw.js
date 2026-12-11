@@ -2,7 +2,7 @@
    - Pàgines: primer la xarxa (sempre el més nou) i, si no n'hi ha, la còpia desada o la pàgina «sense connexió».
    - Estils, scripts i icones: desats en instal·lar, s'actualitzen en segon pla.
    - Fotos i tipografies: es desen a mesura que es veuen (fins a un límit), per poder llegir sense connexió. */
-const VERSIO = 'sagrerina-v7';
+const VERSIO = 'sagrerina-v8';
 const NUCLI = `${VERSIO}-nucli`;
 const FOTOS = `${VERSIO}-fotos`;
 const MAX_FOTOS = 150;

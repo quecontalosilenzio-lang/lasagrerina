@@ -190,8 +190,8 @@
       ['La Mostra Mabuse fa 25 anys', 'agenda.html', 'Dg 12:00']]],
     ['historia', 'historia.html', 'Història', 'historia', [
       ['40 anys del parc de la Pegaso (i VII)', 'noticia.html?id=18022', '14 nov.'],
-      ['Els arqueòlegs tornen a la Sagrera', 'noticia.html?id=17423', '9 oct.'],
-      ["Monturiol va morir a la Sagrera. Per què no hi torna l'Ictíneo II?", 'noticia.html?id=17099', '6 set.']]],
+      ['Passeig per la història: ruta a peu per 10 racons', 'ruta.html', 'Ruta'],
+      ['Quant saps de la Sagrera? Posa\'t a prova', 'concurs.html', 'Concurs']]],
     ['opinio', 'seccio.html?s=opinio', "L'article", 'opinio', [
       ['La Trabucada: Pirateria al segle XXI', 'noticia.html?id=18421', '6 des.'],
       ['La Trabucada: Els bàrbars de Brussel·les', 'noticia.html?id=18337', '29 nov.'],
@@ -299,7 +299,11 @@
       <h2>La Sagrerina</h2>
       <ul><li><a href="qui-som.html">Qui som</a></li><li><a href="qui-som.html#bases">Bases d'estil</a></li><li><a href="index.html#fes-la-teva">Contacte</a></li><li><a href="suport.html">Dona suport</a></li><li><a href="guia.html">Guia d'estil</a></li></ul>
     </nav>
-    <nav aria-label="Legal">
+    <nav aria-label="Descobreix">
+      <h2>Descobreix</h2>
+      <ul><li><a href="ruta.html">Passeig per la història</a></li><li><a href="concurs.html">Quant saps de la Sagrera?</a></li><li><a href="plans.html">Què faig? Plans</a></li><li><a href="revista.html#fulleja-215">Fulleja la revista</a></li></ul>
+    </nav>
+        <nav aria-label="Legal">
       <h2>Legal</h2>
       <ul><li><a href="#">Avís legal</a></li><li><a href="#">Privacitat</a></li><li><a href="#">Cookies</a></li></ul>
       <p class="petit">Aquesta web no fa servir galetes de seguiment.</p>
@@ -429,7 +433,8 @@
 
     const mostraTargeta = () => {
       // No a les pàgines interactives (taparia els seus botons) ni si ja hi ha un diàleg obert
-      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || innerWidth >= 900 || document.querySelector('.instal-targeta, .plans-pagina, .concurs-pagina, .ruta-pagina, dialog[open]')) return;
+      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || sessionStorage.getItem('sagrerina-instal-vista') || innerWidth >= 900 || document.querySelector('.instal-targeta, .plans-pagina, .concurs-pagina, .ruta-pagina, dialog[open]')) return;
+      sessionStorage.setItem('sagrerina-instal-vista', '1');
       document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" aria-label="Instal·la l'app">
         <img src="img/icona-180.png" alt="" width="44" height="44">
         <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Afegeix-la a la pantalla d\'inici: s\'obre com una app.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
@@ -438,7 +443,11 @@
     };
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraTargeta(); });
     // Si el navegador no avisa (iOS, Samsung, Firefox o Chrome que encara no ho ha decidit), la targeta surt igualment a la segona pàgina
-    if (!esApp) setTimeout(mostraTargeta, sessionStorage.getItem('sagrerina-pagines') >= 1 ? 2500 : 6000);
+    // Targeta d'instal·lar: discreta. Només a la portada, quan ja s'ha baixat una mica, i se'n va sola als 12 s.
+    if (!esApp && pagina === 'inici') {
+      const prova = () => { if (scrollY > innerHeight * .8) { removeEventListener('scroll', prova); setTimeout(() => { mostraTargeta(); setTimeout(() => document.querySelector('.instal-targeta')?.classList.add('marxa'), 12000); }, 1500); } };
+      addEventListener('scroll', prova, { passive: true });
+    }
     sessionStorage.setItem('sagrerina-pagines', (+sessionStorage.getItem('sagrerina-pagines') || 0) + 1);
 
     document.addEventListener('click', async e => {

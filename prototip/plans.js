@@ -66,7 +66,7 @@
   }
 
   const carta = (a, i) => `
-    <article class="pcarta" style="--i:${i}" data-id="${esc(a.id)}" ${i ? 'aria-hidden="true"' : 'tabindex="0" aria-label="' + esc(a.t) + '"'}>
+    <article class="pcarta" style="--i:${i}" data-i="${i}" data-id="${esc(a.id)}" ${i ? 'aria-hidden="true"' : 'tabindex="0" aria-label="' + esc(a.t) + '"'}>
       <div class="pc-img">${a.img ? `<img src="${a.img}" alt="" draggable="false">` : `<div class="pc-sense"><svg><use href="#torre-linia"/></svg></div>`}
         <span class="pc-segell pc-segell-si">M'interessa</span><span class="pc-segell pc-segell-no">Passo</span><span class="pc-segell pc-segell-sh">Comparteix</span>
       </div>
@@ -85,29 +85,56 @@
     $('.plans-progres').textContent = cua.length ? `${historial.length + 1} de ${total}` : '';
     if (!cua.length) return final();
     pila.innerHTML = cua.slice(0, 3).map(carta).reverse().join('');
-    const top = pila.querySelector('.pcarta[style="--i:0"]');
-    arrossega(top);
-    top.focus({ preventScroll: true });
+    activa();
+  }
+  // La carta de dalt es pot arrossegar; les de sota són només paper (no s'avança el pla següent)
+  function activa() {
+    const top = $('.pcarta[data-i="0"]');
+    if (!top || top.dataset.activa) return;
+    top.dataset.activa = '1'; top.removeAttribute('aria-hidden'); top.tabIndex = 0; top.setAttribute('aria-label', top.querySelector('h3').textContent);
+    arrossega(top); top.focus({ preventScroll: true });
+  }
+  // Puja les cartes un lloc (amb transició) i afegeix-ne una de nova al fons
+  function promou() {
+    const pila = $('.plans-pila');
+    pila.querySelectorAll('.pcarta').forEach(c => { const i = +c.dataset.i - 1; c.dataset.i = i; c.style.setProperty('--i', i); });
+    if (cua[2]) pila.insertAdjacentHTML('afterbegin', carta(cua[2], 2));
+    $('.plans-progres').textContent = `${historial.length + 1} de ${historial.length + cua.length}`;
+    activa();
   }
 
   function decideix(accio, el) {
     const a = cua[0]; if (!a) return;
-    const carta = el || $('.pcarta[style="--i:0"]');
-    carta.classList.add('surt', 'surt-' + accio);
+    const carta = el || $('.pcarta[data-i="0"]');
+    if (!carta || carta.dataset.surt) return;
+    carta.dataset.surt = '1';
+    // Surt volant des d'on és ara, en la direcció del gest
+    const m = (carta.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/) || [0, 0, 0]).slice(1).map(Number);
+    const fi = accio === 'comparteix' ? `translate(${m[0]}px, ${-innerHeight}px) rotate(${m[0] / 18}deg)`
+      : `translate(${(accio === 'si' ? 1 : -1) * innerWidth * 1.1}px, ${m[1] + 40}px) rotate(${accio === 'si' ? 28 : -28}deg)`;
+    carta.style.transition = 'transform .38s cubic-bezier(.3,.6,.4,1), opacity .38s ease';
+    carta.dataset.cap = accio === 'si' ? 'si' : accio === 'no' ? 'no' : 'sh';
+    requestAnimationFrame(() => { carta.style.transform = fi; carta.style.opacity = '0'; });
     historial.push({ a, accio });
     if (accio === 'si' || accio === 'comparteix') desa([...desats(), a.id]);
     if (accio === 'comparteix') {
       const txt = `Vens? ${a.t} · ${dia(a.d)}, ${a.totDia ? 'tot el dia' : a.h} · ${lloc(a)}\nhttps://lasagrerina.com/agenda`;
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     }
+    let reordena = false;
     if (accio === 'no') {
       passats[a.c] = (passats[a.c] || 0) + 1;
       if (passats[a.c] === 2) { // n'aprèn: aquesta mena, al final
         const mateixa = cua.slice(1).filter(x => x.c === a.c);
-        if (mateixa.length) { cua = [cua[0], ...cua.slice(1).filter(x => x.c !== a.c), ...mateixa]; window.avisa && window.avisa(`D'acord, menys plans de ${a.c.toLowerCase()}`); }
+        if (mateixa.length) { cua = [cua[0], ...cua.slice(1).filter(x => x.c !== a.c), ...mateixa]; reordena = true; window.avisa && window.avisa(`D'acord, menys plans de ${a.c.toLowerCase()}`); }
       }
     }
-    setTimeout(() => { cua.shift(); pintaPila(); }, 260);
+    if (navigator.vibrate) navigator.vibrate(accio === 'si' ? 14 : 8);
+    setTimeout(() => {
+      carta.remove(); cua.shift();
+      if (!cua.length) return final();
+      reordena ? pintaPila() : promou();
+    }, 380);
   }
 
   function desfes() {
@@ -120,24 +147,29 @@
 
   // ---------- Arrossegar amb el dit o el ratolí ----------
   function arrossega(el) {
-    let x0, y0, dx = 0, dy = 0, actiu = false;
-    el.addEventListener('pointerdown', e => { actiu = true; x0 = e.clientX; y0 = e.clientY; el.setPointerCapture(e.pointerId); el.classList.add('arrossegant'); });
+    let x0, y0, dx = 0, dy = 0, actiu = null;
+    const torna = () => { el.style.transition = 'transform .3s cubic-bezier(.3,1.4,.5,1)'; el.style.transform = ''; el.dataset.cap = ''; };
+    el.addEventListener('pointerdown', e => {
+      if (actiu !== null || el.dataset.surt) return;
+      actiu = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
+      el.setPointerCapture(e.pointerId); el.style.transition = 'none'; el.classList.add('arrossegant');
+    });
     el.addEventListener('pointermove', e => {
-      if (!actiu) return;
+      if (e.pointerId !== actiu) return;
       dx = e.clientX - x0; dy = e.clientY - y0;
       el.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`;
       el.dataset.cap = dy < -70 && Math.abs(dy) > Math.abs(dx) ? 'sh' : dx > 50 ? 'si' : dx < -50 ? 'no' : '';
     });
-    const deixa = () => {
-      if (!actiu) return; actiu = false; el.classList.remove('arrossegant');
-      const limit = Math.min(120, innerWidth * .25);
+    el.addEventListener('pointerup', e => {
+      if (e.pointerId !== actiu) return;
+      actiu = null; el.classList.remove('arrossegant');
+      const limit = Math.min(110, innerWidth * .28);
       if (dy < -limit && Math.abs(dy) > Math.abs(dx)) decideix('comparteix', el);
       else if (dx > limit) decideix('si', el);
       else if (dx < -limit) decideix('no', el);
-      else { el.style.transform = ''; el.dataset.cap = ''; }
-      dx = dy = 0;
-    };
-    el.addEventListener('pointerup', deixa); el.addEventListener('pointercancel', deixa);
+      else torna();
+    });
+    el.addEventListener('pointercancel', e => { if (e.pointerId !== actiu) return; actiu = null; el.classList.remove('arrossegant'); torna(); });
   }
 
   // ---------- Final: el teu pla ----------

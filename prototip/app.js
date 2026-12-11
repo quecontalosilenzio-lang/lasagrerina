@@ -280,8 +280,8 @@ document.querySelectorAll('a.cartell').forEach(c => c.addEventListener('click', 
   const tira = tocada || tires[tires.length - 1];
   const r = tira.getBoundingClientRect(), base = tira.parentElement.getBoundingClientRect();
   tira.parentElement.insertAdjacentHTML('beforeend', `<i class="ct-monyo" style="left:${r.left - base.left}px;width:${r.width}px"></i>`);
-  tira.classList.add('arrencant');
-  if (navigator.vibrate) navigator.vibrate(18);
+  tira.classList.add('arrencant'); c.classList.add('estrebada');
+  if (navigator.vibrate) navigator.vibrate([12, 40, 22]);
   const href = c.getAttribute('href');
-  setTimeout(() => { if (/^mailto:/.test(href)) { location.href = href; tira.classList.remove('arrencant'); tira.classList.add('arrencada'); } else location.href = href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 720);
+  setTimeout(() => { if (/^mailto:/.test(href)) { location.href = href; tira.classList.remove('arrencant'); tira.classList.add('arrencada'); } else location.href = href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 950);
 }));
