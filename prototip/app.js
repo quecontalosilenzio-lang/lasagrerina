@@ -234,3 +234,21 @@ if (resultats) {
 
 // ---------- Botó d'imprimir ----------
 document.querySelectorAll('[data-imprimeix]').forEach(b => b.addEventListener('click', () => print()));
+
+// ---------- Portades tipogràfiques ----------
+// Les fotos que porten el text incrustat (cartells, muntatges) es substitueixen per una portada
+// amb l'estil de la casa: color de la secció, títol, panot i l'isotip de fons.
+// A WordPress: una casella «La foto porta text» o, si no hi ha foto destacada, automàticament.
+const AMB_TEXT = [/Trabucada/i, /viula-sagrera/i, /hispano-suisa/i, /la-sagrera-donat-tot/i, /IMG-20200208/i];
+document.querySelectorAll('main img').forEach(img => {
+  if (!AMB_TEXT.some(r => r.test(img.getAttribute('src') || ''))) return;
+  const art = img.closest('article, .mosaic > a, .resultat');
+  const titol = art?.querySelector('h3, .peu-retrat b')?.textContent.trim() || 'LaSagrerina.com';
+  const sec = art?.querySelector('.etiqueta, .segell')?.textContent.trim() || 'LaSagrerina.com';
+  const d = document.createElement('div');
+  d.className = 'portada-tipo';
+  d.setAttribute('role', 'img');
+  d.setAttribute('aria-label', titol);
+  d.innerHTML = `<span class="pt-sec">${esc(sec)}</span><span class="pt-titol">${esc(titol)}</span>`;
+  img.replaceWith(d);
+});

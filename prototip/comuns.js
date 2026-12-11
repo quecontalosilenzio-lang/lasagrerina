@@ -39,8 +39,11 @@
   if (!sessionStorage.getItem('sagrerina-vist') && !params.has('sense-carrega')) {
     root.classList.add('carregant');
     sessionStorage.setItem('sagrerina-vist', '1');
-    document.addEventListener('DOMContentLoaded', () => setTimeout(() => root.classList.remove('carregant'), 300));
-    setTimeout(() => root.classList.remove('carregant'), 900);
+    // L'intro dura uns 2,2 s i després s'esvaeix
+    setTimeout(() => {
+      root.classList.remove('carregant');
+      setTimeout(() => document.querySelector('.intro')?.remove(), 700);
+    }, 2200);
   }
 
   const pagina = document.body.dataset.pagina || 'inici';
@@ -52,48 +55,48 @@
   const sprite = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Il·lustracions del barri (línia) -->
+    <!-- Il·lustracions del barri, a ploma: traç irregular (filtre) i ratllat d'ombra -->
+    <filter id="ploma" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.6"/>
+    </filter>
     <symbol id="torre-linia" viewBox="0 0 200 140">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M70 130V40h-6V16h10v8h9v-8h10v8h9v-8h10v24h-6v90"/>
-        <path d="M89 56v-6a6 6 0 0 1 12 0v6zM87 130v-16a8 8 0 0 1 16 0v16M91 80h8v10h-8z"/>
-        <path d="M30 130V92l20-16 20 16M42 104h10v10H42z"/>
-        <path d="M126 130V100h56v30M120 100l34-16 34 16M138 110h10v10h-10zM160 110h10v10h-10z"/>
-        <path d="M10 130h180"/>
+      <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" filter="url(#ploma)">
+        <g stroke-width="2.8"><path d="M70 130V40h-6V16h10v8h9v-8h10v8h9v-8h10v24h-6v90"/><path d="M30 130V92l20-16 20 16M126 130V100h56v30M120 100l34-16 34 16"/><path d="M6 130.5c40-1.5 150-1.5 188 0"/></g>
+        <g stroke-width="1.6"><path d="M89 56v-6a6 6 0 0 1 12 0v6zM87 130v-16a8 8 0 0 1 16 0v16M91 80h8v10h-8zM42 104h10v10H42zM138 110h10v10h-10zM160 110h10v10h-10z"/></g>
+        <g stroke-width="1" opacity=".75"><path d="M104 48l9 -7.2M104 55l9 -7.2M104 62l9 -7.2M104 69l9 -7.2M104 76l9 -7.2M104 83l9 -7.2M104 90l9 -7.2M104 97l9 -7.2M104 104l9 -7.2M104 111l9 -7.2M104 118l9 -7.2"/><path d="M56 96l10 -8.0M56 103l10 -8.0M56 110l10 -8.0M56 117l10 -8.0M56 124l10 -8.0"/></g>
+        <path d="M12 134h14M150 134h22M60 136h8" stroke-width="1.2" opacity=".6"/>
       </g>
     </symbol>
     <symbol id="pont" viewBox="0 0 200 140">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 100Q100 -6 186 100M26 100Q100 14 174 100"/>
-        <path d="M6 100h188M6 108h188"/>
-        <path d="M46 100V70M66 100V52M86 100V44M100 100V42M114 100V44M134 100V52M154 100V70"/>
-        <path d="M40 108v24M160 108v24M100 108v24"/>
-        <path d="M2 132h196M20 126h40M130 126h50" opacity=".6"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ploma)">
+        <g stroke-width="2.8"><path d="M14 100Q100 -6 186 100"/><path d="M5 100h190M5 108h190"/></g>
+        <g stroke-width="1.8"><path d="M26 100Q100 14 174 100"/></g>
+        <g stroke-width="1.3"><path d="M46 100V70M66 100V52M86 100V44M100 100V42M114 100V44M134 100V52M154 100V70"/></g>
+        <g stroke-width="2.4"><path d="M40 108v24M160 108v24M100 108v24"/></g>
+        <g stroke-width="1" opacity=".7"><path d="M8 101l4 -3.2M8 105l4 -3.2"/></g>
+        <path d="M2 132c60-1 140-1 196 0M20 126h40M130 126h50" stroke-width="1.2" opacity=".6"/>
       </g>
     </symbol>
     <symbol id="mercat" viewBox="0 0 200 140">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 130V62h152v68M16 64l84-38 84 38"/>
-        <path d="M70 130V96a30 30 0 0 1 60 0v34M84 130V100a16 16 0 0 1 32 0v30"/>
-        <path d="M36 80h22v16H36zM142 80h22v16h-22zM36 106h22v24M142 106h22v24"/>
-        <path d="M62 54h76M100 26v28"/><path d="M84 46h32" stroke-width="4"/>
-        <path d="M6 130h188"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ploma)">
+        <g stroke-width="2.8"><path d="M24 130V62h152v68M16 64l84-38 84 38"/><path d="M70 130V96a30 30 0 0 1 60 0v34"/><path d="M6 130.5c60-1.5 130-1.5 188 0"/></g>
+        <g stroke-width="1.6"><path d="M84 130V100a16 16 0 0 1 32 0v30M36 80h22v16H36zM142 80h22v16h-22zM36 106h22v24M142 106h22v24M62 54h76M100 26v28"/><path d="M84 46h32" stroke-width="4"/></g>
+        <g stroke-width="1" opacity=".7"><path d="M30 58l6 -4.8M30 62l6 -4.8"/><path d="M26 70l7 -5.6M26 77l7 -5.6M26 84l7 -5.6M26 91l7 -5.6M26 98l7 -5.6M26 105l7 -5.6M26 112l7 -5.6M26 119l7 -5.6M26 126l7 -5.6"/><path d="M166 70l7 -5.6M166 77l7 -5.6M166 84l7 -5.6M166 91l7 -5.6M166 98l7 -5.6M166 105l7 -5.6M166 112l7 -5.6M166 119l7 -5.6M166 126l7 -5.6"/></g>
       </g>
     </symbol>
     <symbol id="pegaso" viewBox="0 0 200 140">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M30 108V58h40l12 22v28"/><path d="M36 64h22v16H36zM62 64h5l8 16H62z"/>
-        <path d="M82 46h96v62H82z"/><path d="M30 108h150M24 100h6"/>
-        <circle cx="58" cy="112" r="12"/><circle cx="58" cy="112" r="4"/>
-        <circle cx="130" cy="112" r="12"/><circle cx="130" cy="112" r="4"/>
-        <circle cx="158" cy="112" r="12"/><circle cx="158" cy="112" r="4"/>
-        <path d="M98 66h64M98 78h64M98 90h40" opacity=".55"/><path d="M8 124h186"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ploma)">
+        <g stroke-width="2.8"><path d="M30 108V58h40l12 22v28M82 46h96v62H82zM30 108h150"/><circle cx="58" cy="112" r="12"/><circle cx="130" cy="112" r="12"/><circle cx="158" cy="112" r="12"/></g>
+        <g stroke-width="1.6"><path d="M36 64h22v16H36zM62 64h5l8 16H62zM24 100h6"/><circle cx="58" cy="112" r="4"/><circle cx="130" cy="112" r="4"/><circle cx="158" cy="112" r="4"/><path d="M98 66h64M98 78h64M98 90h40"/></g>
+        <g stroke-width="1" opacity=".7"><path d="M32 84l8 -6.4M32 90l8 -6.4M32 96l8 -6.4M32 102l8 -6.4"/></g>
+        <path d="M8 124c60-1 120-1 186 0" stroke-width="1.4" opacity=".6"/>
       </g>
     </symbol>
     <symbol id="lupa-barri" viewBox="0 0 200 140">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="86" cy="62" r="40"/><path d="M115 91l40 34"/>
-        <path d="M62 84V58h10v-8h6v8h10v26M92 84V66l10-8 10 8v18M56 84h60" opacity=".7"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ploma)">
+        <g stroke-width="2.8"><circle cx="86" cy="62" r="40"/><path d="M115 91l40 34"/></g>
+        <g stroke-width="1.6" opacity=".8"><path d="M62 84V58h10v-8h6v8h10v26M92 84V66l10-8 10 8v18M56 84h60"/></g>
       </g>
     </symbol>
 
@@ -255,8 +258,19 @@
   const peu = `
 <footer class="peu">
   <div class="horitzo" aria-hidden="true">
-    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
-      <path d="M0 90V62h60v-14h40v14h50V40h30v22h70V50h50v-8h20v8h30v12h60V30h12V18h10v-8h12v8h10v12h12v32h70V44h40v18h90V52h40v10h60V36h50v26h80V48h30v14h70V40h60v22h90V54h40v8h60v28z"/>
+    <svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice">
+      <g>
+        <rect x="0" y="80" width="46" height="30"/><rect x="46" y="70" width="38" height="40"/><rect x="84" y="86" width="22" height="24"/>
+        <path d="M104 110V72l23-14 23 14v38z"/><rect x="150" y="30" width="34" height="80"/><rect x="150" y="22" width="7" height="9"/><rect x="163.5" y="22" width="7" height="9"/><rect x="177" y="22" width="7" height="9"/>
+        <path d="M182 78l21-10 23 10v32h-44z"/><rect x="226" y="88" width="40" height="22"/><rect x="266" y="74" width="30" height="36"/>
+        <path d="M296 110V82l15-12v12l15-12v12l15-12v12l15-12v12l15-12v12l15-12v40z"/><path d="M330 110l4-100h10l4 100z"/><rect x="331" y="16" width="16" height="4"/>
+        <rect x="416" y="66" width="26" height="44"/><rect x="442" y="80" width="38" height="30"/>
+        <rect x="480" y="80" width="170" height="30"/><path d="M486 80l15-24 15 24z"/><circle cx="501" cy="55" r="2.5"/><path d="M518 80l15-24 15 24z"/><circle cx="533" cy="55" r="2.5"/><path d="M550 80l15-24 15 24z"/><circle cx="565" cy="55" r="2.5"/><path d="M582 80l15-24 15 24z"/><circle cx="597" cy="55" r="2.5"/><path d="M614 80l15-24 15 24z"/><circle cx="629" cy="55" r="2.5"/>
+        <rect x="650" y="84" width="26" height="26"/><rect x="676" y="72" width="44" height="38"/>
+        <rect x="722" y="86" width="216" height="6"/><rect x="745" y="92" width="6" height="18"/><rect x="905" y="92" width="6" height="18"/>
+        <path d="M960 110V76l150-12v46z"/><rect x="1110" y="86" width="40" height="24"/><rect x="1150" y="72" width="50" height="38"/>
+      </g>
+      <g class="pont"><path d="M730 86Q830 20 930 86" stroke-width="4"/><path d="M742 86Q830 34 918 86" stroke-width="2.5"/><path d="M760 86V69M790 86V58M820 86V53M850 86V54M880 86V61M910 86V74" stroke-width="1.5"/></g>
     </svg>
   </div>
   <div class="caixa peu-dins">
@@ -285,10 +299,35 @@
   </div>
 </footer>`;
 
-  document.body.insertAdjacentHTML('afterbegin', sprite + capcalera);
+  const barraInferior = `
+<nav class="barra-inferior" aria-label="Accessos ràpids">
+  <a href="index.html"${pagina === 'inici' ? ' aria-current="page"' : ''}><span class="bi-icona"><span class="logo-isotip" aria-hidden="true"></span></span>Inici</a>
+  <a href="agenda.html"${pagina === 'agenda' ? ' aria-current="page"' : ''}><span class="bi-icona"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>Agenda</a>
+  <a href="cerca.html"${pagina === 'cerca' ? ' aria-current="page"' : ''}><span class="bi-icona"><svg aria-hidden="true"><use href="#i-cerca"/></svg></span>Cerca</a>
+  <a href="suport.html" class="bi-suport"${pagina === 'suport' ? ' aria-current="page"' : ''}><span class="bi-icona"><svg aria-hidden="true"><use href="#i-cor"/></svg></span>Suport</a>
+</nav>`;
+
+  // Intro: el logo sobre el panot, la primera visita de la sessió
+  const intro = root.classList.contains('carregant') ? `
+<div class="intro" aria-hidden="true">
+  <div class="intro-panot"></div>
+  <div class="intro-logo"><span class="logo-isotip"></span><p><b>LaSagrerina<i>.com</i></b><span>Diari independent de La Sagrera</span></p></div>
+</div>` : '';
+
+  document.body.insertAdjacentHTML('afterbegin', sprite + intro + capcalera);
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.body.insertAdjacentHTML('beforeend', peu);
+    document.body.insertAdjacentHTML('beforeend', peu + barraInferior);
+
+    // Aparicions suaus en fer scroll
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('vist'); obs.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('main > section, main > .caixa > section, .fita, .prestatge, .persona, .resultat').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('revela'); obs.observe(el); }
+      });
+    }
     if (!document.querySelector('main > .suport:last-child')) document.querySelector('.peu').classList.add('sense-suport');
 
     // Festa Major: la cinta groga es converteix en programa de festes
@@ -303,6 +342,8 @@
     botoMenu.addEventListener('click', () => {
       const obert = botoMenu.getAttribute('aria-expanded') === 'true';
       botoMenu.setAttribute('aria-expanded', String(!obert));
+      // El menú s'obre just sota la barra, ocupi on ocupi en aquell moment
+      nav.style.setProperty('--menu-top', document.getElementById('barra').getBoundingClientRect().bottom + 'px');
       nav.classList.toggle('obert', !obert);
       document.body.classList.toggle('menu-obert', !obert);
     });

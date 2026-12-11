@@ -36,7 +36,12 @@ Parámetros útiles: `?sense-carrega` (sin pantalla de carga), `?temporada=nadal
 - **Cabecera de temporada**: Sant Jordi (rosa), Festa Major (banderines y cinta de programa de fiestas), Navidad (solo cambia el lema).
 - **Menú desplegable** con las últimas de cada sección, avisos **«Nou»** y **«Ara mateix»**, infografía electoral con la paleta validada (daltonismo y contraste) y tabla de datos.
 - **Favicon, icono de app y manifiesto**, e **imagen para compartir** generada desde `og.html`.
-- **Modo oscuro**, responsive, accesible y **versión para imprimir** la noticia como página de periódico.
+- **Modo oscuro** cálido (fotos atenuadas), responsive, accesible y **versión para imprimir** la noticia como página de periódico.
+- **Ilustraciones a plumilla** (trazo irregular y rayado) y **silueta real del barrio** en el pie: Torre, Pegaso, Mercat de Felip II, pont de Bac de Roda y estación.
+- **Portadas tipográficas** automáticas para las fotos con texto incrustado, **créditos de foto**, fechas destacadas.
+- **Intro** de unos 2 segundos con el logotipo sobre el panot (solo la primera visita), **transiciones suaves** entre páginas y apariciones al hacer scroll.
+- **Barra inferior en el móvil** (Inici, Agenda, Cerca, Suport) y menú hamburguesa a pantalla completa.
+- **Espacios de anuncio** «El teu anunci aquí»: discretos, con la etiqueta «Publicitat», sin ventanas emergentes ni animaciones y nunca dentro del texto de un artículo.
 
 ## Pautas para quien publica
 
