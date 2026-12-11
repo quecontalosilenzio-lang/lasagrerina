@@ -371,11 +371,23 @@
     }), { threshold: .35 });
     document.querySelectorAll('.capcal-seccio, .xifra b, [data-compta], .infografia, .tauler-v3, .escriuen-llista').forEach(el => obsViu.observe(el));
 
+    // Xarxa de seguretat: res no es pot quedar invisible. Si un bloc ja és a la pantalla
+    // (enllaç directe, scroll molt ràpid o un navegador que no avisa bé) es mostra igualment.
+    const revisa = () => {
+      document.querySelectorAll('.revela:not(.vist), .capcal-seccio:not(.dibuixat), .infografia:not(.dibuixat), .tauler-v3:not(.dibuixat), .escriuen-llista:not(.dibuixat)').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) el.classList.add(el.classList.contains('revela') ? 'vist' : 'dibuixat');
+      });
+    };
+    let tRevisa; addEventListener('scroll', () => { clearTimeout(tRevisa); tRevisa = setTimeout(revisa, 150); }, { passive: true });
+    addEventListener('hashchange', () => setTimeout(revisa, 60)); addEventListener('resize', revisa); addEventListener('load', () => setTimeout(revisa, 300));
+    setTimeout(revisa, 1200);
+
     // Toc a la barra inferior: petit rebot
     document.querySelectorAll('.barra-inferior a').forEach(a => a.addEventListener('pointerdown', () => { a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); }));
 
     // Aparicions suaus en fer scroll
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
       const obs = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('vist'); obs.unobserve(e.target); }
       }), { rootMargin: '0px 0px -8% 0px' });

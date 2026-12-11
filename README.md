@@ -15,6 +15,10 @@ Abre `prototip/index.html` en el navegador (no hace falta servidor) o la versió
 | Agenda: lista, semana, mes y mapa | `agenda.html` · `?v=setmana` · `?v=mes` · `?v=mapa` |
 | Ficha de un acto | `acte.html?id=concert-flamenc-12-12` |
 | Formulario para entidades | `proposa-acte.html` |
+| «Què faig?»: plans para deslizar | `plans.html` · `?moment=cap` |
+| Concurso «Quant saps de la Sagrera?» | `concurs.html` |
+| Ruta «Passeig per la història» | `ruta.html` |
+| Hojear *Tota la Sagrera* | `revista.html#fulleja-215` |
 | Sección (Actualitat, L'article, Comerç) | `seccio.html` · `?s=opinio` · `?s=comerc` |
 | Sagrerencs (mosaico de retratos) | `sagrerencs.html` |
 | Historia (línea del tiempo) | `historia.html` |
@@ -55,6 +59,14 @@ Parámetros útiles: `?sense-carrega` (sin pantalla de carga), `?temporada=nadal
 - **Formulario para entidades** por pasos con vista previa en directo.
 - **Portada**: bloque «Avui / Aquest cap de setmana / I més endavant / En curs».
 - Datos reales de lasagrerina.com (finales de noviembre 2026 – enero 2027). Las horas con desfase de 12 h de la web actual se corrigen con la hora que dice la propia descripción del acto.
+
+## Interactivos
+
+- **Què faig?** (`plans.js`): tarjetas de la agenda para deslizar (derecha «M'interessa», izquierda «Passo», arriba «Comparteix»), con botones, teclado y deshacer. Aprende: si pasas dos planes de un tipo, los demás de ese tipo van al final. Al acabar, itinerario con choques de horario, .ics y envío por WhatsApp. Se guarda en el móvil, sin registro.
+- **Concurso** (`concurs.js`): 10 preguntas al azar de 11, con datos comprobados en los artículos; cada respuesta enlaza al artículo. Resultado para compartir y récord.
+- **Ruta** (`ruta.js`): las 10 paradas de «Els dijous d'estiu» (direcciones de los artículos, geolocalizadas con OpenStreetMap), mapa Leaflet con el tono de la casa, paso a paso, «Com arribar-hi», paradas visitadas y aviso al acercarse (si se da permiso de ubicación).
+- **Visor de la revista** (`revista-visor.js`): el núm. 215 en 32 páginas (las dobles del PDF se separan); en escritorio, doble página con giro 3D; en móvil, página a página deslizando. En la web definitiva las imágenes se generarán al subir cada PDF.
+- **Tablón**: al pulsar un cartel se arranca una tira (animación) antes de abrir el aviso.
 
 ## App (PWA) para iOS y Android
 

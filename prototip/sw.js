@@ -2,7 +2,7 @@
    - Pàgines: primer la xarxa (sempre el més nou) i, si no n'hi ha, la còpia desada o la pàgina «sense connexió».
    - Estils, scripts i icones: desats en instal·lar, s'actualitzen en segon pla.
    - Fotos i tipografies: es desen a mesura que es veuen (fins a un límit), per poder llegir sense connexió. */
-const VERSIO = 'sagrerina-v5';
+const VERSIO = 'sagrerina-v6';
 const NUCLI = `${VERSIO}-nucli`;
 const FOTOS = `${VERSIO}-fotos`;
 const MAX_FOTOS = 150;
@@ -10,7 +10,7 @@ const MAX_FOTOS = 150;
 const PRECARREGA = [
   './', 'index.html', 'noticia.html', 'agenda.html', 'acte.html', 'seccio.html', 'historia.html', 'sagrerencs.html',
   'revista.html', 'qui-som.html', 'cerca.html', 'suport.html', 'proposa-acte.html', 'sense-connexio.html', '404.html',
-  'estil.css', 'comuns.js', 'app.js', 'agenda.js', 'agenda-dades.js', 'revistes-dades.js', 'articles-dades.js', 'noticia.js', 'arxiu.js', 'manifest.webmanifest',
+  'estil.css', 'comuns.js', 'app.js', 'agenda.js', 'agenda-dades.js', 'revistes-dades.js', 'articles-dades.js', 'noticia.js', 'arxiu.js', 'plans.js', 'concurs.js', 'ruta.js', 'revista-visor.js', 'plans.html', 'concurs.html', 'ruta.html', 'manifest.webmanifest',
   'img/favicon.ico', 'img/icona-32.png', 'img/icona-180.png', 'img/icona-192.png', 'img/icona-512.png', 'img/tota-sagrera.png',
 ];
 

@@ -232,8 +232,8 @@ if (hemeroteca && window.REVISTES) {
   REVISTES.forEach(r => (perAny[r.any] ||= []).push(r));
   hemeroteca.innerHTML = Object.keys(perAny).sort((a, b) => b - a).map(any => `
     <section class="prestatge"><h2>${any}</h2><div class="lleixa">
-      ${perAny[any].map(r => `<a class="coberta${r.pdf ? '' : ' pendent-pdf'}" href="${r.pdf || '#'}"${r.pdf ? ' target="_blank" rel="noopener"' : ''} aria-label="Tota la Sagrera número ${r.num}, ${r.mes} ${r.any}${r.pdf ? ' (PDF)' : ', enllaç pendent'}">
-        <span class="c-cap">Tota la Sagrera</span><span class="c-num">${r.num}</span><span class="c-mes">${r.mes}</span>
+      ${perAny[any].map(r => `<a class="coberta${r.pdf ? '' : ' pendent-pdf'}${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? ' amb-portada' : ''}" href="${r.pdf || '#'}"${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? ` data-fulleja="${r.num}"` : ''}${r.pdf ? ' target="_blank" rel="noopener"' : ''} aria-label="Tota la Sagrera número ${r.num}, ${r.mes} ${r.any}${r.pdf ? ' (PDF)' : ', enllaç pendent'}">
+        ${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? `<img class="c-portada" src="img/revista-${r.num}/p01.webp" alt="">` : ''}<span class="c-cap">Tota la Sagrera</span><span class="c-num">${r.num}</span><span class="c-mes">${r.mes}</span>
         <img src="img/tota-sagrera.png" alt=""><svg class="c-pdf" aria-hidden="true"><use href="#i-pdf"/></svg></a>`).join('')}
     </div></section>`).join('');
 }
@@ -268,3 +268,20 @@ document.querySelectorAll('main img').forEach(img => {
   d.innerHTML = `<span class="pt-sec">${esc(sec)}</span><span class="pt-titol">${esc(titol)}</span>`;
   img.replaceWith(d);
 });
+
+
+// ---------- Tauler: arrencar una tira abans d'obrir l'avís ----------
+document.querySelectorAll('a.cartell').forEach(c => c.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const tires = [...c.querySelectorAll('.ct-tires span:not(.arrencada)')];
+  if (!tires.length) return;
+  e.preventDefault();
+  const tocada = e.target.closest('.ct-tires span:not(.arrencada)');
+  const tira = tocada || tires[tires.length - 1];
+  const r = tira.getBoundingClientRect(), base = tira.parentElement.getBoundingClientRect();
+  tira.parentElement.insertAdjacentHTML('beforeend', `<i class="ct-monyo" style="left:${r.left - base.left}px;width:${r.width}px"></i>`);
+  tira.classList.add('arrencant');
+  if (navigator.vibrate) navigator.vibrate(18);
+  const href = c.getAttribute('href');
+  setTimeout(() => { if (/^mailto:/.test(href)) { location.href = href; tira.classList.remove('arrencant'); tira.classList.add('arrencada'); } else location.href = href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 720);
+}));

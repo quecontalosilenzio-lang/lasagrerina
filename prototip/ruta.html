@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passeig per la història · LaSagrerina.com</title>
+<meta name="description" content="Ruta a peu per deu racons amb història de la Sagrera.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-pagina="historia" class="sec-historia">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="ruta-pagina">
+<header class="seccio-cap">
+  <div class="caixa">
+    <div>
+      <p class="avantitol">Ruta a peu · uns 3 km · 10 parades</p>
+      <h1>Passeig per la història</h1>
+      <p>De la Torre del Fang a la porta de la Pegaso: els racons de la sèrie «Els dijous d'estiu», de Joan Pallarès amb fotos de Salvador Atance.</p>
+      <p class="ruta-botons"><button type="button" class="boto" data-comenca>Comença la ruta</button></p>
+    </div>
+    <div class="illus" aria-hidden="true"><svg><use href="#torre-linia"/></svg></div>
+  </div>
+</header>
+<section id="ruta" class="caixa ruta">
+  <div class="ruta-mapa-caixa">
+    <div id="ruta-mapa" class="ruta-mapa" role="region" aria-label="Mapa de la ruta"></div>
+    <button type="button" class="boto boto-contorn ruta-geo" data-geo>Avisa'm quan sigui a prop</button>
+  </div>
+  <aside class="ruta-costat">
+    <article class="ruta-fitxa" hidden></article>
+    <h2>Les parades <span class="ruta-progres petit"></span></h2>
+    <ol class="ruta-llista"></ol>
+  </aside>
+</section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="articles-dades.js"></script>
+<script src="app.js"></script>
+<script src="ruta.js"></script>
+</body>
+</html>
