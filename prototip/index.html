@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Sagrerina · El diari del barri de la Sagrera</title>
 <meta name="description" content="Mitjà de comunicació de proximitat de la Sagrera (Sant Andreu, Barcelona): actualitat, agenda, història i comerç del barri.">
-<meta name="theme-color" content="#1f4e8c">
+<meta name="theme-color" content="#403418">
+<meta property="og:title" content="LaSagrerina.com · Diari independent de La Sagrera">
+<meta property="og:image" content="img/og-portada.png">
 <!-- Prototip: a producció les fonts aniran autoallotjades (RGPD) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estil.css">
 </head>
 <body data-pagina="inici">
@@ -21,8 +23,8 @@
     <strong class="cinta-etiqueta">Avui al barri</strong>
     <div class="cinta-finestra">
       <div class="cinta-pista">
-        <a href="agenda.html"><b>16:30</b> Visites al refugi antiaeri · Torre de la Sagrera</a>
-        <a href="agenda.html"><b>17:30</b> Arribada dels tions i bingo musical · Torre de la Sagrera</a>
+        <a href="agenda.html" data-acte="5"><b>16:30</b> Visites al refugi antiaeri · Torre de la Sagrera</a>
+        <a href="agenda.html" data-acte="6"><b>17:30</b> Arribada dels tions i bingo musical · Torre de la Sagrera</a>
         <a href="agenda.html"><b>Dissabte</b> L'artesania arriba al Mercat de Felip II</a>
         <a href="agenda.html"><b>Diumenge</b> La Mostra Mabuse fa 25 anys amb vermut i música</a>
       </div>
@@ -40,10 +42,10 @@
     </a>
     <p class="peu-foto">El grup de pintura dels dijous al matí, al Centre Cívic de la Barraca.</p>
     <div class="obertura-text">
-      <p class="avantitol"><span class="etiqueta">XDINS</span> Sagrerencs</p>
+      <p class="avantitol"><span class="nou">Nou</span><span class="etiqueta">XDINS</span> Sagrerencs</p>
       <h2><a href="noticia.html">Carme Terré: quaranta anys compartint creativitat i fent comunitat a la Sagrera</a></h2>
       <p class="entradeta">Fa quatre dècades que ensenya a dibuixar i pintar de manera voluntària. Avui, seixanta dones participen en les seves classes al Centre Cívic de la Barraca.</p>
-      <p class="meta"><b>11 de desembre</b> · 6 min de lectura</p>
+      <div class="firma" style="margin-top:.9rem"><span class="avatar">CR</span><p><b>Cristina Raso Boluda</b><span>11 de desembre · 6 min de lectura</span></p></div>
     </div>
   </article>
 
@@ -51,7 +53,7 @@
     <h2 class="titol-petit">També avui</h2>
     <ol>
       <li class="sec-comerc"><a href="noticia.html">
-        <span class="etiqueta">Comerç</span>
+        <span><span class="etiqueta">Comerç</span></span>
         <h3>Bauhaus obre a la Meridiana: tornar a arreglar les coses sense sortir del barri</h3>
         <p class="meta">10 de desembre</p>
       </a></li>
@@ -108,7 +110,7 @@
 <section class="caixa noticies sec-actualitat" aria-labelledby="t-noticies">
   <div class="capcal-seccio">
     <h2 class="titol-seccio" id="t-noticies">Actualitat</h2>
-    <a class="enllac-fletxa" href="#">Totes les notícies</a>
+    <a class="enllac-fletxa" href="seccio.html">Totes les notícies</a>
   </div>
   <div class="graella">
     <article class="targeta gran">
@@ -134,7 +136,7 @@
     </article>
   </div>
   <div class="breus">
-    <article><a href="noticia.html"><p class="avantitol">Dades</p><h3>I la Sagrera, com ha votat? El PSC guanya però perd cinc punts</h3><p class="meta">30 de novembre</p></a></article>
+    <article><a href="#dades"><p class="avantitol">Dades</p><h3>I la Sagrera, com ha votat? El PSC guanya però perd cinc punts</h3><p class="meta">30 de novembre</p></a></article>
     <article><a href="noticia.html"><p class="avantitol">Esport</p><h3>ImpulSa Dones de la Sagrera recapta 625 euros per a La Marató</h3><p class="meta">3 de desembre</p></a></article>
     <article><a href="noticia.html"><p class="avantitol">Festa</p><h3>Aquesta setmana fem una pausa… però la Meridiana està de festa</h3><p class="meta">2 de desembre</p></a></article>
     <article><a href="noticia.html"><p class="avantitol">Art</p><h3>Obres il·luminades: la llum que no s'amaga sota la mesura</h3><p class="meta">4 de desembre</p></a></article>
@@ -145,7 +147,7 @@
 <section class="caixa sec-comerc" id="comerc" aria-labelledby="t-comerc">
   <div class="capcal-seccio">
     <h2 class="titol-seccio" id="t-comerc">Comerç del barri</h2>
-    <a class="enllac-fletxa" href="#">Tot el comerç</a>
+    <a class="enllac-fletxa" href="seccio.html?s=comerc">Tot el comerç</a>
   </div>
   <div class="comerc">
     <div class="illus" aria-hidden="true"><svg><use href="#mercat"/></svg></div>
@@ -169,7 +171,7 @@
   <div class="caixa">
     <div class="capcal-seccio">
       <h2 class="titol-seccio" id="t-historia">La Sagrera d'abans</h2>
-      <a class="enllac-fletxa" href="#">65 articles d'història</a>
+      <a class="enllac-fletxa" href="historia.html">La línia del temps</a>
     </div>
     <div class="historia-graella">
       <article class="serie">
@@ -203,36 +205,62 @@
   </div>
 </section>
 
+<!-- DADES DEL BARRI -->
+<section class="caixa sec-actualitat" id="dades" aria-labelledby="t-dades">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-dades">Dades del barri</h2>
+    <a class="enllac-fletxa" href="noticia.html">Llegeix l'anàlisi</a>
+  </div>
+  <div class="dades">
+    <div class="dades-text">
+      <p class="avantitol">Eleccions generals · 29 de novembre</p>
+      <h3>I la Sagrera, com ha votat?</h3>
+      <p>El PSC torna a ser la força més votada al barri, però perd més de cinc punts respecte del 2023. ERC és qui més creix i el PP també guanya suport.</p>
+      <p class="xifra"><b>17.047</b><span>vots vàlids a les 20 seccions censals del barri</span></p>
+    </div>
+    <figure class="infografia" id="infografia-vots">
+      <figcaption>Vot per candidatura a la Sagrera, 2023 i 2026<span>Percentatge sobre vots vàlids</span></figcaption>
+      <div class="llegenda"><span><i class="l23"></i>2023</span><span><i class="l26"></i>2026</span></div>
+      <div class="grafic"></div>
+      <div class="tip" role="status"></div>
+      <p class="nota">Sumar-ECP el 2023 i Comuns-Front Ampli el 2026. Font: 3Cat i resultats de 2023, per seccions censals. Elaboració: La Sagrerina.</p>
+      <details class="taula-dades"><summary>Mostra les dades en taula</summary>
+        <table><thead><tr><th>Candidatura</th><th>2023</th><th>2026</th><th>Dif. (punts)</th></tr></thead><tbody></tbody></table>
+      </details>
+    </figure>
+  </div>
+</section>
+
 <!-- OPINIÓ -->
 <section class="caixa sec-opinio" id="opinio" aria-labelledby="t-opinio">
   <div class="capcal-seccio">
     <h2 class="titol-seccio" id="t-opinio">L'article</h2>
-    <a class="enllac-fletxa" href="#">Totes les columnes</a>
+    <a class="enllac-fletxa" href="seccio.html?s=opinio">Totes les columnes</a>
   </div>
   <div class="columnes">
     <article class="columna"><a href="noticia.html">
       <span class="segell">La Trabucada</span>
       <h3>Pirateria al segle XXI</h3>
       <p class="extracte">Un pirata no era més que un bandoler de mar, i tal com el bandoler rarament actuava sol…</p>
-      <p class="meta">6 de desembre</p>
+      <div class="firma"><span class="avatar">LT</span><p><b>La Trabucada</b><span>6 de desembre</span></p></div>
     </a></article>
     <article class="columna"><a href="noticia.html">
       <span class="segell">XDINS</span>
       <h3>Quaranta anys fent comunitat</h3>
       <p class="extracte">Hi ha objectes que guarden molt més del que aparenten. A casa encara conservo davantals…</p>
-      <p class="meta">11 de desembre</p>
+      <div class="firma"><span class="avatar">CR</span><p><b>Cristina Raso</b><span>11 de desembre</span></p></div>
     </a></article>
     <article class="columna"><a href="noticia.html">
       <span class="segell">El Safareig</span>
       <h3>El que se sent a la cua del forn</h3>
       <p class="extracte">Petites històries i converses del dia a dia que fan barri sense fer soroll.</p>
-      <p class="meta">Columna</p>
+      <div class="firma"><span class="avatar">ES</span><p><b>El Safareig</b><span>Columna</span></p></div>
     </a></article>
     <article class="columna"><a href="noticia.html">
       <span class="segell">Es mou per les lletres</span>
       <h3>Llibres i autors del barri</h3>
       <p class="extracte">Presentacions, lectures i recomanacions de la gent que escriu a la Sagrera.</p>
-      <p class="meta">Columna</p>
+      <div class="firma"><span class="avatar">LL</span><p><b>Es mou per les lletres</b><span>Columna</span></p></div>
     </a></article>
   </div>
 </section>
@@ -243,14 +271,14 @@
     <div class="portada-revista" aria-hidden="true">
       <span class="pr-cap">Tota la<br>Sagrera</span>
       <span class="pr-num">Núm. 215</span>
-      <svg><use href="#torre"/></svg>
+      <img src="img/tota-sagrera.png" alt="">
       <span class="pr-data">Octubre 2026</span>
     </div>
     <div>
       <p class="avantitol">La revista en paper</p>
       <h2>Tota la Sagrera</h2>
       <p>Llegeix el darrer número o busca a l'hemeroteca: del 177 (2018) al 215, tots en un sol lloc.</p>
-      <p class="botons"><a class="boto" href="#">Llegeix el núm. 215</a> <a class="boto boto-contorn" href="#">Hemeroteca</a></p>
+      <p class="botons"><a class="boto" href="https://avvlasagrera.com/wp-content/uploads/2026/10/xarxes215_-tota-la-sagrera.pdf">Llegeix el núm. 215</a> <a class="boto boto-contorn" href="revista.html">Hemeroteca</a></p>
     </div>
   </div>
   <div class="fes-la-teva" id="fes-la-teva">
@@ -275,7 +303,7 @@
     <div>
       <p class="avantitol">Sense publicitat · Sense ànim de lucre</p>
       <h2 id="t-suport">La Sagrerina és del barri. Ajuda'ns a fer-la créixer.</h2>
-      <p>Som un grup de voluntaris de l'AVV de la Sagrera. Amb una aportació anual ens ajudes a mantenir el diari, la web i la revista en paper.</p>
+      <p>Som un grup de voluntaris de l'AVV de la Sagrera. Amb una aportació anual ens ajudes a mantenir el diari, la web i la revista en paper. <a href="suport.html" style="color:#fff;text-decoration:underline">Com funciona</a></p>
     </div>
     <div class="suport-caixa">
       <div class="imports" role="radiogroup" aria-label="Import anual">

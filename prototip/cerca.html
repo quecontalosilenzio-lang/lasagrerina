@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerca · LaSagrerina.com</title>
+<meta name="description" content="Cerca al diari de la Sagrera.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="cerca">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="caixa">
+  <div class="cerca-cap">
+    <p class="avantitol">Cerca</p>
+    <form class="cerca-gran" action="cerca.html" role="search">
+      <label for="q-gran" class="visualment-amagat">Què busques?</label>
+      <input id="q-gran" name="q" type="search" value="Pegaso">
+      <button class="boto" type="submit"><svg aria-hidden="true"><use href="#i-cerca"/></svg> Cerca</button>
+    </form>
+    <p class="meta" style="margin-top:1rem"><b>23 resultats</b> per a «<span class="cerca-terme">Pegaso</span>»</p>
+  </div>
+  <div class="cerca-cos">
+    <aside class="filtres" aria-label="Filtra els resultats">
+      <h2>Secció</h2>
+      <label><span style="color:var(--tinta)"><input type="radio" name="f" checked> Totes</span><span>23</span></label>
+      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Història</span><span>14</span></label>
+      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Actualitat</span><span>6</span></label>
+      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Agenda</span><span>2</span></label>
+      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Revista</span><span>1</span></label>
+    </aside>
+    <div id="resultats">
+    <article class="resultat sec-historia"><a href="noticia.html" style="display:contents">
+      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/534773_10150768797257375_1726086327_n_destacad.jpg" alt="">
+      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (i VII)</h3><p>Darrer capítol de la sèrie: del tancament de la fàbrica Pegaso al parc que el barri va guanyar.</p><p class="meta">14 de novembre</p></div></a></article>
+    <article class="resultat sec-historia"><a href="noticia.html" style="display:contents">
+      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/050616arxiupegaso-20-568becb31.jpg" alt="">
+      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (V)</h3><p>Els anys de lluita veïnal perquè els terrenys de la Pegaso fossin per al barri.</p><p class="meta">3 de novembre</p></div></a></article>
+    <article class="resultat sec-historia"><a href="noticia.html" style="display:contents">
+      <div class="illus" aria-hidden="true"><svg><use href="#pegaso"/></svg></div>
+      <div><span class="etiqueta">Història</span><h3>Els dijous d&#x27;estiu (X): la porta del parc de la Pegaso</h3><p>La porta de l&#x27;antiga fàbrica que avui dona entrada al parc.</p><p class="meta">3 de setembre</p></div></a></article>
+    <article class="resultat sec-historia"><a href="noticia.html" style="display:contents">
+      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2020/02/hispano-suisa.jpg" alt="">
+      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (II)</h3><p>De la Hispano-Suiza a la Pegaso: la fàbrica que va marcar el barri.</p><p class="meta">22 d'octubre</p></div></a></article>
+    <article class="resultat sec-historia"><a href="noticia.html" style="display:contents">
+      <div class="illus" aria-hidden="true"><svg><use href="#pegaso"/></svg></div>
+      <div><span class="etiqueta">Història</span><h3>Terrenys de la Pegaso</h3><p>Records dels terrenys de la Pegaso abans de ser parc.</p><p class="meta">14 de gener 2020</p></div></a></article>
+      <nav class="paginacio" aria-label="Pàgines"><span aria-current="page">1</span><a href="#">2</a><a href="#">3</a><a href="#">Següent →</a></nav>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

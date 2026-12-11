@@ -6,28 +6,37 @@ Este repositorio contiene, por ahora, el **prototipo visual** en HTML, CSS y Jav
 
 ## Ver el prototipo
 
-Abre `prototip/index.html` en el navegador. No hace falta servidor.
+Abre `prototip/index.html` en el navegador (no hace falta servidor) o la versión publicada en GitHub Pages.
 
 | Página | Archivo |
 |---|---|
-| Portada | `prototip/index.html` |
-| Noticia | `prototip/noticia.html` |
-| Agenda (lista y calendario) | `prototip/agenda.html` · `agenda.html#calendari` |
-| Error 404 | `prototip/404.html` |
+| Portada | `index.html` |
+| Noticia (con versión para imprimir) | `noticia.html` |
+| Agenda (lista y calendario) | `agenda.html` · `agenda.html#calendari` |
+| Sección (Actualitat, L'article, Comerç) | `seccio.html` · `?s=opinio` · `?s=comerc` |
+| Sagrerencs (mosaico de retratos) | `sagrerencs.html` |
+| Historia (línea del tiempo) | `historia.html` |
+| Hemeroteca de *Tota la Sagrera* | `revista.html` |
+| Qui som y bases de estilo | `qui-som.html` |
+| Buscador | `cerca.html?q=Pegaso` |
+| Donativos | `suport.html` |
+| Guía de estilo | `guia.html` |
+| Plantilla de imagen para compartir | `og.html` |
+| Error 404 | `404.html` |
 
-Añadir `?sense-carrega` a la URL salta la pantalla de carga (útil para capturas).
+Parámetros útiles: `?sense-carrega` (sin pantalla de carga), `?temporada=nadal|santjordi|festamajor|cap` (cabecera de temporada), `?ara=17:45` (simula la hora para ver los avisos «Ara mateix»).
 
 ## Línea visual
 
-- **Identidad de barrio barcelonés**: logotipo con la silueta de la Torre de la Sagrera, nombre en Fraunces con los ejes *SOFT* y *WONK* (aire de rótulo de comercio antiguo).
-- **Panot de flor** (la baldosa de las aceras de Barcelona) como separador, esquina de la foto principal, fondo del bloque de apoyo y pantalla de carga.
-- **Un color por sección**: Actualitat azul · Agenda amarillo taxi · Història sepia · L'article teja · Comerç verde · Sagrerencs morado.
-- **Composición de periódico**: cabecera con número y fecha, filetes entre columnas, noticia a dos columnas, breves, capitulares.
-- **Fotos con tratamiento común** (tono cálido y mismo recorte). Historia en sepia que recupera el color al pasar por encima.
-- **Ilustraciones de línea** del barrio (Torre, pont de Bac de Roda, Mercat de Felip II, camión Pegaso) para secciones sin foto, la agenda vacía y la 404.
-- **Detalles**: etiquetas como recortes de papel, columnas con sello, hojas de calendario que se «arrancan», teletipo «Avui al barri», textura de papel.
-- **Modo oscuro** automático o manual («tinta y taxi»).
-- Responsive (móvil primero en agenda y tarjetas), accesible (contraste, `alt`, foco visible, `prefers-reduced-motion`).
+- **Logo original** de La Sagrerina (isotipo de la Sagrerina + «LaSagrerina.com · Diari independent de La Sagrera»), en sus colores: marrón `#403418` y teja `#bc3c10`. Texto en Fira Sans, como el original. En modo oscuro el isotipo pasa a crema.
+- **Panot de flor** como separador, esquina de la foto principal, huecos de carga de las fotos y fondo del bloque de apoyo.
+- **Un color por sección**: Actualitat azul · Agenda amarillo taxi · Història sepia · L'article teja · Comerç verde · Sagrerencs morado · Revista naranja de *Tota la Sagrera*.
+- **Composición de periódico**: cabecera con número, filetes, breves, capitulares, firmas con avatar.
+- **Iconos propios** de línea para cada categoría de la agenda (castellers para Tradicions, máscaras para Teatre…) e ilustraciones del barrio (Torre, pont de Bac de Roda, Mercat de Felip II, Pegaso).
+- **Cabecera de temporada**: Sant Jordi (rosa), Festa Major (banderines y cinta de programa de fiestas), Navidad (solo cambia el lema).
+- **Menú desplegable** con las últimas de cada sección, avisos **«Nou»** y **«Ara mateix»**, infografía electoral con la paleta validada (daltonismo y contraste) y tabla de datos.
+- **Favicon, icono de app y manifiesto**, e **imagen para compartir** generada desde `og.html`.
+- **Modo oscuro**, responsive, accesible y **versión para imprimir** la noticia como página de periódico.
 
 ## Pautas para quien publica
 
@@ -37,10 +46,14 @@ Añadir `?sense-carrega` a la URL salta la pantalla de carga (útil para captura
 
 ## Pendiente / provisional
 
-- Las fotos se cargan desde la web actual. Las fuentes vienen de Google Fonts: en producción irán autoalojadas (RGPD).
-- Las horas de la agenda que la web actual muestra de madrugada (4:00, 5:30, 7:00) se han pasado a la tarde, suponiendo un desfase de 12 horas. Hay que confirmarlo.
-- Textos de relleno: las descripciones de El Safareig y de La Sagrera es mou per les lletres, y el código Bizum («0000»).
-- Buscador, formularios y enlaces internos sin funcionalidad real.
+- **Logo en vectorial**: solo existe en PNG (el isotipo más grande es de 512 px, ampliado). Hay que pedir el original en SVG o AI.
+- Fotos cargadas desde la web actual; fuentes de Google Fonts (en producción, autoalojadas por el RGPD).
+- Horas de la agenda corregidas suponiendo un desfase de 12 horas en la web actual: confirmar.
+- Fechas de la Festa Major (ahora del 7 al 17 de noviembre) a confirmar cada año en `comuns.js`.
+- Retratos del equipo en «Qui som»: dibujos genéricos provisionales.
+- Datos pendientes: código Bizum, número de personas que apoyan, PDF de los números 184 y 186 de la revista (los enlaces actuales están rotos).
+- Textos de relleno en las columnas El Safareig y La Sagrera es mou per les lletres.
+- Buscador, formularios y paginación sin funcionalidad real.
 
 ## Próximos pasos
 

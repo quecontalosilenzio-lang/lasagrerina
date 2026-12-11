@@ -5,11 +5,33 @@ const MESOS_CURTS = ['gen', 'feb', 'març', 'abr', 'maig', 'juny', 'jul', 'ag', 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const data = iso => new Date(iso + 'T12:00:00');
 
+// Icona de cada categoria de l'agenda
+const ICONA = { Concerts: 'concerts', 'Criança': 'crianca', Mercat: 'mercat', Teatre: 'teatre', Xerrades: 'xerrades',
+  Exposicions: 'exposicions', Patrimoni: 'patrimoni', Solidaritat: 'solidaritat', Jocs: 'jocs', Tradicions: 'tradicions',
+  Infantil: 'infantil', Salut: 'salut' };
+const icona = c => `<svg aria-hidden="true"><use href="#c-${ICONA[c] || 'acte'}"/></svg>`;
+
+// Està passant ara mateix? (data d'avui i hora entre l'inici i el final)
+function araMateix(a, ara = new Date()) {
+  const iso = `${ara.getFullYear()}-${String(ara.getMonth() + 1).padStart(2, '0')}-${String(ara.getDate()).padStart(2, '0')}`;
+  if (a.d !== iso || !/^\d/.test(a.h) || !a.f) return false;
+  const min = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const m = ara.getHours() * 60 + ara.getMinutes();
+  return m >= min(a.h) && m <= min(a.f);
+}
+// ?ara=17:45 simula l'hora per veure l'avís al prototip
+const ARA = (() => {
+  const p = new URLSearchParams(location.search).get('ara');
+  const d = new Date();
+  if (p && /^\d\d:\d\d$/.test(p)) d.setHours(+p.slice(0, 2), +p.slice(3, 5));
+  return d;
+})();
+
 function targetaActe(a) {
   const dt = data(a.d);
   return `<li data-dia="${dt.getDate()}"><a class="acte" href="agenda.html">
     <span class="full-calendari"><span>${MESOS_CURTS[dt.getMonth()]}</span><b>${dt.getDate()}</b><span>${DIES_CURTS[dt.getDay()]}</span></span>
-    <span class="acte-text"><span class="acte-cat">${esc(a.c)}</span><strong>${esc(a.t)}</strong>
+    <span class="acte-text"><span class="acte-cat">${icona(a.c)}${esc(a.c)}</span>${araMateix(a, ARA) ? '<span class="ara">Ara mateix</span>' : ''}<strong>${esc(a.t)}</strong>
     <span class="acte-lloc"><svg aria-hidden="true"><use href="#i-lloc"/></svg>${esc(a.h)} · ${esc(a.l)}</span></span>
   </a></li>`;
 }
@@ -110,7 +132,8 @@ if (llista && calendari && window.ACTES) {
           <div class="dia-actes">${as.map(a => `
             <a class="fila-acte" href="#">
               <time>${esc(a.h)}${a.f ? `<small>fins a les ${esc(a.f)}</small>` : ''}</time>
-              <div><h3>${esc(a.t)}</h3><p class="acte-lloc"><svg aria-hidden="true"><use href="#i-lloc"/></svg>${esc(a.l)}</p></div>
+              <span class="fila-icona">${icona(a.c)}</span>
+              <div>${araMateix(a, ARA) ? '<span class="ara">Ara mateix</span> ' : ''}<h3>${esc(a.t)}</h3><p class="acte-lloc"><svg aria-hidden="true"><use href="#i-lloc"/></svg>${esc(a.l)}</p></div>
               <span class="etiqueta">${esc(a.c)}</span>
             </a>`).join('')}
           </div></section>`;
@@ -133,3 +156,81 @@ if (llista && calendari && window.ACTES) {
   }
   pinta();
 }
+
+
+// ---------- Cinta: avís «Ara mateix» als actes que estan passant ----------
+document.querySelectorAll('.cinta-pista a[data-acte]').forEach(a => {
+  const acte = window.ACTES && ACTES[+a.dataset.acte];
+  if (acte && araMateix(acte, ARA)) a.insertAdjacentHTML('afterbegin', '<span class="ara">Ara mateix</span>');
+});
+
+// ---------- Infografia: vot a la Sagrera 2023 i 2026 ----------
+const info = document.getElementById('infografia-vots');
+if (info) {
+  const DADES = [ // % sobre vots vàlids (font: La Sagrerina, a partir de 3Cat i resultats 2023)
+    ['PSC', 37.8, 32.2], ['ERC', 12.3, 19.1], ['PP', 15.5, 18.4],
+    ['Sumar / Comuns', 16.7, 12.9], ['Vox', 5.6, 7.4], ['Junts', 7.3, 5.6],
+  ];
+  const W = 560, fila = 44, top = 24, esq = 132, dre = 46, H = top + DADES.length * fila + 8;
+  const x = v => esq + (v / 40) * (W - esq - dre);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Percentatge de vot per candidatura a la Sagrera el 2023 i el 2026">`;
+  [0, 10, 20, 30, 40].forEach(t => {
+    svg += `<line class="eix" x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 6}"/><text class="eix-text" x="${x(t)}" y="${top - 12}" text-anchor="middle">${t}%</text>`;
+  });
+  DADES.forEach(([nom, a, b], i) => {
+    const y = top + i * fila + fila / 2;
+    const dif = (b - a).toFixed(1).replace('.', ',');
+    svg += `<g class="fila-dada" tabindex="0" data-tip="<b>${nom}</b><br>2023: ${String(a).replace('.', ',')}% · 2026: ${String(b).replace('.', ',')}%<br>${b > a ? '+' : ''}${dif} punts">
+      <rect class="fons-fila" x="0" y="${y - fila / 2}" width="${W}" height="${fila}" rx="6" fill="transparent"/>
+      <text class="nom-partit" x="0" y="${y + 4.5}">${nom}</text>
+      <line class="tram" x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}"/>
+      <circle class="p23" cx="${x(a)}" cy="${y}" r="6"/>
+      <circle class="p26" cx="${x(b)}" cy="${y}" r="7.5"/>
+      <text class="valor" x="${x(b) + (b > a ? 13 : -13)}" y="${y + 4.5}" text-anchor="${b > a ? 'start' : 'end'}">${String(b).replace('.', ',')}%</text>
+    </g>`;
+  });
+  info.querySelector('.grafic').innerHTML = svg + '</svg>';
+  info.querySelector('tbody').innerHTML = DADES.map(([n, a, b]) =>
+    `<tr><td>${n}</td><td>${String(a).replace('.', ',')}%</td><td>${String(b).replace('.', ',')}%</td><td>${b > a ? '+' : ''}${(b - a).toFixed(1).replace('.', ',')}</td></tr>`).join('');
+
+  const tip = info.querySelector('.tip');
+  const mostra = (g) => {
+    tip.innerHTML = g.dataset.tip;
+    const r = g.querySelector('.p26').getBoundingClientRect(), base = info.getBoundingClientRect();
+    tip.style.left = Math.min(r.left - base.left + 16, base.width - tip.offsetWidth - 8) + 'px';
+    tip.style.top = (r.top - base.top - tip.offsetHeight - 6) + 'px';
+    tip.style.opacity = 1;
+  };
+  info.querySelectorAll('.fila-dada').forEach(g => {
+    g.addEventListener('mouseenter', () => mostra(g));
+    g.addEventListener('focus', () => mostra(g));
+    g.addEventListener('mouseleave', () => (tip.style.opacity = 0));
+    g.addEventListener('blur', () => (tip.style.opacity = 0));
+  });
+}
+
+// ---------- Hemeroteca de la revista ----------
+const hemeroteca = document.getElementById('hemeroteca');
+if (hemeroteca && window.REVISTES) {
+  const perAny = {};
+  REVISTES.forEach(r => (perAny[r.any] ||= []).push(r));
+  hemeroteca.innerHTML = Object.keys(perAny).sort((a, b) => b - a).map(any => `
+    <section class="prestatge"><h2>${any}</h2><div class="lleixa">
+      ${perAny[any].map(r => `<a class="coberta${r.pdf ? '' : ' pendent-pdf'}" href="${r.pdf || '#'}"${r.pdf ? ' target="_blank" rel="noopener"' : ''} aria-label="Tota la Sagrera número ${r.num}, ${r.mes} ${r.any}${r.pdf ? ' (PDF)' : ', enllaç pendent'}">
+        <span class="c-cap">Tota la Sagrera</span><span class="c-num">${r.num}</span><span class="c-mes">${r.mes}</span>
+        <img src="img/tota-sagrera.png" alt=""><svg class="c-pdf" aria-hidden="true"><use href="#i-pdf"/></svg></a>`).join('')}
+    </div></section>`).join('');
+}
+
+// ---------- Cerca: ressalta el terme ----------
+const resultats = document.getElementById('resultats');
+if (resultats) {
+  const q = new URLSearchParams(location.search).get('q') || 'Pegaso';
+  document.querySelectorAll('.cerca-terme').forEach(e => (e.textContent = q));
+  const input = document.getElementById('q-gran'); if (input) input.value = q;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  resultats.querySelectorAll('h3, p:not(.meta)').forEach(el => (el.innerHTML = el.innerHTML.replace(re, '<mark>$1</mark>')));
+}
+
+// ---------- Botó d'imprimir ----------
+document.querySelectorAll('[data-imprimeix]').forEach(b => b.addEventListener('click', () => print()));

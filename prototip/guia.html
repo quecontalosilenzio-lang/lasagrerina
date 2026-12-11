@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia d&#x27;estil · LaSagrerina.com</title>
+<meta name="description" content="Sistema visual de LaSagrerina.com: colors, tipografia, icones i components.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="guia">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="caixa guia">
+<section>
+  <p class="avantitol">Sistema visual</p>
+  <h1 class="titol-seccio" style="font-size:clamp(2.6rem,7vw,4.8rem)">Guia d'estil</h1>
+  <p class="intro-gran" style="margin-top:1rem">Tot el que cal per construir el tema de WordPress sense perdre la identitat: <b>el logo original</b>, colors, tipografia, icones, il·lustracions i components.</p>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Logo</h2></div>
+  <div class="components-guia" style="gap:2rem">
+    <div style="padding:1.5rem;background:var(--superficie);border:1px solid var(--linia);border-radius:10px"><a href="index.html" class="logo logo-gran"><span class="logo-isotip" aria-hidden="true"></span><span class="logo-text"><span class="logo-nom">LaSagrerina<i>.com</i></span><span class="logo-lema">Diari independent de La Sagrera</span></span></a></div>
+    <div style="padding:1.5rem;background:#161512;border-radius:10px;--logo:#ecdfc2;--logo-lema:#ef7d4c"><a href="index.html" class="logo"><span class="logo-isotip" aria-hidden="true"></span><span class="logo-text"><span class="logo-nom">LaSagrerina<i>.com</i></span><span class="logo-lema">Diari independent de La Sagrera</span></span></a></div>
+    <div style="text-align:center;font-size:.8rem;color:var(--gris)"><img src="img/icona-180.png" width="90" height="90" alt="Icona de l'aplicació" style="border-radius:20px;margin:auto"><br>Icona i favicon</div>
+  </div>
+  <p class="petit" style="margin-top:1rem">Isotip original (la Sagrerina) en marró <code>#403418</code> i lema en teula <code>#bc3c10</code>. En mode fosc, l'isotip passa a crema. Text del logo en Fira Sans, com l'original. Cal demanar el logo en vectorial (SVG) per a la web definitiva.</p>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Colors</h2></div>
+  <div class="mostres"><div class="mostra"><i style="background:#403418"></i><div><b>Marró Sagrerina</b><code>--marca · #403418</code><br>Logo, text de marca</div></div>
+<div class="mostra"><i style="background:#bc3c10"></i><div><b>Teula</b><code>--teula · #bc3c10</code><br>Lema del logo, suport, accents</div></div>
+<div class="mostra"><i style="background:#f5c400"></i><div><b>Groc taxi</b><code>--groc · #f5c400</code><br>Agenda, avisos</div></div>
+<div class="mostra"><i style="background:#1f4e8c"></i><div><b>Blau</b><code>--blau · #1f4e8c</code><br>Actualitat</div></div>
+<div class="mostra"><i style="background:#2f6b4f"></i><div><b>Verd persiana</b><code>--verd · #2f6b4f</code><br>Comerç</div></div>
+<div class="mostra"><i style="background:#8a6a43"></i><div><b>Sèpia arxiu</b><code>--sepia · #8a6a43</code><br>Història</div></div>
+<div class="mostra"><i style="background:#7a3b69"></i><div><b>Morat</b><code>--morat · #7a3b69</code><br>Sagrerencs</div></div>
+<div class="mostra"><i style="background:#e28e04"></i><div><b>Taronja revista</b><code>--taronja · #e28e04</code><br>Tota la Sagrera</div></div>
+<div class="mostra"><i style="background:#f7f2e8"></i><div><b>Paper</b><code>--fons · #f7f2e8</code><br>Fons</div></div>
+<div class="mostra"><i style="background:#1b1a17"></i><div><b>Tinta</b><code>--negre · #1b1a17</code><br>Text, agenda</div></div></div>
+</section>
+
+<section class="tipus-guia">
+  <div class="capcal-seccio"><h2 class="titol-seccio">Tipografia</h2></div>
+  <div><code>Titulars · Fraunces 800</code><p style="font:800 3rem/1 var(--serif);letter-spacing:-.035em;font-variation-settings:'opsz' 144">La Sagrera es mou</p></div>
+  <div><code>Rètols · Fraunces SOFT/WONK</code><p style="font:900 2.4rem/1 var(--serif);letter-spacing:-.04em;font-variation-settings:'opsz' 144,'SOFT' 100,'WONK' 1;color:var(--teula)">Què fem al barri?</p></div>
+  <div><code>Entradeta · Fraunces 400</code><p class="entradeta" style="margin:0">Fa quatre dècades que ensenya a dibuixar i pintar de manera voluntària.</p></div>
+  <div><code>Text i interfície · Fira Sans</code><p>Mitjà de comunicació de proximitat de la Comissió de l'AVV de la Sagrera. <b>Negreta</b> i <i>cursiva</i>.</p></div>
+  <div><code>Avantítol · Fira Sans 700</code><p class="avantitol" style="margin:0">Història · Sèrie</p></div>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Icones de categoria</h2></div>
+  <div class="icones-guia"><div><svg aria-hidden="true"><use href="#c-concerts"/></svg>Concerts</div>
+<div><svg aria-hidden="true"><use href="#c-crianca"/></svg>Criança</div>
+<div><svg aria-hidden="true"><use href="#c-mercat"/></svg>Mercat</div>
+<div><svg aria-hidden="true"><use href="#c-teatre"/></svg>Teatre</div>
+<div><svg aria-hidden="true"><use href="#c-xerrades"/></svg>Xerrades</div>
+<div><svg aria-hidden="true"><use href="#c-exposicions"/></svg>Exposicions</div>
+<div><svg aria-hidden="true"><use href="#c-patrimoni"/></svg>Patrimoni</div>
+<div><svg aria-hidden="true"><use href="#c-solidaritat"/></svg>Solidaritat</div>
+<div><svg aria-hidden="true"><use href="#c-jocs"/></svg>Jocs</div>
+<div><svg aria-hidden="true"><use href="#c-tradicions"/></svg>Tradicions</div>
+<div><svg aria-hidden="true"><use href="#c-infantil"/></svg>Infantil</div>
+<div><svg aria-hidden="true"><use href="#c-salut"/></svg>Salut</div>
+<div><svg aria-hidden="true"><use href="#c-acte"/></svg>Altres</div></div>
+  <div class="capcal-seccio" style="margin-top:2rem"><h2 class="titol-seccio">Icones d'interfície</h2></div>
+  <div class="icones-guia"><div><svg aria-hidden="true"><use href="#i-insta"/></svg>i-insta</div>
+<div><svg aria-hidden="true"><use href="#i-fb"/></svg>i-fb</div>
+<div><svg aria-hidden="true"><use href="#i-x"/></svg>i-x</div>
+<div><svg aria-hidden="true"><use href="#i-wa"/></svg>i-wa</div>
+<div><svg aria-hidden="true"><use href="#i-tg"/></svg>i-tg</div>
+<div><svg aria-hidden="true"><use href="#i-enllac"/></svg>i-enllac</div>
+<div><svg aria-hidden="true"><use href="#i-cerca"/></svg>i-cerca</div>
+<div><svg aria-hidden="true"><use href="#i-lluna"/></svg>i-lluna</div>
+<div><svg aria-hidden="true"><use href="#i-sol"/></svg>i-sol</div>
+<div><svg aria-hidden="true"><use href="#i-cal"/></svg>i-cal</div>
+<div><svg aria-hidden="true"><use href="#i-lloc"/></svg>i-lloc</div>
+<div><svg aria-hidden="true"><use href="#i-pdf"/></svg>i-pdf</div>
+<div><svg aria-hidden="true"><use href="#i-fletxa"/></svg>i-fletxa</div>
+<div><svg aria-hidden="true"><use href="#i-cor"/></svg>i-cor</div>
+<div><svg aria-hidden="true"><use href="#i-imprimir"/></svg>i-imprimir</div></div>
+  <p class="petit" style="margin-top:.8rem">Línia de 1,8 px, acabaments arrodonits, caixa de 24 × 24.</p>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Il·lustracions del barri</h2></div>
+  <div class="illus-guia">
+    <div><svg aria-hidden="true"><use href="#torre-linia"/></svg>Torre de la Sagrera</div>
+    <div><svg aria-hidden="true"><use href="#pont"/></svg>Pont de Bac de Roda</div>
+    <div><svg aria-hidden="true"><use href="#mercat"/></svg>Mercat de Felip II</div>
+    <div><svg aria-hidden="true"><use href="#pegaso"/></svg>Camió Pegaso</div>
+    <div><svg aria-hidden="true"><use href="#lupa-barri"/></svg>Cerca</div>
+  </div>
+  <div class="sep-panot" style="margin-block:1.5rem 0"></div>
+  <p class="petit">Panot de flor: separadors, cantonades, buits de càrrega i fons del bloc de suport.</p>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Components</h2></div>
+  <div class="components-guia">
+    <a class="boto" href="#">Botó principal</a><a class="boto boto-contorn" href="#">Botó contorn</a><a class="boto boto-suport" href="#">Dona suport</a>
+    <span class="etiqueta">Actualitat</span><span class="etiqueta sec-comerc">Comerç</span><span class="etiqueta sec-historia">Història</span><span class="etiqueta groga">Resum setmanal</span>
+    <span class="segell sec-opinio">La Trabucada</span><span class="nou">Nou</span><span class="ara">Ara mateix</span>
+    <span class="firma"><span class="avatar sec-opinio">LT</span><span><b>La Trabucada</b><span>Columna</span></span></span>
+  </div>
+</section>
+
+<section>
+  <div class="capcal-seccio"><h2 class="titol-seccio">Temporades</h2></div>
+  <p style="color:var(--text-2);margin-bottom:1rem">La capçalera canvia sola segons la data. Es pot provar aquí:</p>
+  <div class="temporades-guia">
+    <a class="boto boto-contorn" href="index.html?temporada=cap&amp;sense-carrega">Normal</a>
+    <a class="boto boto-contorn" href="index.html?temporada=nadal&amp;sense-carrega">Nadal</a>
+    <a class="boto boto-contorn" href="index.html?temporada=santjordi&amp;sense-carrega">Sant Jordi</a>
+    <a class="boto boto-contorn" href="index.html?temporada=festamajor&amp;sense-carrega">Festa Major</a>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
