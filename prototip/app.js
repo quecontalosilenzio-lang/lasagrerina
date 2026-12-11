@@ -83,7 +83,7 @@ imports.forEach(b => b.addEventListener('click', () => {
 document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click', async () => {
   const font = b.dataset.copia === 'url' ? location.href : document.getElementById(b.dataset.copia).textContent.replace(/\s/g, '');
   const original = b.innerHTML;
-  try { await navigator.clipboard.writeText(font); b.textContent = 'Copiat!'; }
+  try { await navigator.clipboard.writeText(font); b.textContent = 'Copiat!'; window.avisa && window.avisa(b.dataset.copia === 'url' ? 'Enllaç copiat' : 'IBAN copiat. Gràcies per fer-nos costat!'); }
   catch { b.textContent = 'No s\'ha pogut copiar'; }
   setTimeout(() => (b.innerHTML = original), 1800);
 }));
@@ -196,7 +196,7 @@ if (info) {
   DADES.forEach(([nom, a, b], i) => {
     const y = top + i * fila + fila / 2;
     const dif = (b - a).toFixed(1).replace('.', ',');
-    svg += `<g class="fila-dada" tabindex="0" data-tip="<b>${nom}</b><br>2023: ${String(a).replace('.', ',')}% · 2026: ${String(b).replace('.', ',')}%<br>${b > a ? '+' : ''}${dif} punts">
+    svg += `<g class="fila-dada" style="--i:${i}" tabindex="0" data-tip="<b>${nom}</b><br>2023: ${String(a).replace('.', ',')}% · 2026: ${String(b).replace('.', ',')}%<br>${b > a ? '+' : ''}${dif} punts">
       <rect class="fons-fila" x="0" y="${y - fila / 2}" width="${W}" height="${fila}" rx="6" fill="transparent"/>
       <text class="nom-partit" x="0" y="${y + 4.5}">${nom}</text>
       <line class="tram" x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}"/>

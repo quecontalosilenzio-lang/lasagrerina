@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/icona-180.png">
 <link rel="stylesheet" href="estil.css">
 </head>
 <body data-pagina="inici">
@@ -113,12 +116,45 @@
     <h2 class="titol-seccio" id="t-tauler">El tauler del barri</h2>
     <a class="enllac-fletxa" href="mailto:lasagrerina@gmail.com?subject=Per%20al%20tauler%20del%20barri">Penja-hi el teu avís</a>
   </div>
-  <div class="tauler">
-    <a class="nota nota-groga" href="agenda.html"><span class="xinxeta"></span><b>Porta joguines!</b><p>Circuit de les Joguines: intercanviem, reparem i donem una nova vida a les joguines.</p><small>Ds 19 · 10–13 h · Jardins d'Elx</small><em>Menjador Ca la Rosa</em></a>
-    <a class="nota nota-blanca" href="agenda.html"><span class="cinta-adhesiva"></span><b>Bingo i karaoke per La Marató</b><p>Una tarda per cantar, jugar i col·laborar. Entrada: 10 €.</p><small>Dg 13 · 17 h · Espai 30</small><em>Entitats de la Sagrera per La Marató</em></a>
-    <div class="nota nota-rosa"><span class="xinxeta"></span><b>Gràcies, Sagrera!</b><p>Aquest novembre hem recollit prop de 1.800 quilos de productes i 90 paquets de bolquers per a DISA i La Sagrera Es Mou pels Infants.</p><em>La Sagrera Es Mou</em></div>
-    <a class="nota nota-blava" href="agenda.html"><span class="cinta-adhesiva"></span><b>Aprèn a salvar una vida</b><p>Sessió pràctica de reanimació i ennuegaments. Cal inscripció.</p><small>Dj 17 · 19 h · Torre de la Sagrera</small><em>CAP de la Sagrera</em></a>
-    <a class="nota nota-blanca nota-crida" href="mailto:lasagrerina@gmail.com?subject=Vull%20col%C2%B7laborar"><span class="xinxeta"></span><b>Busquem mans!</b><p>Vols escriure, fer fotos o explicar què passa al teu carrer? La Sagrerina la fem entre tots.</p><em>La redacció</em></a>
+  <div class="tauler-marc">
+    <p class="tauler-placa">Tauler del barri <span>· s'actualitza cada setmana</span></p>
+    <div class="tauler">
+      <a class="nota nota-groga" href="agenda.html">
+        <span class="xinxeta" aria-hidden="true"></span>
+        <span class="nota-cap"><span class="nota-tipus"><svg aria-hidden="true"><use href="#c-crianca"/></svg>Activitat</span><span class="nota-data">Ds 19 des</span></span>
+        <b class="nota-titol">Porta joguines!</b>
+        <p>Circuit de les Joguines: intercanviem, reparem i donem una nova vida a les joguines. De 10 a 13 h als Jardins d'Elx.</p>
+        <span class="nota-peu"><em>Menjador Ca la Rosa</em><span class="nota-mes" aria-hidden="true">→</span></span>
+      </a>
+      <a class="nota nota-blanca" href="agenda.html">
+        <span class="cinta-adhesiva" aria-hidden="true"></span>
+        <span class="nota-cap"><span class="nota-tipus"><svg aria-hidden="true"><use href="#c-solidaritat"/></svg>Solidari</span><span class="nota-data">Dg 13 des</span></span>
+        <b class="nota-titol">Bingo i karaoke per La Marató</b>
+        <p>Una tarda per cantar, jugar i col·laborar. A les 17 h a l'Espai 30. Entrada: 10 €.</p>
+        <span class="nota-peu"><em>Entitats per La Marató</em><span class="nota-mes" aria-hidden="true">→</span></span>
+      </a>
+      <div class="nota nota-rosa">
+        <span class="xinxeta xinxeta-blava" aria-hidden="true"></span>
+        <span class="nota-cap"><span class="nota-tipus"><svg aria-hidden="true"><use href="#i-cor"/></svg>Gràcies</span><span class="nota-data">Novembre</span></span>
+        <b class="nota-titol">Gràcies, Sagrera!</b>
+        <p>Hem recollit prop de 1.800 quilos de productes i 90 paquets de bolquers per a DISA i La Sagrera Es Mou pels Infants.</p>
+        <span class="nota-peu"><em>La Sagrera Es Mou</em></span>
+      </div>
+      <a class="nota nota-blava" href="agenda.html">
+        <span class="cinta-adhesiva cinta-groga" aria-hidden="true"></span>
+        <span class="nota-cap"><span class="nota-tipus"><svg aria-hidden="true"><use href="#c-salut"/></svg>Salut</span><span class="nota-data">Dj 17 des</span></span>
+        <b class="nota-titol">Aprèn a salvar una vida</b>
+        <p>Sessió pràctica de reanimació i ennuegaments a la Torre de la Sagrera, a les 19 h. Cal inscripció.</p>
+        <span class="nota-peu"><em>CAP de la Sagrera</em><span class="nota-mes" aria-hidden="true">→</span></span>
+      </a>
+      <a class="nota nota-crida" href="mailto:lasagrerina@gmail.com?subject=Vull%20col%C2%B7laborar">
+        <span class="xinxeta xinxeta-verda" aria-hidden="true"></span>
+        <span class="nota-cap"><span class="nota-tipus"><svg aria-hidden="true"><use href="#i-enllac"/></svg>Crida</span></span>
+        <b class="nota-titol">Busquem mans!</b>
+        <p>Vols escriure, fer fotos o explicar què passa al teu carrer? La Sagrerina la fem entre tots.</p>
+        <span class="nota-peu"><em>La redacció</em><span class="nota-mes" aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </div>
 
   <div class="entitats-mur">

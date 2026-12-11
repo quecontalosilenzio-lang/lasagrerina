@@ -9,10 +9,7 @@
 
   // ---------- Favicons i manifest (a producció aniran al <head> de la plantilla) ----------
   document.head.insertAdjacentHTML('beforeend', `
-    <link rel="icon" href="img/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="img/icona-32.png">
-    <link rel="apple-touch-icon" href="img/icona-180.png">
-    <link rel="manifest" href="manifest.webmanifest">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -261,6 +258,7 @@
     </a>
     <nav class="menu" id="menu" aria-label="Seccions">
       <ul>${menu}</ul>
+      <button type="button" class="menu-instal" data-instal><img src="img/icona-180.png" alt="" width="28" height="28"> Instal·la l'app al mòbil</button>
       <form class="cerca" role="search" action="cerca.html">
         <label for="q" class="visualment-amagat">Cerca</label>
         <input id="q" name="q" type="search" placeholder="Cerca al diari…">
@@ -282,7 +280,7 @@
 <footer class="peu">
   <div class="peu-panot" aria-hidden="true"></div>
   <p class="peu-salutacio caixa">Fet per veïns i veïnes de la Sagrera, per al barri. <span>Gràcies per llegir-nos!</span></p>
-  <div class="caixa instal-peu" hidden>
+  <div class="caixa instal-peu">
     <img src="img/icona-180.png" alt="" width="48" height="48">
     <p><b>Porta't La Sagrerina al mòbil</b><span>Com una app: a la pantalla d'inici, més ràpida i també sense connexió.</span></p>
     <button type="button" class="boto" data-instal>Instal·la-la</button>
@@ -333,6 +331,49 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.body.insertAdjacentHTML('beforeend', peu + barraInferior);
 
+    // ================= MICROINTERACCIONS =================
+    const poc = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Avís breu (toast) per confirmar accions: window.avisa('Copiat!')
+    document.body.insertAdjacentHTML('beforeend', '<div class="avis" role="status" aria-live="polite"></div>');
+    const avis = document.querySelector('.avis'); let tAvis;
+    window.avisa = (txt) => { avis.innerHTML = `<span class="avis-ok" aria-hidden="true">✓</span>${txt}`; avis.classList.add('mostra'); clearTimeout(tAvis); tAvis = setTimeout(() => avis.classList.remove('mostra'), 2200); };
+
+    // Botó per tornar a dalt, amb la Sagrerina
+    document.body.insertAdjacentHTML('beforeend', '<button type="button" class="amunt" aria-label="Torna a dalt"><span class="logo-isotip" aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+    const amunt = document.querySelector('.amunt');
+    addEventListener('scroll', () => amunt.classList.toggle('visible', scrollY > innerHeight * 1.2), { passive: true });
+    amunt.addEventListener('click', () => scrollTo({ top: 0, behavior: poc ? 'auto' : 'smooth' }));
+
+    // Fotos: apareixen suaument quan acaben de carregar
+    document.querySelectorAll('main img').forEach(img => {
+      if (img.complete && img.naturalWidth) return;
+      img.classList.add('carrega');
+      const fet = () => img.classList.add('carregada');
+      img.addEventListener('load', fet, { once: true }); img.addEventListener('error', fet, { once: true });
+    });
+
+    // Xifres que compten fins al seu valor quan es veuen
+    const compta = el => {
+      const txt = el.textContent.trim(), n = parseFloat(txt.replace(/\./g, '').replace(',', '.'));
+      if (!isFinite(n) || poc) return;
+      const t0 = performance.now(), dur = 1100, fmt = v => Math.round(v).toLocaleString('ca-ES');
+      const pas = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(n * e); if (k < 1) requestAnimationFrame(pas); else el.textContent = txt; };
+      requestAnimationFrame(pas);
+    };
+
+    // Elements que s'animen en entrar a la pantalla
+    const obsViu = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; el.classList.add('dibuixat');
+      if (el.matches('.xifra b, [data-compta]')) compta(el);
+      obsViu.unobserve(el);
+    }), { threshold: .35 });
+    document.querySelectorAll('.capcal-seccio, .xifra b, [data-compta], .infografia, .tauler, .escriuen-llista').forEach(el => obsViu.observe(el));
+
+    // Toc a la barra inferior: petit rebot
+    document.querySelectorAll('.barra-inferior a').forEach(a => a.addEventListener('pointerdown', () => { a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); }));
+
     // Aparicions suaus en fer scroll
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const obs = new IntersectionObserver(es => es.forEach(e => {
@@ -346,27 +387,55 @@
 
     // ---------- PWA: instal·lar ----------
     let peticio = null;
-    const iOS = (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !esApp;
-    const mostraInstal = () => {
-      document.querySelectorAll('.instal-peu').forEach(el => (el.hidden = false));
-      if (!localStorage.getItem('sagrerina-instal-tancat') && innerWidth < 900 && !document.querySelector('.instal-targeta')) {
-        document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" role="dialog" aria-label="Instal·la l'app">
-          <img src="img/icona-180.png" alt="" width="44" height="44">
-          <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Toca <b>Compartir</b> i després <b>Afegeix a la pantalla d\'inici</b>.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
-          ${iOS ? '' : '<button type="button" class="boto" data-instal>Instal·la</button>'}
-          <button type="button" class="instal-tanca" aria-label="Tanca">×</button></aside>`);
-      }
+    const ua = navigator.userAgent;
+    const iOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /android/i.test(ua), samsung = /SamsungBrowser/i.test(ua), firefox = /firefox|fxios/i.test(ua);
+    if (esApp) document.querySelectorAll('.instal-peu, .menu-instal').forEach(el => el.remove());
+
+    const passos = () => iOS ? ['Toca el botó <b>Compartir</b> <span class="ico-txt">⎋</span> a la barra del navegador.', 'Baixa i tria <b>Afegeix a la pantalla d\'inici</b>.', 'Toca <b>Afegeix</b>. Ja la tens!']
+      : samsung ? ['Toca el menú <b>☰</b> a baix a la dreta.', 'Tria <b>Afegeix pàgina a</b> → <b>Pantalla d\'inici</b>.', 'Confirma amb <b>Afegeix</b>.']
+      : firefox ? ['Toca el menú <b>⋮</b>.', 'Tria <b>Instal·la</b> (o <b>Afegeix a la pantalla d\'inici</b>).', 'Confirma-ho.']
+      : android ? ['Toca el menú <b>⋮</b> a dalt a la dreta.', 'Tria <b>Instal·la l\'aplicació</b> (o <b>Afegeix a la pantalla d\'inici</b>).', 'Toca <b>Instal·la</b>. Ja la tens!']
+      : ['A la barra d\'adreces, toca la icona <b>Instal·la</b> <span class="ico-txt">⊕</span> (Chrome o Edge).', 'O obre el menú <b>⋮</b> → <b>Instal·la LaSagrerina.com</b>.', 'Ja la tindràs com una app a l\'ordinador.'];
+
+    const obreInstruccions = () => {
+      document.querySelector('.instal-dialeg')?.remove();
+      document.body.insertAdjacentHTML('beforeend', `<dialog class="instal-dialeg" aria-labelledby="instal-t">
+        <button type="button" class="instal-tanca" aria-label="Tanca">×</button>
+        <img src="img/icona-180.png" alt="" width="64" height="64">
+        <h2 id="instal-t">Porta't La Sagrerina al mòbil</h2>
+        <p>Tindràs el diari del barri a la pantalla d'inici, com una app: s'obre més ràpid i el pots llegir sense connexió.</p>
+        <ol>${passos().map(p => `<li><span>${p}</span></li>`).join('')}</ol>
+        <button type="button" class="boto" data-tanca-dialeg>Entesos</button></dialog>`);
+      const d = document.querySelector('.instal-dialeg'); d.showModal();
+      d.addEventListener('click', e => { if (e.target === d || e.target.closest('.instal-tanca, [data-tanca-dialeg]')) d.close(); });
+      d.addEventListener('close', () => d.remove());
     };
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraInstal(); });
-    if (iOS && sessionStorage.getItem('sagrerina-vist')) setTimeout(mostraInstal, 4000);
+
+    const mostraTargeta = () => {
+      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || innerWidth >= 900 || document.querySelector('.instal-targeta')) return;
+      document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" aria-label="Instal·la l'app">
+        <img src="img/icona-180.png" alt="" width="44" height="44">
+        <p><b>La Sagrerina, a la teva pantalla</b><span>Instal·la-la com una app. Ocupa molt poc.</span></p>
+        <button type="button" class="boto" data-instal>Instal·la</button>
+        <button type="button" class="instal-tanca" aria-label="Tanca">×</button></aside>`);
+    };
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraTargeta(); });
+    // Si el navegador no avisa (iOS, Samsung, Firefox o Chrome que encara no ho ha decidit), la targeta surt igualment a la segona pàgina
+    if (!esApp && sessionStorage.getItem('sagrerina-pagines') >= 1) setTimeout(mostraTargeta, 2500);
+    sessionStorage.setItem('sagrerina-pagines', (+sessionStorage.getItem('sagrerina-pagines') || 0) + 1);
+
     document.addEventListener('click', async e => {
-      if (e.target.closest('[data-instal]') && peticio) {
-        peticio.prompt(); await peticio.userChoice; peticio = null;
-        document.querySelectorAll('.instal-peu, .instal-targeta').forEach(el => el.remove());
+      if (e.target.closest('[data-instal]')) {
+        if (peticio) {
+          peticio.prompt(); const r = await peticio.userChoice; peticio = null;
+          if (r.outcome === 'accepted') document.querySelectorAll('.instal-peu, .instal-targeta, .menu-instal').forEach(el => el.remove());
+        } else obreInstruccions();
       }
-      if (e.target.closest('.instal-tanca')) { localStorage.setItem('sagrerina-instal-tancat', '1'); e.target.closest('.instal-targeta').remove(); }
+      const t = e.target.closest('.instal-targeta .instal-tanca');
+      if (t) { localStorage.setItem('sagrerina-instal-tancat', '1'); t.closest('.instal-targeta').remove(); }
     });
-    addEventListener('appinstalled', () => document.querySelectorAll('.instal-peu, .instal-targeta').forEach(el => el.remove()));
+    addEventListener('appinstalled', () => { document.querySelectorAll('.instal-peu, .instal-targeta, .menu-instal').forEach(el => el.remove()); window.avisa && window.avisa('Instal·lada! La trobaràs a la pantalla d\'inici'); });
 
     // Festa Major: la cinta groga es converteix en programa de festes
     if (root.dataset.temporada === 'festamajor') {

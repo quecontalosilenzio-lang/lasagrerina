@@ -1467,21 +1467,67 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .riu-firma::before { content: "per "; }
 .riu-llista a:hover b { color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Tauler del barri: notes de paper clavades */
-.tauler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; padding: 2rem 1.6rem 2.2rem; border-radius: 14px;
-  background: #d8bf94 radial-gradient(rgba(90,60,20,.18) 1px, transparent 1.4px) 0 0 / 9px 9px; box-shadow: inset 0 0 0 8px #b8935c, inset 0 0 30px rgba(60,40,10,.25); }
-:root[data-tema="fosc"] .tauler { background-color: #4a3b26; box-shadow: inset 0 0 0 8px #3a2d1b; }
-.nota { position: relative; display: flex; flex-direction: column; gap: .45rem; padding: 1.3rem 1rem 1rem; color: #2b2518; background: #fffdf6; box-shadow: 0 8px 14px -8px rgba(40,25,5,.45); transition: transform .2s, rotate .2s; }
-.nota:nth-child(1) { rotate: -2deg; } .nota:nth-child(2) { rotate: 1.5deg; margin-top: .8rem; } .nota:nth-child(3) { rotate: -1deg; } .nota:nth-child(4) { rotate: 2deg; margin-top: .5rem; } .nota:nth-child(5) { rotate: -1.5deg; }
-a.nota:hover { rotate: 0deg; transform: translateY(-4px) scale(1.02); z-index: 2; }
-.nota-groga { background: #fff3a6; } .nota-rosa { background: #ffd9cf; } .nota-blava { background: #dbe8f7; }
-.nota b { font: 700 1.55rem/1.05 "Caveat", cursive; color: #2b2518; }
-.nota p { font: 400 .9rem/1.4 var(--serif); }
-.nota small { font: 700 .74rem var(--sans); color: #6b5a3a; }
-.nota em { margin-top: auto; font: italic 500 .78rem var(--sans); color: #6b5a3a; }
-.xinxeta { position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a6a, var(--teula) 60%, #7a2508); box-shadow: 0 3px 4px rgba(0,0,0,.35); }
-.cinta-adhesiva { position: absolute; top: -10px; left: 50%; translate: -50% 0; rotate: -4deg; width: 70px; height: 20px; background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-.nota-crida { outline: 2px dashed var(--teula); outline-offset: -8px; }
+/* Tauler del barri (v2): marc de fusta, suro amb textura i notes de paper */
+.tauler-marc { position: relative; padding: 14px; border-radius: 18px;
+  background: linear-gradient(135deg, #a8783f 0%, #8c5e2c 40%, #9d6c36 60%, #7d5226 100%);
+  box-shadow: inset 0 1px 0 rgba(255,235,200,.45), inset 0 -2px 0 rgba(0,0,0,.25), 0 18px 34px -18px rgba(60,35,5,.55), 0 2px 4px rgba(60,35,5,.2); }
+.tauler-placa { position: absolute; top: -13px; left: 50%; translate: -50% 0; z-index: 3; margin: 0; padding: .32rem 1.1rem; border-radius: 4px; white-space: nowrap;
+  font: 700 .72rem var(--sans); text-transform: uppercase; letter-spacing: .14em; color: #4a3410;
+  background: linear-gradient(180deg, #f3dc9a, #d4b05e 55%, #c49a42); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 6px -2px rgba(0,0,0,.4); }
+.tauler-placa span { font-weight: 500; letter-spacing: .06em; text-transform: none; opacity: .75; }
+.tauler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem 1.4rem; align-items: stretch; padding: 2.4rem 1.6rem 2rem; border-radius: 8px;
+  background-color: #c99f66;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 20%, rgba(255,230,180,.35), transparent 60%);
+  box-shadow: inset 0 3px 10px rgba(50,28,5,.45), inset 0 0 0 1px rgba(60,35,5,.35); }
+:root[data-tema="fosc"] .tauler { background-color: #7a5c34; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .tauler { background-color: #7a5c34; } }
+
+.nota { --rot: 0deg; position: relative; display: flex; flex-direction: column; gap: .55rem; min-height: 100%; padding: 1.5rem 1.1rem 1rem; color: #2b2518;
+  background: #fffdf7 linear-gradient(175deg, rgba(255,255,255,.7), rgba(0,0,0,0) 30%, rgba(0,0,0,.035));
+  border-radius: 2px 2px 3px 14px / 2px 2px 3px 4px; rotate: var(--rot);
+  box-shadow: 0 1px 1px rgba(40,25,5,.15), 0 2px 3px rgba(40,25,5,.08), 0 14px 22px -14px rgba(40,25,5,.6), 6px 10px 14px -10px rgba(40,25,5,.45);
+  transition: rotate .35s cubic-bezier(.3,1.4,.5,1), transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s; }
+/* (sense pseudo-element de cantonada: l'ombra va per fora amb box-shadow) */
+.nota:nth-child(1) { --rot: -1.6deg; } .nota:nth-child(2) { --rot: 1.2deg; } .nota:nth-child(3) { --rot: -.8deg; } .nota:nth-child(4) { --rot: 1.5deg; } .nota:nth-child(5) { --rot: -1.1deg; }
+.nota-groga { background-color: #fff2a8; } .nota-rosa { background-color: #ffdcd2; } .nota-blava { background-color: #dde9f6; } .nota-blanca { background-color: #fffdf7; }
+.nota-crida { background-color: #fffdf7; background-image: repeating-linear-gradient(0deg, transparent 0 25px, rgba(31,78,140,.12) 25px 26px); }
+.nota-crida::before { content: ""; position: absolute; top: 0; bottom: 0; left: 18px; width: 1.5px; background: rgba(196,83,47,.35); }
+a.nota:hover, a.nota:focus-visible { --rot: 0deg; transform: translateY(-6px) scale(1.025); z-index: 2; box-shadow: 0 2px 2px rgba(40,25,5,.12), 0 26px 34px -18px rgba(40,25,5,.65); }
+a.nota:hover .xinxeta { animation: xinxeta-balla .5s ease; }
+@keyframes xinxeta-balla { 30% { rotate: -14deg; } 60% { rotate: 8deg; } }
+
+.nota-cap { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-bottom: .55rem; border-bottom: 1px dashed rgba(60,40,10,.25); }
+.nota-tipus { display: inline-flex; align-items: center; gap: .35rem; font: 800 .64rem var(--sans); text-transform: uppercase; letter-spacing: .12em; color: #7a5a24; }
+.nota-tipus svg { width: 15px; height: 15px; }
+.nota-data { font: 700 .7rem var(--sans); color: #2b2518; background: rgba(255,255,255,.65); border: 1px solid rgba(60,40,10,.2); border-radius: 999px; padding: .12rem .5rem; white-space: nowrap; }
+.nota-titol { font: 700 1.7rem/1 "Caveat", cursive; color: #22303f; letter-spacing: -.005em; }
+.nota p { margin: 0; font: 400 .88rem/1.45 var(--serif); color: #3b3324; }
+.nota-peu { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .5rem; }
+.nota-peu em { font: italic 600 .74rem var(--sans); color: #7a6745; }
+.nota-mes { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2b2518; color: #fff8e6; font-size: .8rem; transition: transform .25s, background .2s; }
+a.nota:hover .nota-mes { transform: translateX(3px); background: var(--teula); }
+
+/* Subjeccions: xinxeta amb brillantor i ombra, i cinta adhesiva amb estampat */
+.xinxeta { position: absolute; top: -9px; left: 50%; translate: -50% 0; width: 20px; height: 20px; border-radius: 50%; z-index: 2; transform-origin: 50% 100%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 8%, #ff9478 16%, #c4532f 52%, #7a2508 100%);
+  box-shadow: 3px 5px 5px -1px rgba(30,15,0,.45), inset -1px -2px 2px rgba(0,0,0,.25); }
+.xinxeta::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 6px; translate: -50% -2px; background: linear-gradient(#9aa0a6, #5f6368); border-radius: 0 0 1px 1px; z-index: -1; }
+.xinxeta-blava { background: radial-gradient(circle at 34% 30%, #fff 0 8%, #8fb4e8 16%, #1f4e8c 55%, #0e2a52 100%); }
+.xinxeta-verda { background: radial-gradient(circle at 34% 30%, #fff 0 8%, #8fd1ac 16%, #2f6b4f 55%, #143524 100%); }
+.cinta-adhesiva { position: absolute; top: -12px; left: 50%; translate: -50% 0; rotate: -3deg; width: 84px; height: 24px; z-index: 2; opacity: .88;
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.75) 0 6px, rgba(196,83,47,.35) 6px 9px);
+  clip-path: polygon(3% 0, 97% 0, 100% 20%, 96% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 4% 20%, 0 0);
+  box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.cinta-groga { background: repeating-linear-gradient(-45deg, rgba(255,247,200,.85) 0 6px, rgba(245,196,0,.45) 6px 9px); rotate: 4deg; }
+
+@media (max-width: 1080px) { .tauler { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .tauler-marc { padding: 10px; }
+  .tauler { grid-template-columns: 1fr 1fr; padding: 2rem .9rem 1.2rem; gap: 1.3rem .9rem; }
+  .nota-titol { font-size: 1.45rem; }
+}
+@media (max-width: 440px) { .tauler { grid-template-columns: 1fr; } .nota:nth-child(n) { --rot: 0deg; } }
 
 /* Mur d'entitats */
 .entitats-mur { margin-top: 2.2rem; }
@@ -1527,16 +1573,13 @@ a.nota:hover { rotate: 0deg; transform: translateY(-4px) scale(1.02); z-index: 2
 .suport + .peu, main:has(> .suport:last-child) + .peu { border-top: 0; }
 
 @media (max-width: 1080px) {
-  .tauler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .riu-llista { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .tauler { grid-template-columns: 1fr 1fr; padding: 1.4rem 1rem; gap: 1rem; }
-  .nota:nth-child(n) { margin-top: 0; }
   .riu-llista { grid-template-columns: 1fr; }
   .escriuen-llista { gap: 1rem; }
   .escriuen-llista li, .escriuen-llista a { width: 92px; font-size: .82rem; }
 }
-@media (max-width: 420px) { .tauler { grid-template-columns: 1fr; } }
 
 /* ---------- PWA ---------- */
 .instal-peu { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--superficie); border: 1px dashed var(--linia); }
@@ -1553,3 +1596,111 @@ a.nota:hover { rotate: 0deg; transform: translateY(-4px) scale(1.02); z-index: 2
 .sense-connexio .ma { display: block; margin: 1rem auto 0; text-align: center; font-size: 1.6rem; }
 .desades { list-style: none; padding: 0; margin: 1.4rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .desades a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--superficie); font-weight: 600; }
+
+/* =========================================================
+   MICROINTERACCIONS
+   ========================================================= */
+/* Botons: resposta al clic */
+.boto, .xips button, .vistes button, .nav-periode button, .copia, .fletxa-c, .boto-tema, .boto-menu, .imports button { transition: transform .15s ease, background .15s, color .15s, border-color .15s, box-shadow .15s; }
+.boto:active, .xips button:active, .vistes button:active, .nav-periode button:active, .copia:active, .fletxa-c:active, .boto-tema:active, .imports button:active { transform: scale(.95); }
+.xips button[aria-pressed="true"], .xips button[aria-selected="true"], .imports button[aria-checked="true"] { animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 50% { transform: scale(1.08); } }
+
+/* Logo: la Sagrerina saluda */
+.logo:hover .logo-isotip, .barra-marca:hover .logo-isotip { animation: saluda .7s ease; transform-origin: 50% 85%; }
+@keyframes saluda { 25% { rotate: -7deg; } 55% { rotate: 5deg; } 80% { rotate: -2deg; } }
+
+/* Cor que batega */
+.boto-suport:hover, .bi-suport:hover .bi-icona svg, .bi-suport[aria-current] .bi-icona svg { animation: batega 1s ease-in-out infinite; }
+@keyframes batega { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } 45% { transform: scale(1.06); } }
+
+/* Targetes que s'aixequen */
+.targeta a, .columna a, .fila2, .encurs, .destacat, .mini-actes a, .fita a, .resultat { transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s; }
+.targeta a:hover img, .destacat:hover .destacat-img { box-shadow: 0 16px 28px -18px rgba(40,25,5,.6); }
+.targeta a:hover, .columna a:hover { transform: translateY(-3px); }
+.targeta img { transition: transform .5s ease, box-shadow .25s; }
+.targeta a:hover img { transform: scale(1.015); }
+.avatar { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.firma:hover .avatar, .escriuen-llista li:hover .avatar, .escriuen-llista a:hover .avatar { transform: translateY(-3px) rotate(-6deg); }
+
+/* Fotos: fos suau en carregar */
+img.carrega { opacity: 0; transition: opacity .6s ease; }
+img.carrega.carregada { opacity: 1; }
+
+/* Les línies dels títols de secció es dibuixen */
+.capcal-seccio { position: relative; border-top-color: transparent !important; }
+.capcal-seccio::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--sec); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.6,0,.2,1); }
+.capcal-seccio.dibuixat::before { transform: scaleX(1); }
+.agenda .capcal-seccio::before { background: var(--groc); }
+
+/* Infografia: els punts entren un a un */
+.infografia .fila-dada { opacity: 0; transform: translateX(-10px); transition: opacity .5s ease, transform .5s ease; }
+.infografia.dibuixat .fila-dada { opacity: 1; transform: none; }
+.infografia.dibuixat .fila-dada:nth-child(n) { transition-delay: calc(var(--i, 0) * 90ms); }
+.infografia .tram { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1s ease .3s; }
+.infografia.dibuixat .tram { stroke-dashoffset: 0; }
+
+/* Tauler: les notes cauen al seu lloc */
+.tauler .nota { opacity: 0; transform: translateY(-14px) rotate(4deg); }
+.tauler.dibuixat .nota { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.3,1.5,.5,1), rotate .35s, box-shadow .35s; }
+.tauler.dibuixat .nota:nth-child(2) { transition-delay: .08s; } .tauler.dibuixat .nota:nth-child(3) { transition-delay: .16s; }
+.tauler.dibuixat .nota:nth-child(4) { transition-delay: .24s; } .tauler.dibuixat .nota:nth-child(5) { transition-delay: .32s; }
+.tauler.dibuixat a.nota:hover { transition-delay: 0s; transform: translateY(-6px) scale(1.025); }
+
+/* Col·laboradors: entren saltant */
+.escriuen-llista li { opacity: 0; transform: translateY(12px) scale(.9); transition: opacity .45s ease, transform .5s cubic-bezier(.3,1.5,.5,1); }
+.escriuen-llista.dibuixat li { opacity: 1; transform: none; }
+.escriuen-llista.dibuixat li:nth-child(2) { transition-delay: .05s; } .escriuen-llista.dibuixat li:nth-child(3) { transition-delay: .1s; } .escriuen-llista.dibuixat li:nth-child(4) { transition-delay: .15s; }
+.escriuen-llista.dibuixat li:nth-child(5) { transition-delay: .2s; } .escriuen-llista.dibuixat li:nth-child(6) { transition-delay: .25s; } .escriuen-llista.dibuixat li:nth-child(7) { transition-delay: .3s; }
+.escriuen-llista.dibuixat li:nth-child(8) { transition-delay: .35s; } .escriuen-llista.dibuixat li:nth-child(9) { transition-delay: .4s; }
+
+/* Avís (toast) */
+.avis { position: fixed; left: 50%; bottom: calc(1.4rem + env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: center; gap: .6rem; padding: .75rem 1.1rem; border-radius: 999px; background: var(--negre); color: #f7f2e8; font-weight: 600; font-size: .92rem; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5); translate: -50% 140%; opacity: 0; transition: translate .4s cubic-bezier(.3,1.4,.5,1), opacity .3s; pointer-events: none; }
+.avis.mostra { translate: -50% 0; opacity: 1; }
+.avis-ok { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c-comerc); color: #fff; font-size: .8rem; }
+@media (max-width: 900px) { .avis { bottom: calc(78px + env(safe-area-inset-bottom)); } }
+
+/* Torna a dalt */
+.amunt { position: fixed; right: 1.2rem; bottom: 1.4rem; z-index: 50; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--linia); background: var(--superficie); color: var(--tinta); box-shadow: 0 12px 24px -14px rgba(0,0,0,.45); opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity .3s, translate .35s cubic-bezier(.3,1.4,.5,1), background .2s; }
+.amunt.visible { opacity: 1; translate: 0 0; pointer-events: auto; }
+.amunt .logo-isotip { width: 30px; grid-area: 1 / 1; transition: opacity .2s, transform .3s; }
+.amunt svg { width: 22px; height: 22px; grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .3s; }
+.amunt:hover { background: var(--groc); border-color: var(--groc); color: var(--negre); }
+.amunt:hover .logo-isotip { opacity: 0; transform: translateY(-8px); }
+.amunt:hover svg { opacity: 1; transform: none; }
+@media (max-width: 900px) { .amunt { bottom: calc(82px + env(safe-area-inset-bottom)); right: .8rem; width: 46px; height: 46px; } .amunt .logo-isotip { width: 26px; } }
+
+/* Barra inferior: rebot en tocar */
+.barra-inferior a.toc .bi-icona { animation: toc .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes toc { 40% { transform: scale(.85); } 100% { transform: scale(1); } }
+
+/* Enllaços del menú i del peu: subratllat que creix */
+.peu ul a, .riu-llista b, .desplegable-item { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s ease, color .2s; }
+.peu ul a:hover, .riu-llista a:hover b, .desplegable-item:hover { background-size: 100% 1.5px; text-decoration: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .capcal-seccio::before, .infografia .fila-dada, .tauler .nota, .escriuen-llista li, img.carrega { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .capcal-seccio::before { transform: scaleX(1) !important; }
+  .infografia .tram { stroke-dashoffset: 0; }
+}
+@media print { .amunt, .avis { display: none !important; } }
+
+/* Instal·lar l'app: botó al menú mòbil i diàleg d'instruccions */
+.menu-instal { display: none; }
+@media (max-width: 900px) {
+  .menu-instal { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .8rem 1rem; border-radius: 12px; border: 1.5px dashed var(--linia); background: var(--superficie); font-weight: 700; font-size: 1rem; color: var(--tinta); }
+  .menu-instal img { border-radius: 7px; }
+}
+.instal-dialeg { width: min(92vw, 420px); border: 0; border-radius: 18px; padding: 1.6rem 1.4rem 1.3rem; background: var(--superficie); color: var(--tinta); box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); text-align: center; }
+.instal-dialeg::backdrop { background: rgba(26,22,17,.55); backdrop-filter: blur(3px); }
+.instal-dialeg[open] { animation: menu-entra .25s ease-out; }
+.instal-dialeg img { border-radius: 16px; margin: 0 auto .8rem; box-shadow: 0 8px 18px -10px rgba(0,0,0,.4); }
+.instal-dialeg h2 { font: 700 1.5rem/1.1 var(--serif); }
+.instal-dialeg p { color: var(--text-2); font-size: .95rem; margin: .6rem 0 1rem; }
+.instal-dialeg ol { text-align: left; margin: 0 0 1.2rem; padding: 0; list-style: none; counter-reset: ip; display: grid; gap: .6rem; }
+.instal-dialeg li { counter-increment: ip; display: grid; grid-template-columns: 30px 1fr; gap: .6rem; align-items: start; font-size: .95rem; }
+.instal-dialeg li::before { content: counter(ip); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--groc); color: var(--negre); font-weight: 800; }
+.instal-dialeg .instal-tanca { position: absolute; top: .6rem; right: .7rem; }
+.instal-dialeg .boto { width: 100%; }
+.ico-txt { display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; border: 1px solid var(--linia); border-radius: 5px; font-size: .85em; }
+.nota-crida { padding-left: 1.75rem; }
