@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda del barri · La Sagrerina</title>
+<meta name="description" content="Totes les activitats de la Sagrera: concerts, tallers, criança, mercats, festes i xerrades.">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="agenda" class="sec-agenda">
+<script src="comuns.js"></script>
+
+<main id="contingut" class="caixa agenda-pagina">
+  <div class="agenda-cap">
+    <div>
+      <p class="avantitol">Agenda d'activitats</p>
+      <h1>Què fem <span>al barri?</span></h1>
+      <p>Concerts, tallers, criança, mercats, festes i xerrades a la Sagrera. Organitzes alguna cosa? <a href="index.html#fes-la-teva"><b>Envia'ns-la</b></a>.</p>
+    </div>
+    <div class="vistes" role="group" aria-label="Vista">
+      <button type="button" data-vista="llista" aria-pressed="true">Llista</button>
+      <button type="button" data-vista="calendari" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cal"/></svg> Calendari</button>
+    </div>
+  </div>
+
+  <div class="xips" id="agenda-xips" role="group" aria-label="Filtra per categoria"></div>
+
+  <div class="mes-nav">
+    <button type="button" disabled>← <span class="mes-txt">novembre</span></button>
+    <h2>desembre 2026</h2>
+    <button type="button" disabled><span class="mes-txt">gener</span> →</button>
+  </div>
+
+  <div id="agenda-llista"></div>
+  <div id="agenda-calendari" hidden></div>
+
+  <div class="agenda-peu" style="color:var(--text-2)">
+    <p>Vols l'agenda al mòbil? Subscriu-t'hi i les activitats noves hi apareixeran soles.</p>
+    <a class="boto" href="#"><svg aria-hidden="true"><use href="#i-cal"/></svg> Afegeix al teu calendari</a>
+  </div>
+</main>
+
+<script src="agenda-dades.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

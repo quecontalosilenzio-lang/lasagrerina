@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Sagrerina · El diari del barri de la Sagrera</title>
+<meta name="description" content="Mitjà de comunicació de proximitat de la Sagrera (Sant Andreu, Barcelona): actualitat, agenda, història i comerç del barri.">
+<meta name="theme-color" content="#1f4e8c">
+<!-- Prototip: a producció les fonts aniran autoallotjades (RGPD) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="inici">
+<script src="comuns.js"></script>
+
+<!-- Avui al barri: teletip groc i negre, com els taxis -->
+<section class="cinta" aria-label="Avui al barri">
+  <div class="caixa cinta-dins">
+    <strong class="cinta-etiqueta">Avui al barri</strong>
+    <div class="cinta-finestra">
+      <div class="cinta-pista">
+        <a href="agenda.html"><b>16:30</b> Visites al refugi antiaeri · Torre de la Sagrera</a>
+        <a href="agenda.html"><b>17:30</b> Arribada dels tions i bingo musical · Torre de la Sagrera</a>
+        <a href="agenda.html"><b>Dissabte</b> L'artesania arriba al Mercat de Felip II</a>
+        <a href="agenda.html"><b>Diumenge</b> La Mostra Mabuse fa 25 anys amb vermut i música</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="contingut">
+
+<!-- OBERTURA -->
+<section class="caixa portada" id="actualitat">
+  <article class="obertura sec-sagrerencs">
+    <a href="noticia.html" class="obertura-imatge" tabindex="-1">
+      <img class="foto" src="https://lasagrerina.com/wp-content/uploads/2026/12/classe-dijous_DSC2716-copia.jpg" alt="El grup de pintura dels dijous al matí, amb la Carme Terré, al Centre Cívic de la Barraca">
+    </a>
+    <p class="peu-foto">El grup de pintura dels dijous al matí, al Centre Cívic de la Barraca.</p>
+    <div class="obertura-text">
+      <p class="avantitol"><span class="etiqueta">XDINS</span> Sagrerencs</p>
+      <h2><a href="noticia.html">Carme Terré: quaranta anys compartint creativitat i fent comunitat a la Sagrera</a></h2>
+      <p class="entradeta">Fa quatre dècades que ensenya a dibuixar i pintar de manera voluntària. Avui, seixanta dones participen en les seves classes al Centre Cívic de la Barraca.</p>
+      <p class="meta"><b>11 de desembre</b> · 6 min de lectura</p>
+    </div>
+  </article>
+
+  <aside class="tambe" aria-label="També avui">
+    <h2 class="titol-petit">També avui</h2>
+    <ol>
+      <li class="sec-comerc"><a href="noticia.html">
+        <span class="etiqueta">Comerç</span>
+        <h3>Bauhaus obre a la Meridiana: tornar a arreglar les coses sense sortir del barri</h3>
+        <p class="meta">10 de desembre</p>
+      </a></li>
+      <li class="sec-actualitat"><a href="noticia.html">
+        <span class="etiqueta">Solidaritat</span>
+        <h3>La solidaritat de la Sagrera continua ben viva: 1.800 quilos recollits</h3>
+        <p class="meta">10 de desembre</p>
+      </a></li>
+      <li class="sec-historia"><a href="noticia.html">
+        <span class="etiqueta">Memòria</span>
+        <h3>Ha mort Germà Vidal, exregidor de Sant Andreu en els inicis de la democràcia</h3>
+        <p class="meta">9 de desembre</p>
+      </a></li>
+      <li class="sec-agenda"><a href="agenda.html">
+        <span class="etiqueta groga">Resum setmanal</span>
+        <h3>Viu la Sagrera: tions, Felip II, llibres i La Marató</h3>
+        <p class="meta">9 de desembre</p>
+      </a></li>
+    </ol>
+  </aside>
+</section>
+
+<div class="caixa"><div class="sep-panot" role="presentation"></div></div>
+
+<!-- AGENDA -->
+<section class="agenda" id="agenda" aria-labelledby="t-agenda">
+  <div class="caixa">
+    <div class="capcal-seccio">
+      <h2 class="titol-seccio" id="t-agenda">L'agenda del barri</h2>
+      <a class="enllac-fletxa" href="agenda.html">Tota l'agenda</a>
+    </div>
+
+    <div class="xips dies" role="tablist" aria-label="Filtra per dia">
+      <button role="tab" aria-selected="true" data-dia="tots">Tots</button>
+      <button role="tab" aria-selected="false" data-dia="11">Dv 11</button>
+      <button role="tab" aria-selected="false" data-dia="12">Ds 12</button>
+      <button role="tab" aria-selected="false" data-dia="13">Dg 13</button>
+      <button role="tab" aria-selected="false" data-dia="16">Dc 16</button>
+      <button role="tab" aria-selected="false" data-dia="17">Dj 17</button>
+      <button role="tab" aria-selected="false" data-dia="19">Ds 19</button>
+      <button role="tab" aria-selected="false" data-dia="22">Dt 22</button>
+    </div>
+
+    <ul class="actes" id="actes-portada"></ul>
+
+    <div class="agenda-peu">
+      <p>Organitzes alguna cosa al barri? <a href="#fes-la-teva">Envia'ns l'activitat</a> i la publicarem.</p>
+      <a class="boto boto-contorn" href="#"><svg aria-hidden="true"><use href="#i-cal"/></svg> Afegeix l'agenda al teu calendari</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITAT -->
+<section class="caixa noticies sec-actualitat" aria-labelledby="t-noticies">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-noticies">Actualitat</h2>
+    <a class="enllac-fletxa" href="#">Totes les notícies</a>
+  </div>
+  <div class="graella">
+    <article class="targeta gran">
+      <a href="noticia.html"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/Meridina_destacda-1024x724.jpg" alt="Veïns amb pancartes durant la inauguració del tram reurbanitzat de la Meridiana">
+      <span class="etiqueta">Urbanisme</span>
+      <h3>La Meridiana estrena nova imatge, però la Sagrera continua reclamant solucions</h3>
+      <p>L'alcalde inaugura el tram reurbanitzat entre Felip II i Fabra i Puig. L'AVV aprofita la jornada per visibilitzar el problema dels autobusos interurbans.</p>
+      <p class="meta">6 de desembre</p></a>
+    </article>
+    <article class="targeta sec-opinio">
+      <a href="noticia.html"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/locomotora4_destacada-1024x724.jpg" alt="Músics de La Locomotora Negra tocant a l'Espai 30">
+      <span class="etiqueta">Cultura</span>
+      <h3>La Locomotora Negra torna a la Sagrera per celebrar vint anys de jazz</h3>
+      <p>L'Espai 30 acull els JazzClass Jamers per commemorar dues dècades de jams al barri.</p>
+      <p class="meta">5 de desembre</p></a>
+    </article>
+    <article class="targeta sec-historia">
+      <a href="noticia.html"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/2023-11-16-b_destacada-1024x724.jpg" alt="Galeria del refugi antiaeri sota la Torre de la Sagrera">
+      <span class="etiqueta">Patrimoni</span>
+      <h3>El refugi antiaeri es podrà visitar quatre dies al desembre</h3>
+      <p>Visites guiades sota el Casal de barri Torre de la Sagrera, amb places limitades.</p>
+      <p class="meta">4 de desembre</p></a>
+    </article>
+  </div>
+  <div class="breus">
+    <article><a href="noticia.html"><p class="avantitol">Dades</p><h3>I la Sagrera, com ha votat? El PSC guanya però perd cinc punts</h3><p class="meta">30 de novembre</p></a></article>
+    <article><a href="noticia.html"><p class="avantitol">Esport</p><h3>ImpulSa Dones de la Sagrera recapta 625 euros per a La Marató</h3><p class="meta">3 de desembre</p></a></article>
+    <article><a href="noticia.html"><p class="avantitol">Festa</p><h3>Aquesta setmana fem una pausa… però la Meridiana està de festa</h3><p class="meta">2 de desembre</p></a></article>
+    <article><a href="noticia.html"><p class="avantitol">Art</p><h3>Obres il·luminades: la llum que no s'amaga sota la mesura</h3><p class="meta">4 de desembre</p></a></article>
+  </div>
+</section>
+
+<!-- COMERÇ -->
+<section class="caixa sec-comerc" id="comerc" aria-labelledby="t-comerc">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-comerc">Comerç del barri</h2>
+    <a class="enllac-fletxa" href="#">Tot el comerç</a>
+  </div>
+  <div class="comerc">
+    <div class="illus" aria-hidden="true"><svg><use href="#mercat"/></svg></div>
+    <article><a href="noticia.html">
+      <span class="etiqueta">Obertura</span>
+      <h3>Bauhaus obre a la Meridiana amb quatre treballadores del barri</h3>
+      <p>3.000 m² i 45 persones a la plantilla. Tornar a arreglar les coses sense sortir de la Sagrera.</p>
+      <p class="meta">10 de desembre</p>
+    </a></article>
+    <article><a href="agenda.html">
+      <span class="etiqueta">Mercat</span>
+      <h3>L'artesania arriba al Mercat de Felip II</h3>
+      <p>Parades d'artesans del barri dissabte al matí, just a temps per als regals de Nadal.</p>
+      <p class="meta">Dissabte 12 · 10:30</p>
+    </a></article>
+  </div>
+</section>
+
+<!-- HISTÒRIA -->
+<section class="historia" id="historia" aria-labelledby="t-historia">
+  <div class="caixa">
+    <div class="capcal-seccio">
+      <h2 class="titol-seccio" id="t-historia">La Sagrera d'abans</h2>
+      <a class="enllac-fletxa" href="#">65 articles d'història</a>
+    </div>
+    <div class="historia-graella">
+      <article class="serie">
+        <a href="noticia.html">
+          <img loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/11/pegaso3_destacada-1024x660.jpg" alt="El parc de la Pegaso amb el seu estany i la vegetació">
+          <div class="serie-text">
+            <p class="avantitol">Sèrie · 7 capítols</p>
+            <h3>40 anys del parc de la Pegaso</h3>
+            <p>De la Hispano-Suiza a la fàbrica de camions, i de la fàbrica al parc que avui és el pulmó verd del barri.</p>
+            <ol class="capitols" aria-label="Capítols">
+              <li>I</li><li>II</li><li>III</li><li>IV</li><li>V</li><li>VI</li><li>VII</li>
+            </ol>
+          </div>
+        </a>
+      </article>
+      <div class="historia-llista">
+        <article><a href="noticia.html">
+          <img loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/2025-ecavacio-carre-Gran-5_joan-pallares_destacada.jpg" alt="Excavació arqueològica al carrer Gran de la Sagrera">
+          <div><h3>Els arqueòlegs tornen a la Sagrera</h3><p class="meta">9 d'octubre</p></div>
+        </a></article>
+        <article><a href="noticia.html">
+          <div class="illus" aria-hidden="true"><svg><use href="#pegaso"/></svg></div>
+          <div><h3>L'Espai 30: de nau industrial a nou equipament</h3><p class="meta">30 d'octubre</p></div>
+        </a></article>
+        <article><a href="noticia.html">
+          <img loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/La-Hispano-Suiza-1915-1024x761.jpg" alt="Treballadors a la fàbrica Hispano-Suiza el 1915">
+          <div><h3>La Hispano-Suiza, 1915: on va començar tot</h3><p class="meta">22 d'octubre</p></div>
+        </a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIÓ -->
+<section class="caixa sec-opinio" id="opinio" aria-labelledby="t-opinio">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-opinio">L'article</h2>
+    <a class="enllac-fletxa" href="#">Totes les columnes</a>
+  </div>
+  <div class="columnes">
+    <article class="columna"><a href="noticia.html">
+      <span class="segell">La Trabucada</span>
+      <h3>Pirateria al segle XXI</h3>
+      <p class="extracte">Un pirata no era més que un bandoler de mar, i tal com el bandoler rarament actuava sol…</p>
+      <p class="meta">6 de desembre</p>
+    </a></article>
+    <article class="columna"><a href="noticia.html">
+      <span class="segell">XDINS</span>
+      <h3>Quaranta anys fent comunitat</h3>
+      <p class="extracte">Hi ha objectes que guarden molt més del que aparenten. A casa encara conservo davantals…</p>
+      <p class="meta">11 de desembre</p>
+    </a></article>
+    <article class="columna"><a href="noticia.html">
+      <span class="segell">El Safareig</span>
+      <h3>El que se sent a la cua del forn</h3>
+      <p class="extracte">Petites històries i converses del dia a dia que fan barri sense fer soroll.</p>
+      <p class="meta">Columna</p>
+    </a></article>
+    <article class="columna"><a href="noticia.html">
+      <span class="segell">Es mou per les lletres</span>
+      <h3>Llibres i autors del barri</h3>
+      <p class="extracte">Presentacions, lectures i recomanacions de la gent que escriu a la Sagrera.</p>
+      <p class="meta">Columna</p>
+    </a></article>
+  </div>
+</section>
+
+<!-- REVISTA + FES-LA TEVA -->
+<section class="caixa doble">
+  <div class="revista" id="revista">
+    <div class="portada-revista" aria-hidden="true">
+      <span class="pr-cap">Tota la<br>Sagrera</span>
+      <span class="pr-num">Núm. 215</span>
+      <svg><use href="#torre"/></svg>
+      <span class="pr-data">Octubre 2026</span>
+    </div>
+    <div>
+      <p class="avantitol">La revista en paper</p>
+      <h2>Tota la Sagrera</h2>
+      <p>Llegeix el darrer número o busca a l'hemeroteca: del 177 (2018) al 215, tots en un sol lloc.</p>
+      <p class="botons"><a class="boto" href="#">Llegeix el núm. 215</a> <a class="boto boto-contorn" href="#">Hemeroteca</a></p>
+    </div>
+  </div>
+  <div class="fes-la-teva" id="fes-la-teva">
+    <p class="avantitol">Fes-la teva</p>
+    <h2>Has vist alguna cosa al barri?</h2>
+    <p>Envia'ns notícies, activitats, fotos o queixes. La Sagrerina la fem entre tots.</p>
+    <form class="formulari" onsubmit="event.preventDefault();this.querySelector('.gracies').hidden=false">
+      <label>Què ens vols explicar?
+        <select><option>Una notícia</option><option>Una activitat per a l'agenda</option><option>Una foto</option><option>Una altra cosa</option></select>
+      </label>
+      <label>El teu correu <input type="email" required placeholder="nom@correu.cat"></label>
+      <label>Explica-ho breument <textarea rows="3" required></textarea></label>
+      <button class="boto" type="submit">Envia</button>
+      <p class="gracies" hidden>Gràcies! Ho revisarem aviat.</p>
+    </form>
+  </div>
+</section>
+
+<!-- SUPORT -->
+<section class="suport" id="suport" aria-labelledby="t-suport">
+  <div class="caixa suport-dins">
+    <div>
+      <p class="avantitol">Sense publicitat · Sense ànim de lucre</p>
+      <h2 id="t-suport">La Sagrerina és del barri. Ajuda'ns a fer-la créixer.</h2>
+      <p>Som un grup de voluntaris de l'AVV de la Sagrera. Amb una aportació anual ens ajudes a mantenir el diari, la web i la revista en paper.</p>
+    </div>
+    <div class="suport-caixa">
+      <div class="imports" role="radiogroup" aria-label="Import anual">
+        <button type="button" role="radio" aria-checked="false">10 €</button>
+        <button type="button" role="radio" aria-checked="true">20 €</button>
+        <button type="button" role="radio" aria-checked="false">30 €</button>
+        <button type="button" role="radio" aria-checked="false">Entitats 50 €+</button>
+      </div>
+      <div class="via">
+        <h3>Per transferència</h3>
+        <p class="iban"><code id="iban">ES22 2100 1317 8302 0003 2340</code> <button type="button" class="copia" data-copia="iban">Copia</button></p>
+        <p class="petit">AVV de la Sagrera · Concepte: «Suport La Sagrerina»</p>
+      </div>
+      <div class="via">
+        <h3>Per Bizum</h3>
+        <p class="iban"><code>Codi ONG 0000</code> <span class="pendent">pendent del banc</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="agenda-dades.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
