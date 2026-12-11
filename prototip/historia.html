@@ -21,9 +21,10 @@
 <header class="seccio-cap">
   <div class="caixa">
     <div>
-      <p class="avantitol">65 articles d'història</p>
+      <p class="avantitol"><a href="#tots">65 articles d'història ↓</a></p>
       <h1>La Sagrera d'abans</h1>
       <p>De Sant Martí de Provençals a l'estació del TAV: fàbriques, bombes, parcs i veïns que han fet el barri que tenim.</p>
+      <p><a class="boto" href="#tots">Veure els 65 articles</a></p>
     </div>
     <div class="illus" aria-hidden="true"><svg><use href="#pegaso"/></svg></div>
   </div>
@@ -88,7 +89,22 @@
   </a></article>
 </div>
 </section>
+
+<section class="caixa arxiu sec-historia" id="tots" data-arxiu="Història" data-series='[["40 anys del parc de la Pegaso","40 anys de la Pegaso"],["dijous d","Els dijous d’estiu"]]'>
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio">Tots els articles d'història <span class="arxiu-n-caixa">(<span class="arxiu-n"></span>)</span></h2>
+    <span class="petit arxiu-recompte"></span>
+  </div>
+  <div class="arxiu-controls">
+    <label class="arxiu-cerca"><span class="visualment-amagat">Cerca als articles d'història</span><svg aria-hidden="true"><use href="#i-cerca"/></svg><input class="arxiu-q" type="search" placeholder="Cerca: Pegaso, refugi, Torre del Fang…"></label>
+    <div class="xips arxiu-xips" role="group" aria-label="Sèries"></div>
+  </div>
+  <div class="arxiu-llista" aria-live="polite"></div>
+  <p class="arxiu-peu"><button type="button" class="boto boto-contorn arxiu-mes">Mostra'n més</button></p>
+</section>
 </main>
+<script src="articles-dades.js"></script>
 <script src="app.js"></script>
+<script src="arxiu.js"></script>
 </body>
 </html>

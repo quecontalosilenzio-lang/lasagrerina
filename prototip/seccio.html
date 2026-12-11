@@ -131,9 +131,19 @@
       <p class="meta">30 de novembre</p></a>
     </article>
   </div>
-  <nav class="paginacio" aria-label="Pàgines">
-    <span aria-current="page">1</span><a href="#">2</a><a href="#">3</a><span>…</span><a href="#">74</a><a href="#">Següent →</a>
-  </nav>
+</section>
+<section class="caixa arxiu" id="tots" data-arxiu="Actualitat" data-exclou="18501,18489,18449,18476,18445,18432,18421,18424,18416,18392,18389,18383,18344">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio">Més notícies <span class="arxiu-n-caixa">(<span class="arxiu-n"></span>)</span></h2>
+    <span class="petit arxiu-recompte"></span>
+  </div>
+  <div class="arxiu-controls">
+    <label class="arxiu-cerca"><span class="visualment-amagat">Cerca a la secció</span><svg aria-hidden="true"><use href="#i-cerca"/></svg><input class="arxiu-q" type="search" placeholder="Cerca a Actualitat…"></label>
+    <div class="xips arxiu-xips" role="group" aria-label="Filtres"></div>
+  </div>
+  <div class="arxiu-llista" aria-live="polite"></div>
+  <p class="arxiu-peu"><button type="button" class="boto boto-contorn arxiu-mes">Mostra'n més</button></p>
+  <p class="petit arxiu-nota">Al prototip hi ha una mostra dels articles. A la web definitiva aquí hi seran les 1.121 notícies.</p>
 </section>
 </main>
 <script>
@@ -152,6 +162,8 @@
   document.querySelector('#seccio-illus use').setAttribute('href', '#' + S[3]);
 })();
 </script>
+<script src="articles-dades.js"></script>
 <script src="app.js"></script>
+<script src="arxiu.js"></script>
 </body>
 </html>
