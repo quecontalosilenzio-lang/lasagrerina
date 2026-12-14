@@ -24,14 +24,14 @@
       <p class="avantitol">Secció</p>
       <h1 id="seccio-titol">Actualitat</h1>
       <p id="seccio-desc">El que passa a la Sagrera: veïns, entitats, equipaments, urbanisme i tot allò que mou el barri.</p>
-      <div class="xips" role="group" aria-label="Subseccions">
+      <div class="xips" id="seccio-xips" role="group" aria-label="Subseccions">
         <button type="button" aria-pressed="true">Tot</button><button type="button" aria-pressed="false">Urbanisme</button><button type="button" aria-pressed="false">Entitats</button><button type="button" aria-pressed="false">Equipaments</button><button type="button" aria-pressed="false">Solidaritat</button><button type="button" aria-pressed="false">Cultura</button>
       </div>
     </div>
     <div class="illus" aria-hidden="true"><svg id="seccio-illus"><use href="#pont"/></svg></div>
   </div>
 </header>
-<section class="caixa" style="margin-top:2.5rem">
+<section class="caixa" id="seccio-destacats" style="margin-top:2.5rem">
   <div class="llista-seccio">
     <article class="targeta gran sec-sagrerencs">
       <a href="noticia.html?id=18501"><img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/12/classe-dijous_DSC2716-copia-1024x683.jpg" alt="">
@@ -146,23 +146,83 @@
   <p class="petit arxiu-nota">Al prototip hi ha una mostra dels articles. A la web definitiva aquí hi seran les 1.121 notícies.</p>
 </section>
 </main>
+<script src="articles-dades.js"></script>
 <script>
-// Prototip: la mateixa plantilla serveix per a qualsevol secció (?s=opinio, ?s=comerc…)
+// Prototip: la mateixa plantilla serveix per a qualsevol secció (?s=opinio, ?s=xdins, ?s=comerc…)
 (() => {
+  // Les columnes de L'article, amb la seva explicació (text original de cada secció a lasagrerina.com)
+  const COL = {
+    xdins: { nom: 'XDINS', cat: 'XDINS', lema: 'Descobrim els espais i les entitats del barri', illus: 'torre-linia', text: [
+      'Què passa dins dels espais i les entitats de la Sagrera? Qui hi ha al darrere, què s’hi fa i quina aportació fan a la vida del barri?',
+      'Amb Xdins, La Sagrerina obre les portes dels espais i les entitats que formen part del nostre teixit veïnal per conèixer-los una mica millor. Ens hi endinsem per descobrir-ne els projectes, les activitats, les persones que els fan possibles i la seva vinculació amb el territori.',
+      'Una mirada a la vida associativa, cultural i comunitària que dona forma a la Sagrera. Perquè per conèixer el barri, també cal saber què passa per dins.'] },
+    trabucada: { nom: 'La Trabucada', cat: 'La Trabucada', lema: 'Cada dissabte, de Joan Pallarès-Personat', illus: 'torre-linia', text: [
+      'Una trabucada suggereix un tret de trabuc, amb gran espetec, amb molt de remor i poca precisió sobre els objectius. Però trabucar també té altres sentits: trabucar les paraules, capgirar un objecte, fer caure el pes d’una balança cap a un cantó o l’altre… trabucar és canviar l’ordre de les coses.',
+      'Aquesta és la intenció: trabucar, de manera alegre i desenfadada. Dir-ne moltes, ràpidament, mirar que tots els temes tinguin alguna cosa a veure amb l’actualitat de la Sagrera, posar-los a la balança i que el lector inclini cap on creu que ha d’anar l’agulla i, si no vol trencar-s’hi el cap, almenys que passi una bona estona i que li serveixi de reflexió.',
+      'Respecte a l’autor… em dic Joan Pallarès-Personat. Des dels 16 anys, el 1969, vinc publicant articles regularment i des de 1983 fent ràdio. La història, i en especial la de la Sagrera, de la qual he publicat alguns llibres, és on més em centro.'] },
+    safareig: { nom: 'El Safareig', cat: 'El Safareig', lema: 'Relats, reflexions i mirades sobre el barri', illus: 'torre-linia', text: [
+      'A «El Safareig» trobareu relats, reflexions, històries personals i opinions que miren la Sagrera amb ulls oberts i, de vegades, una mica irònics o nostàlgics.',
+      'No sempre parlem del que passa avui, però sí del que ens fa pensar, somriure o entendre millor el barri on vivim. Perquè també cal temps per mirar enrere, preguntar-se coses i, de tant en tant, deixar-se portar per la curiositat.'] },
+    lletres: { nom: 'Es mou per les lletres', cat: 'La Sagrera es mou per les Lletres', lema: 'La Sagrera es mou per les lletres', illus: 'torre-linia', text: [
+      'A la Sagrera han florit les lletres. Un grup de lletraferits, o simplement de persones sensibles a la lectura, l’escriptura, la literatura i tot allò que tingui a veure amb la comunicació escrita, s’han constituït, sota el paraigües de La Sagrera Es Mou, en una entitat amb ganes de promoure bons hàbits entre el veïnat.',
+      'I, de manera especial, entre les noves generacions, sovint massa submergides en les pantalles i alienes als tresors que amaguen aquests estranys invents anomenats llibres.'] },
+  };
+  const s = new URLSearchParams(location.search).get('s');
   const S = {
-    opinio: ["L'article", 'Columnes i opinió de la gent del barri: La Trabucada, XDINS, El Safareig i més.', 'opinio', 'torre-linia'],
+    opinio: ["L'article", 'Les columnes i les mirades de la gent del barri. Tria una secció per llegir-ne la presentació i tots els articles.', 'opinio', 'torre-linia'],
     comerc: ['Comerç', 'Botigues, mercats i parades: el comerç que fa barri a la Sagrera.', 'comerc', 'mercat'],
-  }[new URLSearchParams(location.search).get('s')];
+    ...Object.fromEntries(Object.entries(COL).map(([k, c]) => [k, [c.nom, c.lema, 'opinio', c.illus]])),
+  }[s];
   if (!S) return;
-  document.getElementById('seccio-titol').textContent = S[0];
-  document.getElementById('seccio-desc').textContent = S[1];
+  const $ = q => document.querySelector(q);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('#seccio-titol').textContent = S[0];
+  $('#seccio-desc').textContent = S[1];
   document.body.className = 'sec-' + S[2];
   document.body.dataset.pagina = S[2];
   document.title = S[0] + ' · LaSagrerina.com';
-  document.querySelector('#seccio-illus use').setAttribute('href', '#' + S[3]);
+  $('#seccio-illus use').setAttribute('href', '#' + S[3]);
+  // El menú s'ha pintat abans de saber la secció: marca-hi la pestanya bona
+  document.querySelectorAll('#menu a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+  document.querySelector(s === 'comerc' ? '#menu a[href="index.html#comerc"]' : '#menu a[href="seccio.html?s=opinio"]')?.setAttribute('aria-current', 'page');
+  if (s === 'comerc') return;
+
+  // L'article i les seves columnes: pestanyes de dalt per saltar d'una a l'altra
+  $('#seccio-xips').outerHTML = `<nav class="xips pestanyes-col" aria-label="Seccions de L'article">
+    <a href="seccio.html?s=opinio"${s === 'opinio' ? ' aria-current="page"' : ''}>Totes</a>
+    ${Object.entries(COL).map(([k, c]) => `<a href="seccio.html?s=${k}"${s === k ? ' aria-current="page"' : ''}>${esc(c.nom)}</a>`).join('')}
+  </nav>`;
+  const ART = Object.values(window.ARTICLES || {});
+  const de = cat => ART.filter(a => (a.cats || []).includes(cat)).sort((a, b) => b.d.localeCompare(a.d));
+  const MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
+  const data = d => `${+d.slice(8, 10)} ${/^[ao]/.test(MESOS[+d.slice(5, 7) - 1]) ? "d'" : 'de '}${MESOS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+  const arxiu = $('#tots');
+  arxiu.dataset.exclou = '';
+  arxiu.classList.add('sec-opinio');
+  if (s === 'opinio') {
+    $('#seccio-destacats').innerHTML = `<div class="col-presenta">${Object.entries(COL).map(([k, c]) => {
+      const u = de(c.cat)[0];
+      return `<article class="col-targeta">
+        <a class="col-cap" href="seccio.html?s=${k}"><span class="segell">${esc(c.nom)}</span><small>${esc(c.lema)}</small></a>
+        <p>${esc(c.text[0])}</p>
+        ${u ? `<a class="col-darrer" href="noticia.html?id=${u.id}"><span>Darrer article · ${data(u.d)}</span><b>${esc(u.t.replace(/^(La Trabucada|XDINS|Xdins)\s*[:·]\s*/i, ''))}</b></a>` : ''}
+        <a class="enllac-fletxa" href="seccio.html?s=${k}">Tots els articles</a>
+      </article>`; }).join('')}</div>`;
+    arxiu.dataset.arxiu = "L'article";
+    arxiu.querySelector('.titol-seccio').firstChild.textContent = "Tots els articles ";
+  } else {
+    const c = COL[s];
+    $('#seccio-destacats').innerHTML = `<div class="col-explica">
+      <span class="segell">${esc(c.nom)}</span>
+      ${c.text.map(p => `<p>${esc(p)}</p>`).join('')}
+    </div>`;
+    arxiu.dataset.arxiu = c.cat;
+    arxiu.querySelector('.titol-seccio').firstChild.textContent = `Els articles de ${c.nom} `;
+  }
+  arxiu.querySelector('.arxiu-q').placeholder = `Cerca a ${S[0]}…`;
+  const nota = arxiu.querySelector('.arxiu-nota'); if (nota) nota.textContent = 'Al prototip hi ha els darrers articles de cada secció. A la web definitiva hi seran tots.';
 })();
 </script>
-<script src="articles-dades.js"></script>
 <script src="app.js"></script>
 <script src="arxiu.js"></script>
 </body>

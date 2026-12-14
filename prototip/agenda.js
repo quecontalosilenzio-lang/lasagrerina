@@ -73,36 +73,41 @@
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Europe/Madrid&text=' + encodeURIComponent(a.t) + '&dates=' + dates +
       '&location=' + encodeURIComponent(l.nom + ', ' + l.adreca + ', Barcelona') + '&details=' + encodeURIComponent((a.desc || '').slice(0, 300));
   };
-  const comArribar = a => { const l = lloc(a); return 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(`${l.adreca}, Barcelona`); };
+  const comArribar = a => {
+    const l = lloc(a);
+    return l.ll ? 'https://www.openstreetmap.org/directions?to=' + l.ll.join('%2C') : 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(`${l.adreca}, Barcelona`);
+  };
   const whatsapp = a => 'https://wa.me/?text=' + encodeURIComponent(`${a.t} · ${llarga(a.d)}, ${hora(a)} · ${lloc(a).nom}\nhttps://lasagrerina.com/${url(a)}`);
 
-  // ---------- Mapa il·lustrat del barri (esquemàtic, no a escala) ----------
-  function mapa(pins, { seleccionat = null, petit = false } = {}) {
-    const ratllat = Array.from({ length: 9 }, (_, i) => `M${92 + i * 12} ${352 + (i % 2) * 3}l18 -14`).join('');
-    return `<svg class="mapa-svg${petit ? ' petit' : ''}" viewBox="0 0 700 480" role="img" aria-label="Mapa il·lustratiu de la Sagrera amb els llocs on hi ha activitats">
-      <g class="m-ploma" filter="url(#ploma)">
-        <path class="m-verd" d="M40 300c30-40 120-50 170-20s30 120-40 140-150-60-130-120z"/>
-        <path class="m-ratllat" d="${ratllat}"/>
-        <path class="m-via" d="M0 455C180 430 300 420 700 330"/>
-        <path class="m-via-int" d="M0 455C180 430 300 420 700 330"/>
-        <path class="m-avinguda" d="M80 0L430 480"/>
-        <path class="m-carrer" d="M0 230h700M0 120c200 10 420 30 700 10M610 0l-90 480M250 0c20 160 30 300 10 480"/>
-        <path class="m-pont" d="M600 360q40-50 80-66"/>
-      </g>
-      <g class="m-etiquetes">
-        <text x="98" y="58" transform="rotate(54 98 58)">Av. Meridiana</text>
-        <text x="22" y="222">Gran de la Sagrera</text>
-        <text x="70" y="330">Parc de la Pegaso</text>
-        <text x="150" y="425" transform="rotate(-6 150 425)">Estació de la Sagrera</text>
-        <text x="690" y="285" text-anchor="end">Pont de Bac de Roda</text>
-      </g>
-      ${pins.map(p => `<g class="m-pin${p.id === seleccionat ? ' actiu' : ''}" data-lloc="${p.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${esc(p.nom)}: ${p.n} activitats">
-        <path d="M0 0c-14-16-20-24-20-33a20 20 0 0 1 40 0c0 9-6 17-20 33z"/>
-        <text y="-28" text-anchor="middle">${p.n}</text>
-        ${petit ? '' : `<text class="m-nom" y="18" text-anchor="middle">${esc(p.nom.replace('Biblioteca La Sagrera-Maria Clotet', 'Biblioteca').replace(' – Ateneu Sagrerenc', ''))}</text>`}
-      </g>`).join('')}
-    </svg>`;
+  // ---------- Mapa real (OpenStreetMap + Leaflet) ----------
+  // Els llocs tenen coordenades reals (ll) a agenda-dades.js; «altres» no en té i no es pinta.
+  const nomCurt = n => n.replace(/^Biblioteca La Sagrera-.*$/, 'Biblioteca').replace(' – Ateneu Sagrerenc', '').replace('Centre Cívic ', 'CC ');
+  const senseMapa = (el, l) => {
+    el.classList.add('sense-xarxa');
+    el.innerHTML = `<p><svg aria-hidden="true"><use href="#i-lloc"/></svg><span><b>No es pot carregar el mapa sense connexió.</b>${l ? `<br>${esc(l.nom)} · ${esc(l.adreca)}, Barcelona` : ''}</span></p>`;
+  };
+  // Crea el mapa a «el». Si no hi ha Leaflet o xarxa, deixa un avís amb l'adreça. Retorna el mapa o null.
+  // «enquadra» col·loca la vista; es torna a cridar si la caixa canvia de mida mentre la persona no l'hagi mogut.
+  function nouMapa(el, opcions, lAvis, enquadra) {
+    if (!window.L || navigator.onLine === false) { senseMapa(el, lAvis); return null; }
+    const m = L.map(el, { scrollWheelZoom: false, ...opcions });
+    let tocat = false;
+    el.addEventListener('pointerdown', () => { tocat = true; }, { once: true });
+    el.addEventListener('keydown', () => { tocat = true; }, { once: true });
+    enquadra(m);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => { m.invalidateSize({ animate: false }); if (!tocat) enquadra(m); });
+      ro.observe(el);
+      m.on('unload', () => ro.disconnect());
+    }
+    let carregades = 0;
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' })
+      .on('tileload', () => carregades++)
+      .on('tileerror', () => { if (!carregades && !navigator.onLine) { m.remove(); senseMapa(el, lAvis); } })
+      .addTo(m);
+    return m;
   }
+  const iconaLloc = (txt, actiu) => L.divIcon({ className: 'ag-pin' + (actiu ? ' actiu' : ''), html: `<span>${txt}</span>`, iconSize: [36, 36], iconAnchor: [18, 18] });
 
   // =========================================================
   //   FITXA D'ACTE
@@ -154,8 +159,8 @@
       <div class="fitxa-cos">
         <div class="fitxa-desc"><h2>Què hi trobaràs</h2><p>${esc(a.desc)}</p>
           ${a.nota ? `<p class="nota-hora">L'hora d'aquest acte s'ha corregit: la web actual la mostrava amb 12 hores de diferència.</p>` : ''}</div>
-        <aside class="fitxa-mapa"><h2>On és</h2>${mapa([{ id: a.lloc, ...l, n: '•' }], { seleccionat: a.lloc, petit: true })}
-          <p><b>${esc(l.nom)}</b><br>${esc(l.adreca)} · Barcelona<br><small>Metro: La Sagrera (L1, L5, L9 Nord, L10 Nord)</small></p></aside>
+        <aside class="fitxa-mapa"><h2>On és</h2>${l.ll ? `<div class="ag-mapa petit" role="region" aria-label="Mapa: ${esc(l.nom)}, ${esc(l.adreca)}"></div>` : ''}
+          <p><b>${esc(l.nom)}</b>${l.adreca ? `<br>${esc(l.adreca)} · Barcelona` : ''}<br><small>Metro: La Sagrera (L1, L5, L9 Nord, L10 Nord)</small>${l.ll ? `<br><a href="${comArribar(a)}" target="_blank" rel="noopener">Com arribar-hi</a>` : ''}</p></aside>
       </div>
       ${mini(mateixDia, 'El mateix dia')}
       ${mini(mateixaOrg, `Altres actes de ${esc(a.org)}`)}`;
@@ -167,7 +172,17 @@
       location: { '@type': 'Place', name: l.nom, address: { '@type': 'PostalAddress', streetAddress: l.adreca, addressLocality: 'Barcelona', postalCode: '08027', addressCountry: 'ES' } },
       image: a.img ? [a.img] : undefined, description: a.desc, organizer: { '@type': 'Organization', name: a.org },
       offers: gratuit(a) ? { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } : undefined };
+    if (l.ll) ld.location.geo = { '@type': 'GeoCoordinates', latitude: l.ll[0], longitude: l.ll[1] };
     const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.append(s);
+
+    // Mapa petit: un sol punt, sense zoom amb la roda (i sense arrossegar amb un dit al mòbil)
+    const caixaMapa = $('.fitxa-mapa .ag-mapa');
+    if (caixaMapa) {
+      const m = nouMapa(caixaMapa, { dragging: !(window.L && L.Browser.mobile), tap: false }, l, mp => mp.setView(l.ll, 16, { animate: false }));
+      if (m) {
+        L.marker(l.ll, { icon: iconaLloc('', false), title: `${l.nom} · ${l.adreca}`, alt: l.nom, keyboard: false, interactive: false }).addTo(m);
+      }
+    }
 
     const bc = $('.menu-cal button'), op = $('.menu-cal-opcions');
     bc.addEventListener('click', () => { const o = op.hidden; op.hidden = !o; bc.setAttribute('aria-expanded', String(o)); });
@@ -331,14 +346,57 @@
     const actes = filtrats().filter(a => a.df ? (a.d <= fins_ && a.df >= des) : (a.d >= des && a.d <= fins_));
     $('#ag-titol').textContent = `${nom}, al mapa`;
     $('#ag-recompte').textContent = `${actes.length} activitats`;
-    const pins = Object.entries(LLOCS).map(([id, l]) => ({ id, ...l, n: actes.filter(a => a.lloc === id).length })).filter(p => p.n);
-    const sel = E.llocSel && pins.find(p => p.id === E.llocSel) ? E.llocSel : (pins.sort((a, b) => b.n - a.n)[0] || {}).id;
-    const l = LLOCS[sel];
+    const pins = Object.entries(LLOCS).filter(([, l]) => l.ll).map(([id, l]) => ({ id, ...l, n: actes.filter(a => a.lloc === id).length })).filter(p => p.n);
+    const sel = E.llocSel && pins.find(p => p.id === E.llocSel) ? E.llocSel : ([...pins].sort((a, b) => b.n - a.n)[0] || {}).id;
+    MAPA.pins = pins; MAPA.actes = actes; MAPA.sel = sel;
     return `<div class="mapa-layout">
-      <figure class="mapa">${mapa(pins, { seleccionat: sel })}<figcaption>Mapa il·lustratiu, no a escala. Toca un lloc per veure què hi passa.</figcaption></figure>
-      <aside class="mes-panell">${l ? `<h3>${esc(l.nom)}</h3><p class="petit">${esc(l.adreca)} · <a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(l.adreca + ', Barcelona')}" target="_blank" rel="noopener">Com arribar</a></p>
-        ${actes.filter(a => a.lloc === sel).map(a => a.df ? `<a class="panell-llarg" href="${url(a)}">${ico(a.c)}<span><b>${esc(a.t)}</b><small>${fins(a.df)}</small></span></a>` : filaActe(a)).join('')}` : BUIT()}</aside>
+      <figure class="mapa"><div class="ag-mapa" role="region" aria-label="Mapa de la Sagrera amb els llocs on hi ha activitats"></div><figcaption>Toca un lloc per veure què hi passa · © OpenStreetMap</figcaption></figure>
+      <aside class="mes-panell" aria-live="polite">${panellLloc(sel, actes)}</aside>
     </div>`;
+  }
+  function panellLloc(sel, actes) {
+    const l = LLOCS[sel];
+    if (!l) return BUIT();
+    return `<h3>${esc(l.nom)}</h3><p class="petit">${esc(l.adreca)} · <a href="https://www.openstreetmap.org/directions?to=${l.ll.join('%2C')}" target="_blank" rel="noopener">Com arribar</a></p>
+      ${actes.filter(a => a.lloc === sel).map(a => a.df ? `<a class="panell-llarg" href="${url(a)}">${ico(a.c)}<span><b>${esc(a.t)}</b><small>${fins(a.df)}</small></span></a>` : filaActe(a)).join('')}`;
+  }
+
+  // Una sola instància de Leaflet: es desmunta abans de cada repintat i es torna a muntar si la vista és el mapa.
+  // Si els llocs no han canviat, es conserva l'enquadrament que havia triat la persona.
+  const MAPA = { m: null, marques: {}, pins: [], actes: [], sel: '', clau: '', vista: null };
+  function desmuntaMapa() {
+    if (!MAPA.m) return;
+    MAPA.vista = { centre: MAPA.m.getCenter(), zoom: MAPA.m.getZoom() };
+    MAPA.m.remove(); MAPA.m = null; MAPA.marques = {};
+  }
+  function triaLloc(id) {
+    E.llocSel = MAPA.sel = id;
+    Object.entries(MAPA.marques).forEach(([k, mk]) => mk.getElement()?.classList.toggle('actiu', k === id));
+    const p = $('#ag-contingut .mes-panell'); if (p) p.innerHTML = panellLloc(id, MAPA.actes);
+    desaURL();
+  }
+  function muntaMapa() {
+    const el = $('#ag-contingut .ag-mapa');
+    if (!el) return;
+    const clau = MAPA.pins.map(p => p.id).join(',');
+    const conserva = MAPA.vista && clau === MAPA.clau ? MAPA.vista : null;
+    MAPA.clau = clau;
+    const m = nouMapa(el, { zoomControl: true, zoomSnap: 0.5 }, LLOCS[MAPA.sel], mp => {
+      if (conserva) mp.setView(conserva.centre, conserva.zoom, { animate: false });
+      else if (MAPA.pins.length) mp.fitBounds(L.latLngBounds(MAPA.pins.map(p => p.ll)), { padding: [36, 36], maxZoom: 17, animate: false });
+      else mp.setView([41.4225, 2.1895], 15, { animate: false });
+    });
+    if (!m) return;
+    MAPA.m = m;
+    MAPA.pins.forEach(p => {
+      const etiqueta = `${p.nom}: ${p.n} ${p.n === 1 ? 'activitat' : 'activitats'}`;
+      const mk = L.marker(p.ll, { icon: iconaLloc(p.n, p.id === MAPA.sel), title: etiqueta, riseOnHover: true }).addTo(m)
+        .bindTooltip(esc(nomCurt(p.nom)), { direction: 'top', offset: [0, -16], className: 'ag-etiqueta' })
+        .on('click', () => triaLloc(p.id));
+      const ic = mk.getElement();
+      if (ic) { ic.setAttribute('role', 'button'); ic.setAttribute('aria-label', etiqueta); }
+      MAPA.marques[p.id] = mk;
+    });
   }
 
   // ---------- Pintat general ----------
@@ -346,7 +404,9 @@
     sincronitzaControls();
     pintaDestacats(); pintaEnCurs();
     const vistes = { llista: vistaLlista, setmana: vistaSetmana, mes: vistaMes, mapa: vistaMapa };
+    desmuntaMapa();
     $('#ag-contingut').innerHTML = vistes[E.vista]();
+    if (E.vista === 'mapa') muntaMapa();
     const passats = filtrats().filter(a => (a.df || a.d) < AVUI).reverse();
     $('#ag-passats-n').textContent = passats.length;
     $('#ag-passats-llista').innerHTML = passats.map(a => `<li><a href="${url(a)}"><span class="mini-data">${curta(a.d)}</span>${ico(a.c)}<span><b>${esc(a.t)}</b><small>${esc(lloc(a).nom)}</small></span></a></li>`).join('');
@@ -371,12 +431,6 @@
     else if ('baixaCat' in b.dataset) { const c = $('#ag-sub-cat').value; baixa(ACTES.filter(a => a.c === c && (a.df || a.d) >= AVUI), `agenda-${c.toLowerCase()}.ics`, `La Sagrerina · ${c}`); return; }
     else return;
     pinta();
-  });
-  arrel.addEventListener('click', e => {
-    const p = e.target.closest('.m-pin'); if (!p) return; E.llocSel = p.dataset.lloc; pinta();
-  });
-  arrel.addEventListener('keydown', e => {
-    const p = e.target.closest('.m-pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); E.llocSel = p.dataset.lloc; pinta(); $(`.m-pin[data-lloc="${E.llocSel}"]`)?.focus(); }
   });
   $('#ag-fam').addEventListener('change', e => { E.fam = e.target.checked; pinta(); });
   $('#ag-gratis').addEventListener('change', e => { E.gratis = e.target.checked; pinta(); });

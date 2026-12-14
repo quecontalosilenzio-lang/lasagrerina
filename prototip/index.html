@@ -6,7 +6,7 @@
 <title>La Sagrerina · El diari del barri de la Sagrera</title>
 <meta name="description" content="Mitjà de comunicació de proximitat de la Sagrera (Sant Andreu, Barcelona): actualitat, agenda, història i comerç del barri.">
 <meta name="theme-color" content="#403418">
-<meta property="og:title" content="LaSagrerina.com · Diari independent de La Sagrera">
+<meta property="og:title" content="LaSagrerina.com · Mitjà digital de La Sagrera">
 <meta property="og:image" content="img/og-portada.png">
 <!-- Prototip: a producció les fonts aniran autoallotjades (RGPD) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +79,15 @@
   </aside>
 </section>
 
+<!-- LA SAGRERINA ÉS MÉS QUE NOTÍCIES -->
+<section class="caixa mes-que" aria-labelledby="t-mes-que">
+  <div class="capcal-seccio">
+    <h2 class="titol-seccio" id="t-mes-que">Més que notícies <span class="ma">la fem entre tots</span></h2>
+    <a class="enllac-fletxa" href="qui-som.html">Qui som</a>
+  </div>
+  <div class="tres-potes" data-tres-potes></div>
+</section>
+
 <div class="caixa"><div class="sep-panot" role="presentation"></div></div>
 
 <!-- AGENDA -->
@@ -112,7 +121,7 @@
 </section>
 
 <!-- TAULER DEL BARRI I ENTITATS -->
-<section class="caixa tauler-seccio" aria-labelledby="t-tauler">
+<section class="caixa tauler-seccio" id="tauler" aria-labelledby="t-tauler">
   <div class="capcal-seccio">
     <h2 class="titol-seccio" id="t-tauler">El tauler del barri</h2>
     <a class="enllac-fletxa" href="mailto:lasagrerina@gmail.com?subject=Per%20al%20tauler%20del%20barri">Penja-hi el teu avís</a>
@@ -177,17 +186,13 @@
     </div>
   </div>
 
-  <div class="entitats-mur">
-    <h3>Les entitats que fan barri <span class="ma">i les que vindran!</span></h3>
+  <div class="entitats-mur" id="entitats">
+    <h3>Les entitats i els equipaments que fan barri <span class="ma">toca'n una!</span></h3>
+    <p class="petit">Què fa cada entitat, on és i totes les notícies que n'hem publicat.</p>
     <ul>
-      <li><a href="cerca.html?q=AVV">AVV de la Sagrera</a></li><li><a href="cerca.html?q=Sagrera%20Es%20Mou">La Sagrera Es Mou</a></li><li><a href="cerca.html?q=Torre">Torre de la Sagrera</a></li>
-      <li><a href="cerca.html?q=Barraca">Centre Cívic La Barraca</a></li><li><a href="cerca.html?q=Bostik">La Nau Bostik</a></li><li><a href="cerca.html?q=Càspita">Associació Càspita</a></li>
-      <li><a href="cerca.html?q=Espai%2030">Espai 30 – Ateneu Sagrerenc</a></li><li><a href="cerca.html?q=SAAC">SAAC</a></li><li><a href="cerca.html?q=Comissió">Comissió de festes</a></li>
-      <li><a href="cerca.html?q=Biblioteca">Biblioteca Maria Clotet</a></li><li><a href="cerca.html?q=ImpulSa">ImpulSa Dones</a></li><li><a href="cerca.html?q=DISA">DISA, Rebost solidari</a></li>
-      <li><a href="cerca.html?q=Mirada">Mirada de Dona</a></li><li><a href="cerca.html?q=Boges">Boges pel Ball</a></li><li><a href="cerca.html?q=PhotoSagrera">PhotoSagrera</a></li>
-      <li><a href="cerca.html?q=Locomotora">La Locomotora Negra</a></li><li><a href="cerca.html?q=Ca%20la%20Rosa">Menjador Ca la Rosa</a></li><li><a href="cerca.html?q=Felip">Mercat de Felip II</a></li>
-      <li><a href="cerca.html?q=CAP">CAP de la Sagrera</a></li><li class="mur-tu"><a href="proposa-acte.html">+ La teva entitat</a></li>
+      <li><a href="entitats.html?e=associacio-de-veins-i-veines-de-la-sagrera">AVV de la Sagrera</a></li><li><a href="entitats.html?e=la-sagrera-es-mou">La Sagrera Es Mou</a></li><li><a href="entitats.html?e=comissio-de-festes-de-la-sagrera">Comissió de festes</a></li><li><a href="entitats.html?e=drac-diables-i-gegants-de-la-sagrera">Diables i Gegants</a></li><li><a href="entitats.html?e=photosagrera">PhotoSagrera</a></li><li><a href="entitats.html?e=cia-gats-grup-amateur-de-teatre-de-la-sagrera">Cia GATS</a></li><li><a href="entitats.html?e=mirada-de-dona">Mirada de Dona</a></li><li><a href="entitats.html?e=sagrera-activa-associacio-de-comerciants-de-la-sagrera-saac">Comerciants (SAAC)</a></li><li><a href="entitats.html?e=casal-de-barri-comunitari-torre-de-la-sagrera">Torre de la Sagrera</a></li><li><a href="entitats.html?e=centre-civic-de-la-sagrera-la-barraca">CC La Barraca</a></li><li><a href="entitats.html?e=espai-30">Espai 30</a></li><li><a href="entitats.html?e=nau-bostik">Nau Bostik</a></li><li><a href="entitats.html?e=biblioteca-la-sagrera-marina-clotet">Biblioteca Marina Clotet</a></li><li><a href="entitats.html?e=espai-jove-garcilaso">Espai Jove Garcilaso</a></li><li class="mur-tu"><a href="entitats.html">Totes les entitats i equipaments →</a></li>
     </ul>
+    <p class="petit mur-font">Directori fet a partir de <a href="https://www.lasagrera.cat/entitats-de-la-sagrera/" target="_blank" rel="noopener">lasagrera.cat</a>, un projecte comunitari del barri.</p>
   </div>
 </section>
 
@@ -385,7 +390,7 @@
       <img class="pr-real" src="img/revista-215/p01.webp" alt="">
     </div>
     <div>
-      <p class="avantitol">La revista en paper</p>
+      <p class="avantitol">La revista en paper de l'AVV</p>
       <h2>Tota la Sagrera</h2>
       <p>Llegeix el darrer número o busca a l'hemeroteca: del 177 (2018) al 215, tots en un sol lloc.</p>
       <p class="botons"><a class="boto" href="revista.html#fulleja-215">Fulleja el núm. 215</a> <a class="boto boto-contorn" href="revista.html">Hemeroteca</a></p>
@@ -407,29 +412,13 @@
   </div>
 </section>
 
-<!-- QUI ESCRIU -->
-<section class="caixa escriuen" aria-labelledby="t-escriuen">
-  <h2 id="t-escriuen">Escriuen a La Sagrerina <span class="ma">veïns i veïnes, com tu</span></h2>
-  <ul class="escriuen-llista">
-    <li><span class="avatar" style="--sec:var(--c-sagrerencs)">CR</span>Cristina Raso<small>coordinació</small></li>
-    <li><span class="avatar" style="--sec:var(--c-opinio)">JP</span>Joan Pallarès-Personat<small>La Trabucada</small></li>
-    <li><span class="avatar" style="--sec:var(--c-historia)">JV</span>Jordi Vilagut<small>lletres</small></li>
-    <li><span class="avatar" style="--sec:var(--c-comerc)">RB</span>Rosa Batalla<small>llibres</small></li>
-    <li><span class="avatar" style="--sec:var(--c-actualitat)">XB</span>Xavier Basiana<small>fotografia</small></li>
-    <li><span class="avatar" style="--sec:var(--teula)">ER</span>Eulàlia Ribot<small>solidaritat</small></li>
-    <li><span class="avatar" style="--sec:var(--c-revista)">QT</span>Quim Terré</li>
-    <li><span class="avatar" style="--sec:var(--c-agenda)">ÀT</span>Àngels Turné</li>
-    <li class="escriuen-tu"><a href="mailto:lasagrerina@gmail.com?subject=Vull%20escriure%20a%20La%20Sagrerina"><span class="avatar">+</span>I tu?<small>escriu-nos</small></a></li>
-  </ul>
-</section>
-
 <!-- SUPORT -->
 <section class="suport" id="suport" aria-labelledby="t-suport">
   <div class="caixa suport-dins">
     <div>
       <p class="avantitol">Independent · Sense ànim de lucre</p>
       <h2 id="t-suport">La Sagrerina és del barri. Ajuda'ns a fer-la créixer.</h2>
-      <p>Som un grup de voluntaris de l'AVV de la Sagrera. Amb una aportació anual ens ajudes a mantenir el diari, la web i la revista en paper. <a href="suport.html" style="color:#fff;text-decoration:underline">Com funciona</a></p>
+      <p>La fem veïns i veïnes, de manera voluntària. Amb una aportació anual ens ajudes a mantenir La Sagrerina viva i oberta a tothom. <a href="suport.html" style="color:#fff;text-decoration:underline">Com funciona</a></p>
     </div>
     <div class="suport-caixa">
       <div class="imports" role="radiogroup" aria-label="Import anual">

@@ -2,7 +2,7 @@
    - Pàgines: primer la xarxa (sempre el més nou) i, si no n'hi ha, la còpia desada o la pàgina «sense connexió».
    - Estils, scripts i icones: desats en instal·lar, s'actualitzen en segon pla.
    - Fotos i tipografies: es desen a mesura que es veuen (fins a un límit), per poder llegir sense connexió. */
-const VERSIO = 'sagrerina-v8';
+const VERSIO = 'sagrerina-v9';
 const NUCLI = `${VERSIO}-nucli`;
 const FOTOS = `${VERSIO}-fotos`;
 const MAX_FOTOS = 150;
@@ -10,7 +10,7 @@ const MAX_FOTOS = 150;
 const PRECARREGA = [
   './', 'index.html', 'noticia.html', 'agenda.html', 'acte.html', 'seccio.html', 'historia.html', 'sagrerencs.html',
   'revista.html', 'qui-som.html', 'cerca.html', 'suport.html', 'proposa-acte.html', 'sense-connexio.html', '404.html',
-  'estil.css', 'comuns.js', 'app.js', 'agenda.js', 'agenda-dades.js', 'revistes-dades.js', 'articles-dades.js', 'noticia.js', 'arxiu.js', 'plans.js', 'concurs.js', 'ruta.js', 'revista-visor.js', 'plans.html', 'concurs.html', 'ruta.html', 'manifest.webmanifest',
+  'estil.css', 'comuns.js', 'app.js', 'agenda.js', 'agenda-dades.js', 'revistes-dades.js', 'articles-dades.js', 'noticia.js', 'arxiu.js', 'plans.js', 'concurs.js', 'ruta.js', 'revista-visor.js', 'plans.html', 'concurs.html', 'ruta.html', 'manifest.webmanifest', 'entitats.html', 'entitats.js', 'directori-dades.js', 'img/sagrerina-logo-color.svg',
   'img/favicon.ico', 'img/icona-32.png', 'img/icona-180.png', 'img/icona-192.png', 'img/icona-512.png', 'img/tota-sagrera.png',
 ];
 
@@ -61,12 +61,13 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Estils, scripts i fulls de tipografies: es dona el desat i s'actualitza en segon pla
-  if (url.origin === location.origin || url.hostname === 'fonts.googleapis.com') {
+  // Estils, scripts, fulls de tipografies i Leaflet (mapes): es dona el desat i s'actualitza en segon pla.
+  // Sense connexió, si Leaflet no és a la memòria, les pàgines mostren un avís amb l'adreça en lloc del mapa.
+  if (url.origin === location.origin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'unpkg.com') {
     e.respondWith(
       caches.match(req).then(desat => {
         const xarxa = fetch(req).then(r => {
-          if (r.ok) { const copia = r.clone(); caches.open(NUCLI).then(c => c.put(req, copia)); }
+          if (r.ok || r.type === 'opaque') { const copia = r.clone(); caches.open(NUCLI).then(c => c.put(req, copia)); }
           return r;
         }).catch(() => desat);
         return desat || xarxa;

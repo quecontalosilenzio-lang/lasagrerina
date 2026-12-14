@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entitats i equipaments · LaSagrerina.com</title>
+<meta name="description" content="Les entitats i els equipaments de la Sagrera, amb les seves notícies a La Sagrerina.">
+<meta name="theme-color" content="#403418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body data-pagina="entitats" class="sec-sagrerencs">
+<script src="comuns.js"></script>
+
+<main id="contingut">
+<header class="seccio-cap">
+  <div class="caixa">
+    <div>
+      <p class="avantitol">Fem barri</p>
+      <h1>Entitats i equipaments</h1>
+      <p>Les associacions, colles, clubs i equipaments que fan bategar la Sagrera. Toca'n un per saber què fa, on és i què n'hem explicat a La Sagrerina.</p>
+    </div>
+    <div class="illus" aria-hidden="true"><svg><use href="#lupa-barri"/></svg></div>
+  </div>
+</header>
+<section class="caixa directori" style="margin-top:2rem">
+  <div class="dir-controls">
+    <div class="xips" role="group" aria-label="Tipus" data-dir-tipus>
+      <button type="button" data-t="" aria-pressed="true">Tot</button><button type="button" data-t="e" aria-pressed="false">Entitats</button><button type="button" data-t="q" aria-pressed="false">Equipaments</button>
+    </div>
+    <label class="arxiu-cerca"><span class="visualment-amagat">Cerca una entitat</span><svg aria-hidden="true"><use href="#i-cerca"/></svg><input type="search" data-dir-q placeholder="Cerca: teatre, Espai 30, gegants…"></label>
+  </div>
+  <div class="xips dir-etiquetes" role="group" aria-label="Temes" data-dir-et></div>
+  <div class="dir-layout">
+    <ul class="dir-llista" data-dir-llista aria-live="polite"></ul>
+    <aside class="dir-fitxa" data-dir-fitxa aria-live="polite"></aside>
+  </div>
+  <p class="dir-font">Directori elaborat a partir de <a href="https://www.lasagrera.cat/entitats-de-la-sagrera/" target="_blank" rel="noopener">lasagrera.cat</a>, un projecte comunitari del barri. Hi trobaràs els contactes de cada entitat. Hi falta la teva? <a href="proposa-acte.html">Explica'ns-ho</a>.</p>
+</section>
+</main>
+<script src="articles-dades.js"></script>
+<script src="directori-dades.js"></script>
+<script src="app.js"></script>
+<script src="entitats.js"></script>
+</body>
+</html>

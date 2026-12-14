@@ -193,9 +193,10 @@
       ['Passeig per la història: ruta a peu per 10 racons', 'ruta.html', 'Ruta'],
       ['Quant saps de la Sagrera? Posa\'t a prova', 'concurs.html', 'Concurs']]],
     ['opinio', 'seccio.html?s=opinio', "L'article", 'opinio', [
-      ['La Trabucada: Pirateria al segle XXI', 'noticia.html?id=18421', '6 des.'],
-      ['La Trabucada: Els bàrbars de Brussel·les', 'noticia.html?id=18337', '29 nov.'],
-      ['Obres il·luminades', 'noticia.html?id=18416', '4 des.']]],
+      ['Descobrim els espais i les entitats del barri', 'seccio.html?s=xdins', 'XDINS'],
+      ['Cada dissabte, de Joan Pallarès-Personat', 'seccio.html?s=trabucada', 'La Trabucada'],
+      ['Relats, reflexions i mirades sobre el barri', 'seccio.html?s=safareig', 'El Safareig'],
+      ['La Sagrera es mou per les lletres', 'seccio.html?s=lletres', 'Lletres']]],
     ['sagrerencs', 'sagrerencs.html', 'Sagrerencs', 'sagrerencs', [
       ['Carme Terré: quaranta anys fent comunitat', 'noticia.html?id=18501', '11 des.'],
       ['Ens ha deixat Consol Rovira, l\'àvia de la Sagrera', 'noticia.html?id=17339', '23 set.'],
@@ -218,11 +219,11 @@
   const avui = new Date().toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const avuiTxt = avui.charAt(0).toUpperCase() + avui.slice(1);
 
-  // Logo original: la Sagrerina (isotip) + LaSagrerina.com + Diari independent de La Sagrera
+  // Logo original: la Sagrerina (isotip) + LaSagrerina.com + Mitjà digital de La Sagrera
   const logo = (etiqueta, mida = '') => `
-    <a href="index.html" class="logo ${mida}" aria-label="LaSagrerina.com, Diari independent de La Sagrera. Inici">
+    <a href="index.html" class="logo ${mida}" aria-label="LaSagrerina.com, Mitjà digital de La Sagrera. Inici">
       <span class="logo-isotip" aria-hidden="true"></span>
-      <${etiqueta} class="logo-text"><span class="logo-nom">LaSagrerina<i>.com</i></span><span class="logo-lema">Diari independent de La Sagrera</span></${etiqueta}>
+      <${etiqueta} class="logo-text"><span class="logo-nom">LaSagrerina<i>.com</i></span><span class="logo-lema">Mitjà digital de La Sagrera</span></${etiqueta}>
     </a>`;
 
   const capcalera = `
@@ -288,12 +289,12 @@
   <div class="caixa peu-dins">
     <div class="peu-marca">
       ${logo('p')}
-      <p>Mitjà de comunicació de proximitat de la Comissió de l'Associació de Veïns i Veïnes de la Sagrera.</p>
+      <p>Mitjà digital de proximitat de la Sagrera, fet per veïns i veïnes. <span class="peu-nota">La revista en paper <i>Tota la Sagrera</i> l'edita l'Associació de Veïns i Veïnes de la Sagrera.</span></p>
       <p>Torre de la Sagrera · Berenguer de Palou, 64-66 · 08027 Barcelona</p>
     </div>
     <nav aria-label="Seccions del peu">
       <h2>Seccions</h2>
-      <ul><li><a href="seccio.html">Actualitat</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="historia.html">Història</a></li><li><a href="sagrerencs.html">Sagrerencs</a></li><li><a href="index.html#comerc">Comerç</a></li><li><a href="revista.html">Revista</a></li></ul>
+      <ul><li><a href="seccio.html">Actualitat</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="historia.html">Història</a></li><li><a href="sagrerencs.html">Sagrerencs</a></li><li><a href="entitats.html">Entitats</a></li><li><a href="index.html#comerc">Comerç</a></li><li><a href="revista.html">Revista</a></li></ul>
     </nav>
     <nav aria-label="La Sagrerina">
       <h2>La Sagrerina</h2>
@@ -327,13 +328,30 @@
   const intro = root.classList.contains('carregant') ? `
 <div class="intro" aria-hidden="true">
   <div class="intro-panot"></div>
-  <div class="intro-logo"><span class="logo-isotip"></span><p><b>LaSagrerina<i>.com</i></b><span>Diari independent de La Sagrera</span></p></div>
+  <div class="intro-logo"><span class="logo-isotip"></span><p><b>LaSagrerina<i>.com</i></b><span>Mitjà digital de La Sagrera</span></p></div>
 </div>` : '';
 
   document.body.insertAdjacentHTML('afterbegin', sprite + intro + capcalera);
 
+  // Les tres potes de La Sagrerina (portada i Qui som): és molt més que notícies
+  const TRES_POTES = [
+    ['actualitat', 'pont', 'Periodisme de proximitat', 'Expliquem què passa al barri: els carrers, el comerç, els equipaments i la vida de cada dia. Informació propera, contrastada i signada, feta des d’aquí.',
+      [['Actualitat', 'seccio.html'], ['Agenda', 'agenda.html'], ['Dades del barri', 'index.html#dades']]],
+    ['sagrerencs', 'lupa-barri', 'Participació i vida associativa', 'Les entitats, els equipaments i els veïns hi tenen veu. Obrim les portes dels espais amb XDINS, pengem els avisos al tauler i fem La Sagrerina entre tots.',
+      [['XDINS', 'seccio.html?s=xdins'], ['El tauler', 'index.html#tauler'], ['Entitats', 'index.html#entitats'], ['Fes-la teva', 'index.html#fes-la-teva']]],
+    ['historia', 'pegaso', 'Memòria, cultura i identitat', 'Recuperem la història de la Sagrera: les fàbriques, la Pegaso, les festes i les persones que han fet barri. Perquè saber d’on venim també és fer comunitat.',
+      [['Història', 'historia.html'], ['Sagrerencs', 'sagrerencs.html'], ['La ruta a peu', 'ruta.html']]],
+  ];
+  const tresPotes = () => TRES_POTES.map(([sec, dib, tit, txt, enll]) => `
+    <article class="pota" style="--sec:var(--c-${sec})">
+      <span class="pota-dib" aria-hidden="true"><svg><use href="#${dib}"/></svg></span>
+      <h3>${tit}</h3><p>${txt}</p>
+      <p class="pota-enll">${enll.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</p>
+    </article>`).join('');
+
   document.addEventListener('DOMContentLoaded', () => {
     document.body.insertAdjacentHTML('beforeend', peu + barraInferior);
+    document.querySelectorAll('[data-tres-potes]').forEach(el => { el.innerHTML = tresPotes(); });
 
     // ================= MICROINTERACCIONS =================
     const poc = matchMedia('(prefers-reduced-motion: reduce)').matches;

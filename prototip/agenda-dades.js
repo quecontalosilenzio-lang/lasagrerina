@@ -2,14 +2,15 @@
 // Hores: la web actual guarda algunes hores amb 12 h de desfasament (zona horària mal configurada).
 // Aquí s'han corregit amb l'hora que diu la mateixa descripció de l'acte ("A les 16 h"…) — camp «nota».
 window.LLOCS = {
-  torre:      { nom: 'Torre de la Sagrera', adreca: 'Berenguer de Palou, 64-66', x: 300, y: 250 },
-  barraca:    { nom: 'Centre Cívic La Barraca', adreca: 'Martí Molins, 29', x: 430, y: 300 },
-  biblioteca: { nom: 'Biblioteca La Sagrera-Maria Clotet', adreca: 'Camp del Ferro, 1-3', x: 215, y: 170 },
-  bostik:     { nom: 'Nau Bostik', adreca: 'Ferran Turné, 1-11', x: 560, y: 175 },
-  espai30:    { nom: 'Espai 30 – Ateneu Sagrerenc', adreca: "Hondures, 30", x: 470, y: 400 },
-  felip:      { nom: 'Mercat de Felip II', adreca: 'Felip II, 118', x: 370, y: 115 },
-  elx:        { nom: "Jardins d'Elx", adreca: "Plaça dels Jardins d'Elx", x: 250, y: 360 },
-  altres:     { nom: 'Altres llocs', adreca: '', x: 640, y: 420 },
+  // ll: [lat, lon] reals (OpenStreetMap / Nominatim, edifici o equipament de l'adreça). «altres» no té lloc i no surt al mapa.
+  torre:      { nom: 'Torre de la Sagrera', adreca: 'Berenguer de Palou, 64-66', ll: [41.42380, 2.19204] },
+  barraca:    { nom: 'Centre Cívic La Barraca', adreca: 'Martí Molins, 29', ll: [41.42394, 2.18920] },
+  biblioteca: { nom: 'Biblioteca La Sagrera-Marina Clotet', adreca: 'Josep Soldevila, 9', ll: [41.42561, 2.19374] },
+  bostik:     { nom: 'Nau Bostik', adreca: 'Ferran Turné, 1-11', ll: [41.42428, 2.19292] },
+  espai30:    { nom: 'Espai 30 – Ateneu Sagrerenc', adreca: "Hondures, 30", ll: [41.42004, 2.19025] },
+  felip:      { nom: 'Mercat de Felip II', adreca: 'Felip II, 118', ll: [41.42223, 2.18529] },
+  elx:        { nom: "Jardins d'Elx", adreca: "Plaça dels Jardins d'Elx", ll: [41.42347, 2.18799] },
+  altres:     { nom: 'Altres llocs', adreca: '' },
 };
 window.ACTES = [
  {
@@ -102,7 +103,7 @@ window.ACTES = [
   "c": "Xerrades",
   "lloc": "biblioteca",
   "sala": "",
-  "org": "Biblioteca La Sagrera – Maria Clotet",
+  "org": "Biblioteca La Sagrera – Marina Clotet",
   "preu": "Gratuït",
   "public": "Tothom",
   "insc": false,
@@ -182,7 +183,7 @@ window.ACTES = [
   "c": "Xerrades",
   "lloc": "biblioteca",
   "sala": "",
-  "org": "Biblioteca La Sagrera – Maria Clotet",
+  "org": "Biblioteca La Sagrera – Marina Clotet",
   "preu": "Gratuït",
   "public": "Tothom",
   "insc": false,
@@ -202,7 +203,7 @@ window.ACTES = [
   "c": "Infantil",
   "lloc": "biblioteca",
   "sala": "",
-  "org": "Biblioteca La Sagrera – Maria Clotet",
+  "org": "Biblioteca La Sagrera – Marina Clotet",
   "preu": "Gratuït",
   "public": "Famílies",
   "insc": false,
