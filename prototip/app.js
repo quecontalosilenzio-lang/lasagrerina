@@ -65,8 +65,21 @@ if (document.getElementById('ap-avui') && window.ACTES) {
     `<a href="${url(a)}">${icona(a.c)}<b>${esc(a.t.split(':')[0])}</b><small>fins al ${data(a.df).getDate()} ${MESOS_CURTS[data(a.df).getMonth()]}</small></a>`).join('') : '';
 }
 
-// ---------- Teletip: es duplica el contingut perquè el bucle sigui continu ----------
+// ---------- Teletip: es fa amb els actes d'avui (o els pròxims) i es duplica perquè el bucle sigui continu ----------
 const pista = document.querySelector('.cinta-pista');
+if (pista && window.ACTES) {
+  const escC = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DIES_CINTA = ['Dg', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds'];
+  const ordre = (a, b) => (a.d + (a.totDia ? '99' : a.h)).localeCompare(b.d + (b.totDia ? '99' : b.h));
+  const avui = ACTES.filter(a => !a.df && a.d === AVUI).sort(ordre);
+  const propers = avui.length ? avui : ACTES.filter(a => !a.df && a.d > AVUI).sort(ordre).slice(0, 5);
+  const et = document.querySelector('.cinta-etiqueta');
+  if (et && !avui.length) et.textContent = 'Pròximament';
+  pista.innerHTML = propers.map(a => {
+    const quan = avui.length ? a.h : `${DIES_CINTA[new Date(a.d + 'T12:00:00').getDay()]} ${+a.d.slice(8, 10)}`;
+    return `<a href="acte.html?id=${encodeURIComponent(a.id)}" data-acte="${escC(a.id)}"><b>${escC(quan)}</b> ${escC(a.t)}${a.l ? ' · ' + escC(a.l) : ''}</a>`;
+  }).join('') || '<a href="agenda.html">Consulta l\'agenda del barri</a>';
+}
 if (pista) {
   const copia = pista.innerHTML;
   pista.insertAdjacentHTML('beforeend', copia);
@@ -232,21 +245,14 @@ if (hemeroteca && window.REVISTES) {
   REVISTES.forEach(r => (perAny[r.any] ||= []).push(r));
   hemeroteca.innerHTML = Object.keys(perAny).sort((a, b) => b - a).map(any => `
     <section class="prestatge"><h2>${any}</h2><div class="lleixa">
-      ${perAny[any].map(r => `<a class="coberta${r.pdf ? '' : ' pendent-pdf'}${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? ' amb-portada' : ''}" href="${r.pdf || '#'}"${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? ` data-fulleja="${r.num}"` : ''}${r.pdf ? ' target="_blank" rel="noopener"' : ''} aria-label="Tota la Sagrera número ${r.num}, ${r.mes} ${r.any}${r.pdf ? ' (PDF)' : ', enllaç pendent'}">
-        ${window.VISOR_NUMEROS && VISOR_NUMEROS[r.num] ? `<img class="c-portada" src="img/revista-${r.num}/p01.webp" alt="">` : ''}<span class="c-cap">Tota la Sagrera</span><span class="c-num">${r.num}</span><span class="c-mes">${r.mes}</span>
-        <img src="img/tota-sagrera.png" alt=""><svg class="c-pdf" aria-hidden="true"><use href="#i-pdf"/></svg></a>`).join('')}
+      ${perAny[any].map(r => { const visor = window.VISOR_NUMEROS && VISOR_NUMEROS[r.num], tag = r.pdf || visor ? 'a' : 'div';
+        // Sense PDF ni visor no hi ha enllaç: es mostra «Pendent de digitalització»
+        return `<${tag} class="coberta${r.pdf ? '' : ' pendent-pdf'}${visor ? ' amb-portada' : ''}"${tag === 'a' ? ` href="${r.pdf || 'revista.html#fulleja-' + r.num}"` : ' role="img"'}${visor ? ` data-fulleja="${r.num}"` : ''}${r.pdf ? ' target="_blank" rel="noopener"' : ''} aria-label="Tota la Sagrera número ${r.num}, ${r.mes} ${r.any}${r.pdf ? ' (PDF)' : ', pendent de digitalització'}">
+        ${visor ? `<img class="c-portada" src="img/revista-${r.num}/p01.webp" alt="">` : ''}<span class="c-cap">Tota la Sagrera</span><span class="c-num">${r.num}</span><span class="c-mes">${r.mes}</span>
+        <img src="img/tota-sagrera.png" alt=""><svg class="c-pdf" aria-hidden="true"><use href="#i-pdf"/></svg></${tag}>`; }).join('')}
     </div></section>`).join('');
 }
 
-// ---------- Cerca: ressalta el terme ----------
-const resultats = document.getElementById('resultats');
-if (resultats) {
-  const q = new URLSearchParams(location.search).get('q') || 'Pegaso';
-  document.querySelectorAll('.cerca-terme').forEach(e => (e.textContent = q));
-  const input = document.getElementById('q-gran'); if (input) input.value = q;
-  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  resultats.querySelectorAll('h3, p:not(.meta)').forEach(el => (el.innerHTML = el.innerHTML.replace(re, '<mark>$1</mark>')));
-}
 
 // ---------- Botó d'imprimir ----------
 document.querySelectorAll('[data-imprimeix]').forEach(b => b.addEventListener('click', () => print()));
@@ -285,3 +291,20 @@ document.querySelectorAll('a.cartell').forEach(c => c.addEventListener('click', 
   const href = c.getAttribute('href');
   setTimeout(() => { if (/^mailto:/.test(href)) { location.href = href; tira.classList.remove('arrencant'); tira.classList.add('arrencada'); } else location.href = href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 950);
 }));
+
+// ---------- Fes-la teva: sense servidor encara, prepara un correu a la redacció ----------
+const formFes = document.getElementById('form-fes');
+if (formFes) {
+  const avisAct = formFes.querySelector('.form-activitat');
+  formFes.tipus.addEventListener('change', () => (avisAct.hidden = formFes.tipus.value !== 'activitat'));
+  formFes.addEventListener('submit', e => {
+    e.preventDefault();
+    const r = [...formFes.querySelectorAll('[required]')].find(x => !x.checkValidity());
+    if (r) { r.reportValidity(); return; }
+    const tipus = formFes.tipus.selectedOptions[0].textContent;
+    const mailto = `mailto:lasagrerina@gmail.com?subject=${encodeURIComponent('Fes-la teva: ' + tipus.toLowerCase())}&body=${encodeURIComponent(formFes.text.value + '\n\nContacte: ' + formFes.mail.value)}`;
+    formFes.querySelector('.gracies').hidden = false;
+    location.href = mailto;
+  });
+}
+

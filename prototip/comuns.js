@@ -201,7 +201,7 @@
       ['Carme Terré: quaranta anys fent comunitat', 'noticia.html?id=18501', '11 des.'],
       ['Ens ha deixat Consol Rovira, l\'àvia de la Sagrera', 'noticia.html?id=17339', '23 set.'],
       ["Medalla d'Honor per a Antònia Luengo", 'noticia.html?id=14068', '11 nov. 2025']]],
-    ['comerc', 'index.html#comerc', 'Comerç', 'comerc', [
+    ['comerc', 'seccio.html?s=comerc', 'Comerç', 'comerc', [
       ['Bauhaus obre a la Meridiana', 'noticia.html?id=18489', '10 des.'],
       ["L'artesania arriba al Mercat de Felip II", 'agenda.html', 'Ds 12'],
       ['El Mercat de Felip II fa 60 anys', 'noticia.html?id=15461', '21 març']]],
@@ -294,7 +294,7 @@
     </div>
     <nav aria-label="Seccions del peu">
       <h2>Seccions</h2>
-      <ul><li><a href="seccio.html">Actualitat</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="historia.html">Història</a></li><li><a href="sagrerencs.html">Sagrerencs</a></li><li><a href="entitats.html">Entitats</a></li><li><a href="index.html#comerc">Comerç</a></li><li><a href="revista.html">Revista</a></li></ul>
+      <ul><li><a href="seccio.html">Actualitat</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="historia.html">Història</a></li><li><a href="sagrerencs.html">Sagrerencs</a></li><li><a href="entitats.html">Entitats</a></li><li><a href="seccio.html?s=comerc">Comerç</a></li><li><a href="revista.html">Revista</a></li></ul>
     </nav>
     <nav aria-label="La Sagrerina">
       <h2>La Sagrerina</h2>
@@ -306,7 +306,7 @@
     </nav>
         <nav aria-label="Legal">
       <h2>Legal</h2>
-      <ul><li><a href="#">Avís legal</a></li><li><a href="#">Privacitat</a></li><li><a href="#">Cookies</a></li></ul>
+      <ul><li>Avís legal <small>(pendent)</small></li><li>Privacitat <small>(pendent)</small></li><li>Cookies <small>(pendent)</small></li></ul>
       <p class="petit">Aquesta web no fa servir galetes de seguiment.</p>
     </nav>
   </div>
@@ -331,7 +331,10 @@
   <div class="intro-logo"><span class="logo-isotip"></span><p><b>LaSagrerina<i>.com</i></b><span>Mitjà digital de La Sagrera</span></p></div>
 </div>` : '';
 
-  document.body.insertAdjacentHTML('afterbegin', sprite + intro + capcalera);
+  // Avís de demostració: a totes les pàgines, es pot tancar durant la sessió
+  const avisDemo = sessionStorage.getItem('sagrerina-demo-vist') ? '' : `<div class="avis-demo" role="note"><p><span class="demo-llarg">Estàs veient una <b>demostració</b> de la nova web. Algunes dades són d'exemple i els formularis encara no envien res directament.</span><span class="demo-curt"><b>Demostració</b>: dades d'exemple, els formularis no envien res.</span></p><button type="button" aria-label="Amaga l'avís de demostració">×</button></div>`;
+  document.body.insertAdjacentHTML('afterbegin', sprite + intro + avisDemo + capcalera);
+  document.querySelector('.avis-demo button')?.addEventListener('click', e => { sessionStorage.setItem('sagrerina-demo-vist', '1'); e.target.closest('.avis-demo').remove(); });
 
   // Les tres potes de La Sagrerina (portada i Qui som): és molt més que notícies
   const TRES_POTES = [

@@ -22,43 +22,21 @@
     <p class="avantitol">Cerca</p>
     <form class="cerca-gran" action="cerca.html" role="search">
       <label for="q-gran" class="visualment-amagat">Què busques?</label>
-      <input id="q-gran" name="q" type="search" value="Pegaso">
+      <input id="q-gran" name="q" type="search" autocomplete="off">
       <button class="boto" type="submit"><svg aria-hidden="true"><use href="#i-cerca"/></svg> Cerca</button>
     </form>
-    <p class="meta" style="margin-top:1rem"><b>23 resultats</b> per a «<span class="cerca-terme">Pegaso</span>»</p>
+    <p class="meta" id="cerca-recompte" role="status" style="margin-top:1rem"></p>
   </div>
   <div class="cerca-cos">
-    <aside class="filtres" aria-label="Filtra els resultats">
-      <h2>Secció</h2>
-      <label><span style="color:var(--tinta)"><input type="radio" name="f" checked> Totes</span><span>23</span></label>
-      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Història</span><span>14</span></label>
-      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Actualitat</span><span>6</span></label>
-      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Agenda</span><span>2</span></label>
-      <label><span style="color:var(--tinta)"><input type="radio" name="f"> Revista</span><span>1</span></label>
-    </aside>
-    <div id="resultats">
-    <article class="resultat sec-historia"><a href="noticia.html?id=18022" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/11/pegaso3_destacada-1024x660.jpg" alt="">
-      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (i VII)</h3><p>Amb aquesta nova entrega, la…</p><p class="meta">14 de novembre · Joan Pallarès-Personat</p></div></a></article>
-    <article class="resultat sec-historia"><a href="noticia.html?id=17699" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/050616arxiupegaso-20-568becb31.jpg" alt="">
-      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (V)</h3><p>Continuant amb la història d’ENASA, una peça clau del…</p><p class="meta">3 de novembre · Joan Pallarès-Personat</p></div></a></article>
-    <article class="resultat sec-historia"><a href="noticia.html?id=17082" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/09/Porta-pegaso-1024x724.jpg" alt="">
-      <div><span class="etiqueta">Història</span><h3>Els dijous d&#x27;estiu (X): la porta del parc de la Pegaso</h3><p>Carrer Gran de la Sagrera, 179. L’antiga fàbrica d’automòbils i motors d’aviació, La Hispano Suiza, a La Sagrera des de 1911, propietat de diversos socis i que avui…</p><p class="meta">3 de setembre · Joan Pallarès</p></div></a></article>
-    <article class="resultat sec-historia"><a href="noticia.html?id=17520" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/La-Hispano-Suiza-1915-1024x761.jpg" alt="">
-      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (II)</h3><p>L’empresa La Hispano Suiza Fabrica de Automoviles SA, f</p><p class="meta">22 d’octubre · Joan Pallarès-Personat</p></div></a></article>
-    <article class="resultat sec-historia"><a href="noticia.html?id=17491" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2026/10/534773_10150768797257375_1726086327_n_destacad.jpg" alt="">
-      <div><span class="etiqueta">Història</span><h3>40 anys del parc de la Pegaso. (I)</h3><p>En les obres del parc de la Pegaso, Josep…</p><p class="meta">20 d’octubre · Joan Pallarès-Personat</p></div></a></article>
-    <article class="resultat sec-historia"><a href="noticia.html?id=6226" style="display:contents">
-      <img class="foto" loading="lazy" src="https://lasagrerina.com/wp-content/uploads/2020/01/pegaso.jpeg" alt="">
-      <div><span class="etiqueta">Història</span><h3>Terrenys de la Pegaso</h3><p>La gran zona verda del barri de la Sagrera és el parc de la Pegaso, un terreny dedicat antigament a l’ús fabril i reconvertit, gràcies a l’acció veïnal, en uns jardins…</p><p class="meta">14 de gener 2020 · L’antiga fàbrica</p></div></a></article>
-      <nav class="paginacio" aria-label="Pàgines"><span aria-current="page">1</span><a href="#">2</a><a href="#">3</a><a href="#">Següent →</a></nav>
-    </div>
+    <nav class="filtres" id="cerca-filtres" aria-label="Filtra els resultats"></nav>
+    <div id="resultats"></div>
   </div>
 </main>
+<script src="articles-dades.js"></script>
+<script src="agenda-dades.js"></script>
+<script src="directori-dades.js"></script>
+<script src="revistes-dades.js"></script>
+<script src="cerca.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

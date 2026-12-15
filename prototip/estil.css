@@ -785,7 +785,7 @@ main:not(:has(.suport:last-child)) + .peu .horitzo, .peu.sense-suport .horitzo {
 .coberta img { width: 46%; margin: auto auto .3rem; opacity: .9; }
 .coberta .c-pdf { position: absolute; right: .5rem; bottom: .5rem; width: 18px; height: 18px; color: var(--taronja); }
 .coberta.pendent-pdf { opacity: .55; }
-.coberta.pendent-pdf::after { content: "Enllaç pendent"; position: absolute; left: 0; right: 0; bottom: 38%; text-align: center; font-size: .65rem; font-weight: 700; background: var(--groc); color: var(--negre); padding: .2rem; rotate: -8deg; }
+.coberta.pendent-pdf::after { content: "Pendent de digitalització"; position: absolute; left: 0; right: 0; bottom: 38%; text-align: center; font-size: .65rem; font-weight: 700; background: var(--groc); color: var(--negre); padding: .2rem; rotate: -8deg; }
 .revista-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; margin-top: 2rem; }
 .revista-intro img { width: 140px; }
 
@@ -2150,3 +2150,31 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 }
 .col-cap .segell, .col-explica .segell { justify-self: start; align-self: flex-start; }
 .entitats-mur .mur-font a { all: unset; color: var(--enllac); text-decoration: underline; cursor: pointer; }
+
+
+/* ===== Auditoria: demo, cerca real, no trobat, activitat passada ===== */
+.avis-demo { display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .45rem 1rem; background: var(--negre); color: #f1e8d6; font-size: .82rem; line-height: 1.35; text-align: center; }
+.avis-demo p { margin: 0; }
+.avis-demo b { color: var(--groc); }
+.avis-demo button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.avis-demo button:hover { background: rgba(255,255,255,.12); }
+.filtres .filtre-cerca { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; font-size: .95rem; border-bottom: 1px solid var(--linia); color: var(--tinta); text-decoration: none; }
+.filtres .filtre-cerca span + span { color: var(--gris); font-size: .85rem; }
+.filtres .filtre-cerca[aria-current] { font-weight: 800; color: var(--teula-text); }
+.cerca-buida { padding: 1.5rem 0; }
+.cerca-buida .xips, .no-trobat .xips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.xip { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--linia); border-radius: 999px; background: var(--superficie); color: var(--tinta); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.xip:hover { border-color: var(--tinta); }
+.resultat-sense-foto { display: block; background: var(--fons-2); aspect-ratio: 3/2; border-radius: 6px; }
+.no-trobat { padding-block: clamp(2.5rem, 7vw, 5rem); max-width: 60ch; }
+.no-trobat h1 { font: 800 clamp(1.8rem, 5vw, 2.6rem)/1.1 var(--serif); margin: .3rem 0 1rem; }
+.no-trobat p { color: var(--text-2); }
+.avis-passat { margin: 0 0 1.2rem; padding: .8rem 1rem; border-left: 5px solid var(--teula); background: var(--fons-2); border-radius: 6px; }
+.form-demo { color: var(--gris); margin: 0; }
+.form-activitat { margin: 0; padding: .6rem .8rem; background: var(--fons-2); border-radius: 6px; }
+.peu nav[aria-label="Legal"] small { color: var(--gris); }
+@media (max-width: 720px) {
+  .filtres .filtre-cerca { flex: none; border: 1px solid var(--linia); border-radius: 999px; padding: .35rem .8rem; gap: .4rem; }
+}
+.avis-demo .demo-curt { display: none; }
+@media (max-width: 720px) { .avis-demo { padding-block: .2rem; font-size: .78rem; } .avis-demo .demo-llarg { display: none; } .avis-demo .demo-curt { display: inline; } }

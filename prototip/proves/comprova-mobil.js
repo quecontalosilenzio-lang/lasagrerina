@@ -1,10 +1,10 @@
-﻿// Prova repetible de la portada a 390 Ã— 844 (mateix mÃ¨tode que l'auditoria de Codex Astra):
-// posicions amb getBoundingClientRect().top des de l'inici de la pÃ gina, menÃº mÃ²bil amb teclat
-// i contrast amb la fÃ³rmula de luminÃ ncia relativa (WCAG) sobre els colors d'estil.css.
+// Prova repetible de la portada a 390 × 844 (mateix mètode que l'auditoria de Codex Astra):
+// posicions amb getBoundingClientRect().top des de l'inici de la pàgina, menú mòbil amb teclat
+// i contrast amb la fórmula de luminància relativa (WCAG) sobre els colors d'estil.css.
 //
-// Ãšs:  node proves/comprova-mobil.js [URL base]
+// Ús:  node proves/comprova-mobil.js [URL base]
 // Per defecte: http://localhost:8766/   (python -m http.server 8766 des de prototip/)
-// Necessita playwright-core i Chrome instalÂ·lat (no descarrega navegadors).
+// Necessita playwright-core i Chrome instal·lat (no descarrega navegadors).
 
 const { chromium } = require('playwright-core');
 const fs = require('fs');
@@ -37,7 +37,7 @@ function variables(css) {
     ['clar', 'tinta', 'fons'], ['clar', 'text-2', 'fons'], ['clar', 'gris', 'fons'], ['clar', 'c-agenda', 'fons'], ['clar', 'teula', 'fons'], ['clar', 'enllac', 'fons'],
     ['fosc', 'tinta', 'fons'], ['fosc', 'gris', 'fons'], ['fosc', 'teula-text', 'fons'], ['fosc', 'teula-text', 'fons-2'], ['fosc', 'c-opinio', 'fons'],
   ];
-  console.log('\n== Contrast (WCAG, AA text normal â‰¥ 4,5) ==');
+  console.log('\n== Contrast (WCAG, AA text normal ≥ 4,5) ==');
   for (const [t, a, b] of parells) {
     if (!V[t][a] || !V[t][b]) { console.log(`  ${t}: --${a} o --${b} no trobada`); continue; }
     const r = ratio(V[t][a], V[t][b]);
@@ -56,26 +56,26 @@ function variables(css) {
     return {
       'Primera foto': top('.obertura-imatge'),
       'Titular principal': top('.obertura h2'),
-      'TambÃ© avui': top('.portada .titol-petit'),
-      'MÃ©s que notÃ­cies': top('.mes-que'),
+      'Últimes notícies': top('.portada .titol-petit'),
+      'Més que notícies': top('.mes-que'),
       'Agenda': top('#agenda'),
       'Tauler': top('#tauler'),
-      'QuÃ¨ passa al barri': top('#t-noticies'),
+      'Què passa al barri': top('#t-noticies'),
       'Fes-la teva': top('#fes-la-teva'),
       'Final del titular': (() => { const el = document.querySelector('.obertura h2'); return el ? Math.round(el.getBoundingClientRect().bottom + scrollY) : null; })(),
-      'AlÃ§ada total': document.documentElement.scrollHeight,
+      'Alçada total': document.documentElement.scrollHeight,
     };
   });
-  console.log('\n== Posicions a 390 Ã— 844 (px CSS des de dalt) ==');
-  for (const [k, v] of Object.entries(pos)) console.log(`  ${k.padEnd(20)} ${v ?? 'â€”'}`);
-  console.log(`  Titular dins la primera pantalla (sencer, sense la barra inferior de 64 px): ${pos['Final del titular'] <= 844 - 64 ? 'sÃ­' : 'no'}`);
+  console.log('\n== Posicions a 390 × 844 (px CSS des de dalt) ==');
+  for (const [k, v] of Object.entries(pos)) console.log(`  ${k.padEnd(20)} ${v ?? '—'}`);
+  console.log(`  Titular dins la primera pantalla (sencer, sense la barra inferior de 64 px): ${pos['Final del titular'] <= 844 - 64 ? 'sí' : 'no'}`);
 
-  // ---------- MenÃº amb teclat ----------
-  console.log('\n== MenÃº mÃ²bil amb teclat ==');
+  // ---------- Menú amb teclat ----------
+  console.log('\n== Menú mòbil amb teclat ==');
   const estat = () => page.evaluate(() => {
     const a = document.activeElement;
     return {
-      focus: a ? (a.closest('#menu') ? 'menÃº: ' : a.closest('.boto-menu') ? '' : 'FORA: ') + (a.textContent.trim().slice(0, 30) || a.getAttribute('aria-label') || a.tagName) : 'â€”',
+      focus: a ? (a.closest('#menu') ? 'menú: ' : a.closest('.boto-menu') ? '' : 'FORA: ') + (a.textContent.trim().slice(0, 30) || a.getAttribute('aria-label') || a.tagName) : '—',
       expanded: document.querySelector('.boto-menu').getAttribute('aria-expanded'),
       obert: document.getElementById('menu').classList.contains('obert'),
     };
@@ -85,18 +85,18 @@ function variables(css) {
   await page.waitForTimeout(200);
   console.log('  En obrir:         ', await estat());
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
-  console.log('  Tab Ã—2:           ', await estat());
-  // Recorre tot el menÃº endavant fins tornar-hi
+  console.log('  Tab ×2:           ', await estat());
+  // Recorre tot el menú endavant fins tornar-hi
   let fora = false;
   for (let i = 0; i < 60; i++) { await page.keyboard.press('Tab'); const e = await estat(); if (e.focus.startsWith('FORA')) { fora = e.focus; break; } }
-  console.log('  Tab Ã—60 surt?:    ', fora || 'no, el focus es queda al menÃº o al botÃ³');
+  console.log('  Tab ×60 surt?:    ', fora || 'no, el focus es queda al menú o al botó');
   await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Shift+Tab');
-  console.log('  MayÃºs+Tab Ã—2:     ', await estat());
+  console.log('  Mayús+Tab ×2:     ', await estat());
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
   console.log('  Escape:           ', await estat());
   const nom = await page.getAttribute('.boto-menu', 'aria-label');
-  console.log('  Nom del botÃ³:     ', nom);
+  console.log('  Nom del botó:     ', nom);
 
   await page.screenshot({ path: path.join(__dirname, 'portada-390.png') });
   await browser.close();

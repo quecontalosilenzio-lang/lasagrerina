@@ -52,8 +52,8 @@
     </div>
   </article>
 
-  <aside class="tambe" aria-label="També avui">
-    <h2 class="titol-petit">També avui</h2>
+  <aside class="tambe" aria-label="Últimes notícies">
+    <h2 class="titol-petit">Últimes notícies</h2>
     <ol>
       <li class="sec-comerc"><a href="noticia.html?id=18489">
         <span><span class="etiqueta">Comerç</span></span>
@@ -70,7 +70,7 @@
         <h3>Ha mort Germà Vidal, exregidor de Sant Andreu en els inicis de la democràcia</h3>
         <p class="meta">9 de desembre</p>
       </a></li>
-      <li class="sec-agenda"><a href="agenda.html">
+      <li class="sec-agenda"><a href="noticia.html?id=18476">
         <span class="etiqueta groga">Resum setmanal</span>
         <h3>Viu la Sagrera: tions, Felip II, llibres i La Marató</h3>
         <p class="meta">9 de desembre</p>
@@ -247,17 +247,17 @@
   </div>
   <div class="comerc">
     <div class="illus" aria-hidden="true"><svg><use href="#mercat"/></svg></div>
-    <article><a href="noticia.html?id=18489">
-      <span class="etiqueta">Obertura</span>
-      <h3>Bauhaus obre a la Meridiana amb quatre treballadores del barri</h3>
-      <p>3.000 m² i 45 persones a la plantilla. Tornar a arreglar les coses sense sortir de la Sagrera.</p>
-      <p class="meta">10 de desembre</p>
-    </a></article>
-    <article><a href="agenda.html">
+    <article><a href="noticia.html?id=15461">
       <span class="etiqueta">Mercat</span>
-      <h3>L'artesania arriba al Mercat de Felip II</h3>
-      <p>Parades d'artesans del barri dissabte al matí, just a temps per als regals de Nadal.</p>
-      <p class="meta">Dissabte 12 · 10:30</p>
+      <h3>El Mercat de Felip II fa 60 anys</h3>
+      <p>Del mercat de la plaça Masades al de Felip II: sis dècades de parades i de vida de barri.</p>
+      <p class="meta">21 de març</p>
+    </a></article>
+    <article><a href="noticia.html?id=16826">
+      <span class="etiqueta">Història</span>
+      <h3>Els dijous d'estiu: el Mercat de Felip II</h3>
+      <p>Un fragment de la guia monumental de Joan Pallarès-Personat per redescobrir el mercat.</p>
+      <p class="meta">16 de juliol</p>
     </a></article>
   </div>
 </section>
@@ -400,14 +400,16 @@
     <p class="avantitol">Fes-la teva</p>
     <h2>Has vist alguna cosa al barri?</h2>
     <p>Envia'ns notícies, activitats, fotos o queixes. La Sagrerina la fem entre tots.</p>
-    <form class="formulari" onsubmit="event.preventDefault();this.querySelector('.gracies').hidden=false">
+    <form class="formulari" id="form-fes" novalidate>
       <label>Què ens vols explicar?
-        <select><option>Una notícia</option><option>Una activitat per a l'agenda</option><option>Una foto</option><option>Una altra cosa</option></select>
+        <select name="tipus"><option>Una notícia</option><option value="activitat">Una activitat per a l'agenda</option><option>Una foto</option><option>Una altra cosa</option></select>
       </label>
-      <label>El teu correu <input type="email" required placeholder="nom@correu.cat"></label>
-      <label>Explica-ho breument <textarea rows="3" required></textarea></label>
-      <button class="boto" type="submit">Envia</button>
-      <p class="gracies" hidden>Gràcies! Ho revisarem aviat.</p>
+      <p class="form-activitat" hidden>Per a les activitats hi ha un formulari pas a pas, amb vista prèvia: <a href="proposa-acte.html"><b>Proposa una activitat</b></a>.</p>
+      <label>El teu correu <input type="email" name="mail" required placeholder="nom@correu.cat"></label>
+      <label>Explica-ho breument <textarea name="text" rows="3" required></textarea></label>
+      <p class="petit form-demo">Ara per ara, en enviar s'obrirà el teu programa de correu amb el missatge preparat per a <b>lasagrerina@gmail.com</b>. Les fotos, adjunta-les al correu.</p>
+      <button class="boto" type="submit">Prepara el correu</button>
+      <p class="gracies" role="status" hidden>Hem obert el teu correu amb el missatge. Recorda prémer «Envia»! Si no s'ha obert, escriu a <a href="mailto:lasagrerina@gmail.com">lasagrerina@gmail.com</a>.</p>
     </form>
   </div>
 </section>
@@ -431,10 +433,6 @@
         <h3>Per transferència</h3>
         <p class="iban"><code id="iban">ES22 2100 1317 8302 0003 2340</code> <button type="button" class="copia" data-copia="iban">Copia</button></p>
         <p class="petit">AVV de la Sagrera · Concepte: «Suport La Sagrerina»</p>
-      </div>
-      <div class="via">
-        <h3>Per Bizum</h3>
-        <p class="iban"><code>Codi ONG 0000</code> <span class="pendent">pendent del banc</span></p>
       </div>
     </div>
   </div>

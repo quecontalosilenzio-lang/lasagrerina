@@ -115,7 +115,15 @@
   const fitxa = $('#acte');
   if (fitxa) {
     const id = new URLSearchParams(location.search).get('id');
-    const a = ACTES.find(x => x.id === id) || ACTES.find(x => x.d >= AVUI);
+    const a = id ? ACTES.find(x => x.id === id) : ACTES.find(x => x.d >= AVUI);
+    if (!a) {
+      // Identificador erroni: no ensenyem una altra activitat sense avisar
+      document.title = 'Activitat no trobada · Agenda · LaSagrerina.com';
+      fitxa.innerHTML = `<div class="no-trobat"><p class="avantitol">Agenda</p><h1>No hem trobat aquesta activitat</h1>
+        <p>Pot ser que l'enllaç estigui mal copiat o que l'activitat s'hagi retirat de l'agenda.</p>
+        <p class="xips"><a class="xip" href="agenda.html">Consulta l'agenda</a><a class="xip" href="cerca.html">Cerca al diari</a><a class="xip" href="index.html">Torna a la portada</a></p></div>`;
+      return;
+    }
     const l = lloc(a), d = dt(a.d);
     document.title = `${a.t} · Agenda · LaSagrerina.com`;
     const mateixDia = ACTES.filter(x => x !== a && !x.df && x.d === a.d);
@@ -123,6 +131,8 @@
     const mini = (llista, titol) => llista.length ? `<section class="fitxa-mes"><h2>${titol}</h2><ul class="mini-actes">${llista.map(x => `<li><a href="${url(x)}"><span class="mini-data">${curta(x.d)}</span>${ico(x.c)}<span><b>${esc(x.t)}</b><small>${hora(x)} · ${esc(lloc(x).nom)}</small></span></a></li>`).join('')}</ul></section>` : '';
     fitxa.innerHTML = `
       <p class="molla"><a href="index.html">Inici</a> / <a href="agenda.html">Agenda</a> / ${esc(a.c)}</p>
+      ${(a.df || a.d) < AVUI ? (() => { const seg = ACTES.find(x => x !== a && x.t === a.t && x.d >= AVUI);
+        return `<p class="avis-passat" role="status"><b>Aquesta sessió ja ha acabat.</b> ${seg ? `Pròxima sessió: <a href="${url(seg)}">${curta(seg.d)}</a>.` : '<a href="agenda.html">Consulta les pròximes dates</a>.'}</p>`; })() : ''}
       <div class="acte-fitxa">
         <div class="fitxa-cartell">${a.img ? `<div class="cartell-fons" style="background-image:url('${a.img}')"></div><img src="${a.img}" alt="Cartell: ${esc(a.t)}">` : `<div class="illus"><svg><use href="#torre-linia"/></svg></div>`}</div>
         <div class="fitxa-info">
@@ -264,8 +274,15 @@
   };
 
   // ---------- Vista llista ----------
-  const BUIT = (txt = 'No hi ha activitats amb aquests filtres.') => `<div class="buit"><div class="illus" aria-hidden="true"><svg><use href="#pont"/></svg></div>
-    <h2>Res per aquí, de moment</h2><p>${txt}</p><p><button class="boto boto-contorn" type="button" data-neteja>Treu els filtres</button></p></div>`;
+  const ambFiltres = () => !!(E.cats.size || E.fam || E.gratis || E.lloc || E.senseInsc || E.franges.size || E.q);
+  const BUIT = (txt = 'No hi ha activitats amb aquests filtres.') => {
+    // Sense filtres: no té sentit dir «treu els filtres»; proposem el pròxim dia amb activitats
+    const seg = !ambFiltres() && ACTES.filter(a => !a.df && a.d > AVUI).sort((a, b) => a.d.localeCompare(b.d))[0];
+    if (!ambFiltres()) txt = E.rang === 'avui' ? 'Avui no queden activitats programades.' : 'No hi ha activitats programades en aquestes dates.';
+    return `<div class="buit"><div class="illus" aria-hidden="true"><svg><use href="#pont"/></svg></div>
+    <h2>Res per aquí, de moment</h2><p>${txt}</p><p>${ambFiltres() ? '<button class="boto boto-contorn" type="button" data-neteja>Treu els filtres</button>'
+      : seg ? `<a class="boto boto-contorn" href="agenda.html?v=mes&amp;m=${seg.d.slice(0, 7)}&amp;d=${seg.d}">Mira el ${llarga(seg.d)}</a>` : ''}</p></div>`;
+  };
   const barraHora = a => {
     if (a.totDia || !a.f) return '';
     const i = Math.max(0, (min(a.h) - 8 * 60) / (15 * 60)), f = Math.min(1, (min(a.f) - 8 * 60) / (15 * 60));

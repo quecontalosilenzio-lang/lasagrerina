@@ -4,6 +4,14 @@
 (() => {
   const id = new URLSearchParams(location.search).get('id');
   const a = window.ARTICLES && ARTICLES[id];
+  if (id && !a) {
+    // Identificador erroni: no ensenyem una altra notícia sense avisar
+    document.title = 'Notícia no trobada · LaSagrerina.com';
+    document.getElementById('contingut').innerHTML = `<div class="caixa no-trobat"><p class="avantitol">Notícia</p><h1>No hem trobat aquesta notícia</h1>
+      <p>Pot ser que l'enllaç estigui mal copiat o que la notícia ja no estigui disponible.</p>
+      <p class="xips"><a class="xip" href="cerca.html">Cerca al diari</a><a class="xip" href="seccio.html">Últimes notícies</a><a class="xip" href="index.html">Torna a la portada</a></p></div>`;
+    return;
+  }
   if (!a || id === '18501') return;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

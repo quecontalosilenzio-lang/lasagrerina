@@ -37,7 +37,7 @@
         <label>Cartell o foto <input type="file" name="img" accept="image/*"><small>Millor sense text a sobre, o el cartell sencer. Mínim 1200 px.</small></label>
       </fieldset>
       <fieldset data-pas="1" hidden><legend>Quan</legend>
-        <div class="dues"><label>Dia d'inici <input type="date" name="d" required value="2026-12-20"></label><label>Hora d'inici <input type="time" name="h" value="18:00"></label></div>
+        <div class="dues"><label>Dia d'inici <input type="date" name="d" required></label><label>Hora d'inici <input type="time" name="h" value="18:00"></label></div>
         <div class="dues"><label>Dia de final <small>(si dura diversos dies)</small><input type="date" name="df"></label><label>Hora de final <input type="time" name="f" value="19:30"></label></div>
         <label>Es repeteix? <select name="rec"><option value="">No, és un sol dia</option><option>Cada setmana</option><option>Cada quinze dies</option><option>Un cop al mes</option></select></label>
       </fieldset>
@@ -60,9 +60,9 @@
       <div class="form-nav">
         <button type="button" class="boto boto-contorn" data-pas-ant hidden>← Enrere</button>
         <button type="button" class="boto" data-pas-seg>Següent →</button>
-        <button type="submit" class="boto boto-suport" hidden>Envia a la redacció</button>
+        <button type="submit" class="boto boto-suport" hidden>Prepara el correu a la redacció</button>
       </div>
-      <div class="gracies-gran" hidden><div class="illus" aria-hidden="true"><svg><use href="#torre-linia"/></svg></div><h2>Rebut! Gràcies.</h2><p>La redacció revisarà l'activitat i la publicarà aviat. Si cal, et direm alguna cosa al correu.</p><p><a class="boto" href="agenda.html">Torna a l'agenda</a></p></div>
+      <div class="gracies-gran" hidden><div class="illus" aria-hidden="true"><svg><use href="#torre-linia"/></svg></div><h2>Ja tens el correu preparat</h2><p>Aquesta web encara és una demostració i no envia dades. Hem obert el teu programa de correu amb l'activitat escrita: només cal que l'enviïs a <b>lasagrerina@gmail.com</b>. Si tens cartell, adjunta'l al correu.</p><p>Si no s'ha obert, <a class="enllac-correu" href="mailto:lasagrerina@gmail.com">escriu-nos directament</a>.</p><p><a class="boto" href="agenda.html">Torna a l'agenda</a></p></div>
     </form>
     <aside class="proposa-previa" aria-live="polite">
       <p class="avantitol">Així es veurà</p>
@@ -87,7 +87,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const valid = () => { const r = [...passos[pas].querySelectorAll('[required]')].find(e => !e.checkValidity()); if (r) { r.reportValidity(); return false; } return true; };
   f.querySelector('[data-pas-seg]').addEventListener('click', () => { if (valid()) { pas++; mostra(); } });
   f.querySelector('[data-pas-ant]').addEventListener('click', () => { pas--; mostra(); });
-  f.addEventListener('submit', e => { e.preventDefault(); if (!valid()) return; passos.forEach(p => p.hidden = true); f.querySelector('.form-nav').hidden = true; f.querySelector('.gracies-gran').hidden = false; marques.forEach(m => m.classList.add('fet')); });
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (!valid()) return;
+    // Demostració: no hi ha servidor. Es prepara un correu a la redacció amb totes les dades (res no es perd)
+    const L = LL[f.lloc.value];
+    const cos = [`Títol: ${f.t.value}`, `Categoria: ${f.c.value}`, `Quan: ${f.d.value}${f.h.value ? ' a les ' + f.h.value : ''}${f.df.value ? ' fins al ' + f.df.value : ''}${f.f.value ? ' (acaba a les ' + f.f.value + ')' : ''}${f.rec.value ? ' · ' + f.rec.value : ''}`,
+      `On: ${f.adreca.value || (L ? L.nom + ', ' + L.adreca : '')}`, `Preu: ${f.preu.value}${f.import.value ? ' (' + f.import.value + ')' : ''} · Públic: ${f.public.value}`,
+      `Inscripció: ${f.insc.checked ? 'sí' : 'no'}${f.web.value ? ' · ' + f.web.value : ''} · Accessible: ${f.acc.checked ? 'sí' : 'no consta'}`,
+      `Organitza: ${f.org.value} · Contacte: ${f.mail.value}`, '', f.desc.value, '', f.img.files.length ? '(Adjunto el cartell)' : ''].join('\n');
+    const mailto = `mailto:lasagrerina@gmail.com?subject=${encodeURIComponent('Proposta per a l\'agenda: ' + f.t.value)}&body=${encodeURIComponent(cos)}`;
+    f.querySelector('.enllac-correu').href = mailto;
+    passos.forEach(p => p.hidden = true); f.querySelector('.form-nav').hidden = true; f.querySelector('.gracies-gran').hidden = false; marques.forEach(m => m.classList.add('fet'));
+    f.querySelector('.gracies-gran h2').setAttribute('tabindex', '-1'); f.querySelector('.gracies-gran h2').focus();
+    location.href = mailto;
+  });
   const MES = ['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
   const previa = () => {
     const d = f.d.value ? new Date(f.d.value + 'T12:00') : null, esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

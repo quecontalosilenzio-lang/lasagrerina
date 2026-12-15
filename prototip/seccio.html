@@ -184,8 +184,21 @@
   $('#seccio-illus use').setAttribute('href', '#' + S[3]);
   // El menú s'ha pintat abans de saber la secció: marca-hi la pestanya bona
   document.querySelectorAll('#menu a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
-  document.querySelector(s === 'comerc' ? '#menu a[href="index.html#comerc"]' : '#menu a[href="seccio.html?s=opinio"]')?.setAttribute('aria-current', 'page');
-  if (s === 'comerc') return;
+  document.querySelector(s === 'comerc' ? '#menu a[href="seccio.html?s=comerc"]' : '#menu a[href="seccio.html?s=opinio"]')?.setAttribute('aria-current', 'page');
+  if (s === 'comerc') {
+    // Comerç: només les peces del comerç del barri (categoria Comerç o tema clar al titular)
+    Object.values(window.ARTICLES || {}).forEach(a => {
+      if (/comer[cç]|botig|mercat|paradet|establiment|bauhaus/i.test(a.t) && !(a.cats || []).includes('Comerç')) a.cats = [...(a.cats || []), 'Comerç'];
+    });
+    $('#seccio-xips').remove();
+    $('#seccio-destacats').remove();
+    const arxiu = $('#tots');
+    arxiu.dataset.arxiu = 'Comerç';
+    arxiu.dataset.exclou = '';
+    arxiu.querySelector('.titol-seccio').firstChild.textContent = 'Tot el comerç ';
+    arxiu.querySelector('.arxiu-q').placeholder = 'Cerca a Comerç…';
+    return;
+  }
 
   // L'article i les seves columnes: pestanyes de dalt per saltar d'una a l'altra
   $('#seccio-xips').outerHTML = `<nav class="xips pestanyes-col" aria-label="Seccions de L'article">

@@ -602,5 +602,10 @@ window.ACTES = [
 // Compatibilitat amb la portada: lloc en text
 window.ACTES.forEach(a => { a.l = (a.sala || '') + (window.LLOCS[a.lloc] ? window.LLOCS[a.lloc].nom : ''); a.totDia = !a.h; if (!a.h) a.h = 'Tot el dia'; });
 
-// Data de referència del prototip (el contingut és de l'11 de desembre de 2026)
-window.AVUI = '2026-12-11';
+// «Avui» és la data real de Barcelona, la mateixa per a capçalera, portada, agenda, plans i cinta.
+// Per provar un altre dia: ?avui=2026-12-19
+window.AVUI = (() => {
+  const p = new URLSearchParams(location.search).get('avui');
+  if (p && /^\d{4}-\d\d-\d\d$/.test(p)) return p;
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
+})();
