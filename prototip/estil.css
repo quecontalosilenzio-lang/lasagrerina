@@ -31,11 +31,12 @@
   --enllac: #1f4e8c;
   --logo: var(--marca);
   --logo-lema: var(--teula);
+  --teula-text: var(--teula); /* teula per a text; al mode fosc s'aclareix */
   --soroll-op: .07;
 
   /* Color de cada secció */
   --c-actualitat: var(--blau);
-  --c-agenda: #b38f00;
+  --c-agenda: #805f00;       /* abans #b38f00 (2,75:1); ara 5,29:1 sobre el crema */
   --c-historia: var(--sepia);
   --c-opinio: var(--teula);
   --c-comerc: var(--verd);
@@ -64,7 +65,7 @@
     --linia: #3e362a; --linia-fort: #efe9dc; --enllac: #8fb4e8;
     --c-actualitat: #8fb4e8; --c-agenda: var(--groc); --c-historia: #c9a576;
     --c-opinio: #e9825e; --c-comerc: #6fb58f; --c-sagrerencs: #c98bb6; --c-revista: #f0a830;
-    --logo: #ecdfc2; --logo-lema: #ef7d4c;
+    --logo: #ecdfc2; --logo-lema: #ef7d4c; --teula-text: #ff9970;
     --soroll-op: .05; color-scheme: dark;
   }
 }
@@ -74,7 +75,7 @@
   --linia: #3e362a; --linia-fort: #efe9dc; --enllac: #8fb4e8;
   --c-actualitat: #8fb4e8; --c-agenda: var(--groc); --c-historia: #c9a576;
   --c-opinio: #e9825e; --c-comerc: #6fb58f; --c-sagrerencs: #c98bb6; --c-revista: #f0a830;
-  --logo: #ecdfc2; --logo-lema: #ef7d4c;
+  --logo: #ecdfc2; --logo-lema: #ef7d4c; --teula-text: #ff9970;
   --soroll-op: .05; color-scheme: dark;
 }
 
@@ -596,6 +597,8 @@ main:not(:has(.suport:last-child)) + .peu .horitzo, .peu.sense-suport .horitzo {
   .capcal-fila { grid-template-columns: 1fr; }
   .portada { grid-template-columns: 1fr; }
   .obertura { padding-right: 0; }
+  .obertura { display: flex; flex-direction: column; }
+  .obertura-text { order: -1; padding-top: 0; margin-bottom: 1rem; } /* al mòbil, titular abans de la foto */
   .tambe { border-left: 0; padding-left: 0; margin-top: 2rem; }
   .agenda-cap { grid-template-columns: 1fr; }
   .dia-grup { grid-template-columns: 1fr; gap: .6rem; }
@@ -825,7 +828,7 @@ mark { background: color-mix(in srgb, var(--groc) 65%, transparent); color: inhe
 .comptador b { font: 900 3.4rem/1 var(--serif); letter-spacing: -.04em; color: var(--groc); }
 .preguntes details { border-bottom: 1px solid var(--linia); padding: 1rem 0; }
 .preguntes summary { cursor: pointer; font: 700 1.15rem var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-.preguntes summary::after { content: "+"; font: 400 1.6rem/1 var(--sans); color: var(--teula); transition: rotate .2s; }
+.preguntes summary::after { content: "+"; font: 400 1.6rem/1 var(--sans); color: var(--teula-text); transition: rotate .2s; }
 .preguntes details[open] summary::after { rotate: 45deg; }
 .preguntes p { color: var(--text-2); margin-top: .6rem; max-width: 70ch; }
 
@@ -842,7 +845,7 @@ mark { background: color-mix(in srgb, var(--groc) 65%, transparent); color: inhe
 .icones-guia svg { width: 32px; height: 32px; color: var(--tinta); }
 .illus-guia { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .illus-guia div { border: 1px solid var(--linia); border-radius: 8px; background: var(--superficie); padding: 1rem; text-align: center; font-size: .8rem; color: var(--gris); }
-.illus-guia svg { width: 100%; height: 120px; color: var(--teula); }
+.illus-guia svg { width: 100%; height: 120px; color: var(--teula-text); }
 .tipus-guia > div { padding: 1rem 0; border-bottom: 1px solid var(--linia); display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: baseline; }
 .tipus-guia code { font-size: .8rem; color: var(--gris); }
 .components-guia { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
@@ -998,7 +1001,7 @@ html { scrollbar-color: color-mix(in srgb, var(--marca) 55%, var(--fons)) var(--
 .boto:hover svg, .compartir a:hover svg, .compartir button:hover svg { transform: scale(1.15) rotate(-6deg); }
 .acte:hover .acte-cat svg, .fila-acte:hover .fila-icona svg { animation: saltet .5s ease; }
 @keyframes saltet { 40% { transform: translateY(-3px) rotate(-8deg); } 70% { transform: translateY(1px); } }
-.icones-guia div:hover svg { animation: saltet .5s ease; color: var(--teula); }
+.icones-guia div:hover svg { animation: saltet .5s ease; color: var(--teula-text); }
 a { text-underline-offset: .18em; }
 
 /* ---------- 12. Barra inferior al mòbil ---------- */
@@ -1015,7 +1018,7 @@ a { text-underline-offset: .18em; }
   .bi-icona { display: grid; place-items: center; width: 46px; height: 28px; border-radius: 999px; transition: background .2s; }
   .bi-icona svg { width: 21px; height: 21px; }
   .bi-icona .logo-isotip { width: 24px; }
-  .barra-inferior .bi-suport { color: var(--teula); }
+  .barra-inferior .bi-suport { color: var(--teula-text); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 
   /* Menú hamburguesa: ocupa tota la pantalla sota la barra (abans quedava atrapat a la barra pel backdrop-filter) */
@@ -1136,7 +1139,7 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .ag-select { display: flex; align-items: center; gap: .6rem; font-size: .95rem; }
 .ag-select select, .ag-sub-cat select { font: inherit; padding: .4rem .6rem; border: 1.5px solid var(--linia); border-radius: 8px; background: var(--fons); color: var(--tinta); }
 .ag-filtres-peu { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--linia); padding-top: .8rem; }
-.enllac-boto { background: none; border: 0; padding: 0; font-weight: 700; color: var(--teula); text-decoration: underline; }
+.enllac-boto { background: none; border: 0; padding: 0; font-weight: 700; color: var(--teula-text); text-decoration: underline; }
 
 .ag-titol { display: flex; align-items: baseline; gap: .8rem; margin: 2rem 0 .8rem; }
 .ag-titol h2 { font: 800 clamp(1.6rem, 3vw, 2.2rem) var(--serif); letter-spacing: -.03em; text-transform: none; }
@@ -1166,7 +1169,7 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .fila2:hover .fila2-fletxa { translate: 4px 0; color: var(--tinta); }
 .ins { display: inline-block; font: 700 .66rem/1 var(--sans); text-transform: uppercase; letter-spacing: .07em; padding: .3rem .45rem; border-radius: 4px; border: 1px solid var(--linia); color: var(--text-2); }
 .ins-gratis { border-color: color-mix(in srgb, var(--c-comerc) 50%, transparent); color: var(--c-comerc); }
-.ins-insc { border-color: color-mix(in srgb, var(--teula) 50%, transparent); color: var(--teula); }
+.ins-insc { border-color: color-mix(in srgb, var(--teula) 50%, transparent); color: var(--teula-text); }
 .ins-rec { border-style: dashed; }
 
 /* Navegació de període */
@@ -1239,7 +1242,7 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .ag-etiqueta { font: 700 .8rem var(--sans); color: var(--tinta); }
 .ag-mapa.sense-xarxa { display: grid; place-items: center; padding: 1.2rem; border: 1px dashed var(--linia); background: var(--superficie); }
 .ag-mapa.sense-xarxa p { display: flex; gap: .6rem; align-items: flex-start; margin: 0; font-size: .92rem; color: var(--text-2); max-width: 32em; }
-.ag-mapa.sense-xarxa svg { width: 1.3em; height: 1.3em; flex: none; color: var(--teula); }
+.ag-mapa.sense-xarxa svg { width: 1.3em; height: 1.3em; flex: none; color: var(--teula-text); }
 
 /* Subscripció, passats, entitats */
 .ag-subscriu { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin-top: 3rem; padding: 1.5rem 1.6rem; border-radius: 12px; background: var(--negre); color: #f1ebdd; }
@@ -1441,7 +1444,7 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
    v6 · CALIU DE BARRI
    ========================================================= */
 /* Lletra manuscrita, només per a anotacions petites */
-.ma { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; font-size: 1.35em; color: var(--teula); letter-spacing: 0; text-transform: none; margin-left: .4rem; font-style: normal; }
+.ma { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; font-size: 1.35em; color: var(--teula-text); letter-spacing: 0; text-transform: none; margin-left: .4rem; font-style: normal; }
 
 /* Formes una mica més amables */
 :root { --radi: 8px; }
@@ -1469,7 +1472,7 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .entitats-mur li:nth-child(4n) a { background: color-mix(in srgb, var(--c-comerc) 12%, var(--superficie)); }
 .entitats-mur li:nth-child(5n) a { background: color-mix(in srgb, var(--teula) 10%, var(--superficie)); }
 .entitats-mur a:hover { border-color: var(--tinta); rotate: -2deg; }
-.mur-tu a { border-style: dashed; color: var(--teula); background: transparent !important; }
+.mur-tu a { border-style: dashed; color: var(--teula-text); background: transparent !important; }
 
 /* Escriuen a La Sagrerina */
 .escriuen { text-align: center; }
@@ -1478,26 +1481,26 @@ html:not(.carregant) .intro { opacity: 0; visibility: hidden; }
 .escriuen-llista li, .escriuen-llista a { display: flex; flex-direction: column; align-items: center; gap: .4rem; font-weight: 600; font-size: .92rem; width: 110px; }
 .escriuen-llista .avatar { width: 64px; height: 64px; font-size: 1.35rem; }
 .escriuen-llista small { font: 600 1.15rem/1 "Caveat", cursive; color: var(--gris); }
-.escriuen-tu .avatar { background: transparent; color: var(--teula) !important; border: 2px dashed var(--teula); font-size: 1.8rem; }
+.escriuen-tu .avatar { background: transparent; color: var(--teula-text) !important; border: 2px dashed var(--teula); font-size: 1.8rem; }
 
 /* Suport: càlid i clar (abans, bloc teula) */
 .suport { background: #f6e6c4; color: var(--tinta); }
 :root[data-tema="fosc"] .suport { background: #2e261a; }
 .suport::before { background: var(--teula); opacity: .07; }
-.suport h2 { color: var(--teula); }
+.suport h2 { color: var(--teula-text); }
 .suport .avantitol { color: var(--marca); }
 .suport-dins > div > p:last-child { color: var(--text-2); }
-.suport-dins > div > p:last-child a { color: var(--teula) !important; }
+.suport-dins > div > p:last-child a { color: var(--teula-text) !important; }
 .suport-caixa { box-shadow: 0 16px 30px -18px rgba(60,40,10,.45); border: 1px solid #e3cfa6; }
 
 /* Peu clar, sense silueta */
 .peu { background: var(--fons-2); color: var(--text-2); border-top: 1px solid var(--linia); }
 .peu-panot { height: 22px; background: var(--teula); opacity: .55; -webkit-mask: var(--panot) 0 0 / 22px; mask: var(--panot) 0 0 / 22px; }
 .peu-salutacio { padding-top: 1.6rem; font: 600 1.55rem/1.2 "Caveat", cursive; color: var(--marca); text-align: center; }
-.peu-salutacio span { color: var(--teula); }
+.peu-salutacio span { color: var(--teula-text); }
 .peu .logo { --logo: var(--marca); --logo-lema: var(--teula); }
 :root[data-tema="fosc"] .peu .logo { --logo: #ecdfc2; --logo-lema: #ef7d4c; }
-.peu h2 { color: var(--teula); }
+.peu h2 { color: var(--teula-text); }
 .peu ul a:hover { color: var(--tinta); }
 .peu .petit, .peu-final { color: var(--gris); }
 .peu-final { border-top-color: var(--linia); }
@@ -1920,7 +1923,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .itinerari ul li { display: grid; grid-template-columns: 52px 26px 1fr 28px; gap: .6rem; align-items: center; padding: .55rem 0; }
 .itinerari ul li.xoca { background: color-mix(in srgb, var(--teula) 8%, transparent); border-radius: 6px; }
 .it-hora { font: 700 1rem var(--serif); font-variant-numeric: tabular-nums; } .it-ico svg { width: 20px; height: 20px; color: var(--gris); }
-.itinerari b { display: block; font: 600 1rem/1.2 var(--serif); } .itinerari small { font-size: .8rem; color: var(--gris); } .itinerari em { color: var(--teula); font-style: normal; font-weight: 600; }
+.itinerari b { display: block; font: 600 1rem/1.2 var(--serif); } .itinerari small { font-size: .8rem; color: var(--gris); } .itinerari em { color: var(--teula-text); font-style: normal; font-weight: 600; }
 .it-treu { border: 0; background: none; font-size: 1.3rem; color: var(--gris); }
 .plans-accions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
 .plans-final.buit { text-align: center; } .plans-final.buit .illus { height: 120px; --sec: var(--c-agenda); }
@@ -1995,7 +1998,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .ruta-llista { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
 .ruta-llista button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: .7rem; align-items: center; text-align: left; padding: .55rem .6rem; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--tinta); }
 .ruta-llista button:hover { background: var(--superficie); border-color: var(--linia); }
-.rl-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--teula); color: var(--teula); font-weight: 800; font-size: .85rem; }
+.rl-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--teula); color: var(--teula-text); font-weight: 800; font-size: .85rem; }
 .ruta-llista .vista .rl-n { background: var(--c-comerc); border-color: var(--c-comerc); color: #fff; }
 .ruta-llista b { display: block; font: 600 1rem var(--serif); } .ruta-llista small { font-size: .78rem; color: var(--gris); }
 .rl-ok { color: var(--c-comerc); font-weight: 800; }
@@ -2010,7 +2013,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .rf-text { font: 400 .98rem/1.55 var(--serif); color: var(--text-2); }
 .rf-accions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; } .rf-accions .boto { padding: .5rem .9rem; font-size: .85rem; }
 .rf-nav { display: flex; justify-content: space-between; margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--linia); }
-.rf-nav button { border: 0; background: none; font-weight: 700; color: var(--teula); }
+.rf-nav button { border: 0; background: none; font-weight: 700; color: var(--teula-text); }
 .rf-nav button:disabled { opacity: .3; }
 .hist-botons { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 900px) { .ruta { grid-template-columns: 1fr; } .ruta-mapa { height: 52dvh; } }
@@ -2100,7 +2103,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .pota-enll a { font-size: .85rem; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--sec) 12%, transparent); color: inherit; text-decoration: none; }
 .pota-enll a:hover { background: color-mix(in srgb, var(--sec) 24%, transparent); }
 .mes-que { margin-top: clamp(2rem, 5vw, 3rem); }
-.mes-que .capcal-seccio .ma { font-family: "Caveat", cursive; color: var(--teula); font-size: 1.5rem; font-weight: 700; margin-left: .4rem; }
+.mes-que .capcal-seccio .ma { font-family: "Caveat", cursive; color: var(--teula-text); font-size: 1.5rem; font-weight: 700; margin-left: .4rem; }
 .qs-cap { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
 .qs-logo { width: clamp(150px, 22vw, 260px); height: auto; }
 @media (max-width: 800px) { .tres-potes { grid-template-columns: 1fr; } .qs-cap { grid-template-columns: 1fr; } .qs-logo { order: -1; width: 150px; } }

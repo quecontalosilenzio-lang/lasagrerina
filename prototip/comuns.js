@@ -486,22 +486,36 @@
       if (et) et.textContent = 'Programa de festes';
     }
 
-    // Menú mòbil
+    // Menú mòbil: el focus entra al menú, no en surt mentre és obert i Escape el tanca
     const botoMenu = document.querySelector('.boto-menu');
     const nav = document.getElementById('menu');
-    botoMenu.addEventListener('click', () => {
-      const obert = botoMenu.getAttribute('aria-expanded') === 'true';
-      botoMenu.setAttribute('aria-expanded', String(!obert));
-      // El menú s'obre just sota la barra, ocupi on ocupi en aquell moment
-      nav.style.setProperty('--menu-top', document.getElementById('barra').getBoundingClientRect().bottom + 'px');
-      nav.classList.toggle('obert', !obert);
-      document.body.classList.toggle('menu-obert', !obert);
-    });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    const focusables = () => [botoMenu, ...[...nav.querySelectorAll('a, button, input')].filter(el => el.offsetParent !== null)];
+    const tancaMenu = (tornaFocus) => {
       botoMenu.setAttribute('aria-expanded', 'false');
+      botoMenu.setAttribute('aria-label', 'Obre el menú');
       nav.classList.remove('obert');
       document.body.classList.remove('menu-obert');
-    }));
+      if (tornaFocus) botoMenu.focus();
+    };
+    botoMenu.addEventListener('click', () => {
+      if (botoMenu.getAttribute('aria-expanded') === 'true') return tancaMenu(false);
+      botoMenu.setAttribute('aria-expanded', 'true');
+      botoMenu.setAttribute('aria-label', 'Tanca el menú');
+      // El menú s'obre just sota la barra, ocupi on ocupi en aquell moment
+      nav.style.setProperty('--menu-top', document.getElementById('barra').getBoundingClientRect().bottom + 'px');
+      nav.classList.add('obert');
+      document.body.classList.add('menu-obert');
+      focusables()[1]?.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (!nav.classList.contains('obert')) return;
+      if (e.key === 'Escape') { e.preventDefault(); return tancaMenu(true); }
+      if (e.key !== 'Tab') return;
+      const llista = focusables(), i = llista.indexOf(document.activeElement);
+      e.preventDefault();
+      llista[(i + (e.shiftKey ? -1 : 1) + llista.length) % llista.length].focus();
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => tancaMenu(false)));
 
     // Desplegable: es tanca amb Escape
     document.addEventListener('keydown', e => {
