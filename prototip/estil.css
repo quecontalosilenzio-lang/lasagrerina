@@ -2013,7 +2013,7 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 .rf-text { font: 400 .98rem/1.55 var(--serif); color: var(--text-2); }
 .rf-accions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; } .rf-accions .boto { padding: .5rem .9rem; font-size: .85rem; }
 .rf-nav { display: flex; justify-content: space-between; margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--linia); }
-.rf-nav button { border: 0; background: none; font-weight: 700; color: var(--teula-text); }
+.rf-nav button { min-height: 44px; padding: .5rem .3rem; border: 0; background: none; font-weight: 700; color: var(--teula-text); }
 .rf-nav button:disabled { opacity: .3; }
 .hist-botons { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 900px) { .ruta { grid-template-columns: 1fr; } .ruta-mapa { height: 52dvh; } }
@@ -2178,3 +2178,30 @@ a.cartell:hover .ct-tires span:nth-child(even):not(.arrencada) { transform: rota
 }
 .avis-demo .demo-curt { display: none; }
 @media (max-width: 720px) { .avis-demo { padding-block: .2rem; font-size: .78rem; } .avis-demo .demo-llarg { display: none; } .avis-demo .demo-curt { display: inline; } }
+
+/* ===== Revisió UX: res enfocat ni desplaçat queda sota les barres fixes ===== */
+@media (max-width: 900px) { html { scroll-padding-top: 72px; scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }
+.cq-op span.cq-marca { display: inline; width: auto; height: auto; margin-left: auto; padding-left: .5rem; background: none; border-radius: 0; font: 700 .7rem var(--sans); text-transform: uppercase; letter-spacing: .05em; text-align: right; color: var(--text-2); }
+.dir-torna { display: none; margin: 0 0 .8rem; padding: .6rem .2rem; min-height: 44px; border: 0; background: none; font: 700 .95rem var(--sans); color: var(--enllac); cursor: pointer; }
+@media (max-width: 900px) { .dir-torna { display: inline-block; } }
+.dir-actes { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .4rem; }
+.dir-actes a { display: grid; gap: .1rem; padding: .55rem .75rem; border: 1px solid var(--linia); border-left: 4px solid var(--c-agenda); border-radius: 8px; background: var(--superficie); color: var(--tinta); text-decoration: none; }
+.dir-actes a:hover { border-color: var(--c-agenda); }
+.dir-acte-data { font: 700 .75rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--c-agenda); }
+.ag-destacats.ag-despres { margin-top: 2rem; } .ag-destacats.ag-despres > .caixa { padding-inline: 0; }
+
+/* Assistent d'activitats al mòbil: «Pas 2 de 5 · Quan» amb barra lineal en lloc de cinc píndoles */
+@media (max-width: 600px) {
+  .passos-form { display: block; position: relative; padding-bottom: .7rem; margin-bottom: 1.2rem; }
+  .passos-form::after { content: ""; position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--tinta) calc(var(--pas, .2) * 100%), var(--linia) 0); }
+  .passos-form li { display: none; border: 0; padding: 0; font-size: 1rem; }
+  .passos-form li[aria-current] { display: block; color: var(--tinta); }
+  .passos-form li[aria-current]::before { content: "Pas " counter(pf) " de 5 · "; display: inline; width: auto; height: auto; background: none; color: var(--gris); font-size: 1rem; border-radius: 0; }
+}
+.error-camp { margin: .3rem 0 0; color: var(--teula-text); font: 600 .88rem var(--sans); }
+[aria-invalid="true"] { border-color: var(--teula) !important; }
+/* Plans: cada botó rodó porta el seu nom a sota (el gest no és l'única pista) */
+.pb[data-et] { position: relative; overflow: visible; }
+.pb[data-et]::after { content: attr(data-et); position: absolute; top: calc(100% + .3rem); left: 50%; translate: -50% 0; white-space: nowrap; font: 600 .72rem var(--sans); color: var(--text-2); pointer-events: none; }
+.pb-desfes[data-et]::after { font-size: .66rem; }
+.plans-botons { padding-bottom: 1.4rem; }

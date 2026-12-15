@@ -90,8 +90,11 @@
   arrel.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.obre) obre(+b.dataset.obre);
-    else if ('ant' in b.dataset) obre(actual - 1);
-    else if ('seg' in b.dataset) obre(actual + 1);
+    else if ('ant' in b.dataset || 'seg' in b.dataset) {
+      obre(actual + ('seg' in b.dataset ? 1 : -1));
+      // El focus va al nom de la parada nova perquè el lector de pantalla l'anunciï
+      const h = fitxa.querySelector('h3'); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest' });
+    }
     else if (b.dataset.vist) { marca(+b.dataset.vist); b.textContent = '✓ Visitada'; window.avisa?.(vistes().size === 10 ? 'Has fet tota la ruta! Ets un sagrerenc de soca-rel' : 'Parada visitada'); }
     else if ('comenca' in b.dataset) obre(0);
   });

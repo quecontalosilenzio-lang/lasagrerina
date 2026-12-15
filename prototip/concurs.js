@@ -166,12 +166,15 @@
     if (btns[0].disabled) return;
     const be = p.o[i].ok; if (be) encerts++;
     graella += be ? '1' : '0';
-    btns.forEach((b, j) => { b.disabled = true; if (p.o[j].ok) b.classList.add('correcta'); else if (j === i) b.classList.add('errada'); });
+    btns.forEach((b, j) => { b.disabled = true; if (p.o[j].ok) { b.classList.add('correcta'); b.insertAdjacentHTML('beforeend', '<span class="cq-marca">Resposta correcta</span>'); } else if (j === i) { b.classList.add('errada'); b.insertAdjacentHTML('beforeend', '<span class="cq-marca">La teva resposta</span>'); } });
     if (navigator.vibrate) navigator.vibrate(be ? 15 : [20, 60, 20]);
     arrel.querySelector('.cq-resposta').innerHTML = `<p class="${be ? 'cq-be' : 'cq-mal'}"><b>${be ? 'Molt bé!' : 'Aquesta se\'ns ha escapat.'}</b> ${esc(p.e)}</p>
       <p class="cq-accions"><a href="noticia.html?id=${p.id}" target="_blank" rel="noopener">Llegeix l'article →</a>
       <button type="button" class="boto" data-seguent>${n === N - 1 ? 'Veure el resultat' : 'Següent pregunta'}</button></p>`;
-    arrel.querySelector('[data-seguent]').focus({ preventScroll: true });
+    // L'explicació i el botó han de quedar a la vista, per sobre de la barra inferior fixa (scroll-padding a estil.css)
+    const seg = arrel.querySelector('[data-seguent]');
+    seg.focus({ preventScroll: true });
+    seg.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function blocComparteix() {
     const pot = !!navigator.share;

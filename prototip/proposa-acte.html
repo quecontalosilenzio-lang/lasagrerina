@@ -83,8 +83,22 @@ document.addEventListener('DOMContentLoaded', () => {
     f.querySelector('[data-pas-ant]').hidden = pas === 0;
     f.querySelector('[data-pas-seg]').hidden = pas === passos.length - 1;
     f.querySelector('[type=submit]').hidden = pas !== passos.length - 1;
+    document.querySelector('.passos-form').style.setProperty('--pas', (pas + 1) / passos.length);
   };
-  const valid = () => { const r = [...passos[pas].querySelectorAll('[required]')].find(e => !e.checkValidity()); if (r) { r.reportValidity(); return false; } return true; };
+  // Errors en català i persistents sota el camp (no la bombolla del navegador, que pot sortir en un altre idioma)
+  const MISSATGES = { t: "Escriu el títol de l'activitat.", d: "Tria el dia d'inici.", org: "Escriu l'entitat o organització.", mail: 'Escriu un correu vàlid, per si hem de preguntar alguna cosa.', rgpd: 'Cal acceptar-ho per poder publicar l\'activitat.' };
+  const marcaError = (el, txt) => {
+    const id = 'err-' + el.name; let p = document.getElementById(id);
+    if (!txt) { p?.remove(); el.removeAttribute('aria-invalid'); return; }
+    if (!p) { p = document.createElement('p'); p.id = id; p.className = 'error-camp'; el.closest('label').after(p); }
+    p.textContent = txt; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
+  };
+  const valid = () => {
+    const camps = [...passos[pas].querySelectorAll('[required]')];
+    camps.forEach(e => marcaError(e, e.checkValidity() ? '' : (MISSATGES[e.name] || 'Revisa aquest camp.')));
+    const r = camps.find(e => !e.checkValidity()); if (r) { r.focus(); return false; } return true;
+  };
+  f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') && e.target.checkValidity()) marcaError(e.target, ''); });
   f.querySelector('[data-pas-seg]').addEventListener('click', () => { if (valid()) { pas++; mostra(); } });
   f.querySelector('[data-pas-ant]').addEventListener('click', () => { pas--; mostra(); });
   f.addEventListener('submit', e => {

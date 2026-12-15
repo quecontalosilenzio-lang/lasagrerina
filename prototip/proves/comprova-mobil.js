@@ -99,5 +99,52 @@ function variables(css) {
   console.log('  Nom del botó:     ', nom);
 
   await page.screenshot({ path: path.join(__dirname, 'portada-390.png') });
+
+  // ---------- Concurs: després de respondre, el centre del botó és el botó (no la barra inferior) ----------
+  console.log('\n== Concurs: botó «Següent» lliure de la barra inferior ==');
+  for (const zoom of [1, 1.3]) {
+    await page.goto(BASE + 'concurs.html?sense-carrega', { waitUntil: 'networkidle' });
+    await page.evaluate(z => { localStorage.removeItem('sagrerina-repte'); document.documentElement.style.fontSize = (z * 100) + '%'; }, zoom);
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.evaluate(z => (document.documentElement.style.fontSize = (z * 100) + '%'), zoom);
+    await page.click('[data-comenca]');
+    const fallades = [];
+    for (let n = 0; n < 8; n++) {
+      await page.click('.cq-op >> nth=0');
+      await page.waitForTimeout(700); // desplaçament suau
+      const ok = await page.evaluate(() => {
+        const b = document.querySelector('[data-seguent]'), r = b.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return b.contains(hit) ? '' : (hit?.closest('a,button')?.textContent.trim() || hit?.tagName);
+      });
+      if (ok) fallades.push(`pregunta ${n + 1}: rep «${ok}»`);
+      await page.click('[data-seguent]');
+      await page.waitForTimeout(250);
+    }
+    console.log(`  Text al ${zoom * 100}%: ${fallades.length ? fallades.join('; ') : 'OK a les 8 preguntes'}`);
+  }
+
+  // ---------- Entitats: bostik → fitxa → Enrere → Endavant ----------
+  console.log('\n== Entitats: historial ==');
+  await page.goto(BASE + 'index.html?sense-carrega', { waitUntil: 'networkidle' });
+  await page.goto(BASE + 'entitats.html?sense-carrega', { waitUntil: 'networkidle' });
+  await page.fill('[data-dir-q]', 'bostik'); await page.waitForTimeout(300);
+  await page.click('[data-e="nau-bostik"]'); await page.waitForTimeout(300);
+  const fitxa = await page.$eval('[data-dir-fitxa] h2', e => e.textContent).catch(() => '—');
+  await page.goBack(); await page.waitForTimeout(400);
+  const enrere = await page.evaluate(() => ({ pagina: location.pathname.split('/').pop(), cerca: document.querySelector('[data-dir-q]')?.value, fitxa: !!document.querySelector('[data-dir-fitxa].oberta'), focus: document.activeElement?.dataset?.e }));
+  await page.goForward(); await page.waitForTimeout(400);
+  const endavant = await page.$eval('[data-dir-fitxa].oberta h2', e => e.textContent).catch(() => 'tancada');
+  console.log('  Fitxa oberta:  ', fitxa);
+  console.log('  Enrere:        ', enrere, enrere.pagina === 'entitats.html' && enrere.cerca === 'bostik' && !enrere.fitxa ? 'OK' : 'FALLA');
+  console.log('  Endavant:      ', endavant);
+  const actes = await page.$$eval('.dir-actes b', l => l.map(e => e.textContent.slice(0, 40)));
+  console.log('  Pròximes activitats a la fitxa:', actes.length ? actes : 'cap');
+
+  // ---------- Agenda: enllaç directe al mapa ----------
+  await page.goto(BASE + 'agenda.html?v=mapa&r=setmana&sense-carrega', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  const mapa = await page.evaluate(() => { const m = document.querySelector('.ag-mapa, #ag-contingut'); return m ? Math.round(m.getBoundingClientRect().top + scrollY) : null; });
+  console.log('\n== Agenda ?v=mapa ==\n  El mapa comença a', mapa, 'px', mapa < 844 ? '(primera pantalla)' : '');
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

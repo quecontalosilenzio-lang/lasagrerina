@@ -208,6 +208,14 @@
   if (!arrel) return;
 
   const P = new URLSearchParams(location.search);
+  // Enllaç directe a una vista, dates o cerca (p. ex. ?v=mapa&r=setmana): el que s'ha demanat va primer;
+  // els destacats i «En curs» passen a sota del resultat
+  if (['v', 'r', 'q', 'c', 'd', 'l', 'g', 'fam'].some(k => P.has(k))) {
+    const cont = document.getElementById('ag-contingut'), dest = document.getElementById('ag-destacats'), encurs = document.getElementById('ag-encurs');
+    if (cont && dest && encurs) {
+      cont.after(encurs); encurs.after(dest); dest.classList.add('ag-despres');
+    }
+  }
   const E = {
     rang: P.get('r') || 'mes', vista: P.get('v') || 'llista', q: P.get('q') || '',
     cats: new Set((P.get('c') || '').split(',').filter(Boolean)), fam: P.get('fam') === '1', gratis: P.get('g') === '1',

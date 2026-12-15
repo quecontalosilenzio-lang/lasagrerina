@@ -452,23 +452,8 @@
       d.addEventListener('close', () => d.remove());
     };
 
-    const mostraTargeta = () => {
-      // No a les pàgines interactives (taparia els seus botons) ni si ja hi ha un diàleg obert
-      if (esApp || localStorage.getItem('sagrerina-instal-tancat') || sessionStorage.getItem('sagrerina-instal-vista') || innerWidth >= 900 || document.querySelector('.instal-targeta, .plans-pagina, .concurs-pagina, .ruta-pagina, dialog[open]')) return;
-      sessionStorage.setItem('sagrerina-instal-vista', '1');
-      document.body.insertAdjacentHTML('beforeend', `<aside class="instal-targeta" aria-label="Instal·la l'app">
-        <img src="img/icona-180.png" alt="" width="44" height="44">
-        <p><b>La Sagrerina, a la teva pantalla</b><span>${iOS ? 'Afegeix-la a la pantalla d\'inici: s\'obre com una app.' : 'Instal·la-la com una app. Ocupa molt poc.'}</span></p>
-        <button type="button" class="boto" data-instal>Instal·la</button>
-        <button type="button" class="instal-tanca" aria-label="Tanca">×</button></aside>`);
-    };
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; mostraTargeta(); });
-    // Si el navegador no avisa (iOS, Samsung, Firefox o Chrome que encara no ho ha decidit), la targeta surt igualment a la segona pàgina
-    // Targeta d'instal·lar: discreta. Només a la portada, quan ja s'ha baixat una mica, i se'n va sola als 12 s.
-    if (!esApp && pagina === 'inici') {
-      const prova = () => { if (scrollY > innerHeight * .8) { removeEventListener('scroll', prova); setTimeout(() => { mostraTargeta(); setTimeout(() => document.querySelector('.instal-targeta')?.classList.add('marxa'), 12000); }, 1500); } };
-      addEventListener('scroll', prova, { passive: true });
-    }
+    // La invitació a instal·lar ja no sura sobre el contingut: viu al menú i al peu (revisió UX)
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); peticio = e; });
     sessionStorage.setItem('sagrerina-pagines', (+sessionStorage.getItem('sagrerina-pagines') || 0) + 1);
 
     document.addEventListener('click', async e => {

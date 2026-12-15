@@ -57,10 +57,10 @@
       <div class="plans-barra"><button type="button" class="enllac-boto" data-torna>← Canvia el moment</button><span class="plans-progres" aria-live="polite"></span></div>
       <div class="plans-pila" aria-live="polite"></div>
       <div class="plans-botons">
-        <button type="button" class="pb pb-desfes" data-desfes aria-label="Desfés l'últim">↶</button>
-        <button type="button" class="pb pb-no" data-accio="no" aria-label="Passo">✕</button>
-        <button type="button" class="pb pb-sh" data-accio="comparteix" aria-label="Comparteix">↑</button>
-        <button type="button" class="pb pb-si" data-accio="si" aria-label="M'interessa"><svg aria-hidden="true"><use href="#i-cor"/></svg></button>
+        <button type="button" class="pb pb-desfes" data-desfes data-et="Desfés" aria-label="Desfés l'últim">↶</button>
+        <button type="button" class="pb pb-no" data-accio="no" data-et="Passo" aria-label="Passo">✕</button>
+        <button type="button" class="pb pb-sh" data-accio="comparteix" data-et="Comparteix" aria-label="Comparteix">↑</button>
+        <button type="button" class="pb pb-si" data-accio="si" data-et="Desa" aria-label="M'interessa: desa-ho als meus plans"><svg aria-hidden="true"><use href="#i-cor"/></svg></button>
       </div>`;
     pintaPila();
   }
