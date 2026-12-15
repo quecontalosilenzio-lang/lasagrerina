@@ -20,18 +20,18 @@
   --negre: #1b1a17;
 
   /* Superfícies i text (canvien amb el tema) */
-  --fons: #ffffff;           /* blanc: la clienta el troba més descansat que el crema */
-  --fons-2: #f5f1e9;
-  --superficie: #ffffff;
+  --fons: #f7f2e8;           /* crema: la clienta el prefereix, és més càlid */
+  --fons-2: #efe7d6;
+  --superficie: #fffdf8;
   --tinta: #1b1a17;
   --text-2: #46423a;
   --gris: #6a6458;
-  --linia: #e2dbcc;
+  --linia: #d9cfbb;
   --linia-fort: #1b1a17;
   --enllac: #1f4e8c;
   --logo: var(--marca);
   --logo-lema: var(--teula);
-  --soroll-op: 0;
+  --soroll-op: .07;
 
   /* Color de cada secció */
   --c-actualitat: var(--blau);
